@@ -4,1746 +4,997 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Beacon Solutions — Business Technology Consulting</title>
+  <link rel="icon" type="image/png" href="logo.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg:      #F8F6F2;
-      --white:   #FFFFFF;
-      --ink:     #0A0A0A;
-      --ink-mid: #3A3A3A;
-      --ink-dim: #8A8A8A;
-      --rule:    #E0DDD8;
-      --navy:    #0D1B3E;
-      --gold:    #C8960C;
-      --gold-b:  #F5A623;
+      --bg:       #F7F7F5;
+      --surface:  #FFFFFF;
+      --border:   #E4E4E0;
+      --border-b: #D0D0CB;
+      --text:     #18213B;
+      --mid:      #6B7499;
+      --dim:      #A1A8C4;
+      --accent:   #1B2B6B;
+      --accent-r: rgba(27,43,107,0.06);
+      --gold:     #E5A823;
+      --gold-r:   rgba(229,168,35,0.12);
+      --shadow:   0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+      --shadow-b: 0 2px 8px rgba(0,0,0,0.08), 0 8px 32px rgba(0,0,0,0.06);
     }
 
     html { scroll-behavior: smooth; }
-
     body {
       font-family: 'Inter', system-ui, sans-serif;
       background: var(--bg);
-      color: var(--ink);
-      overflow-x: hidden;
+      color: var(--text);
       -webkit-font-smoothing: antialiased;
-    }
-
-    ::-webkit-scrollbar { width: 4px; }
-    ::-webkit-scrollbar-track { background: var(--bg); }
-    ::-webkit-scrollbar-thumb { background: var(--rule); }
-
-    /* ─── UTILS ─── */
-    .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
-    .rule  { display: block; width: 100%; height: 1px; background: var(--rule); }
-    .gold  { color: var(--gold); }
-    .label {
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: var(--ink-dim);
-    }
-
-    /* ─── NAV ─── */
-    nav {
-      position: fixed;
-      top: 0; left: 0; right: 0;
-      z-index: 100;
-      height: 220px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 6%;
-      background: var(--bg);
-      border-bottom: 1px solid transparent;
-      transition: border-color 0.3s;
-    }
-    nav.scrolled { border-color: var(--rule); }
-
-    .nav-logo {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      text-decoration: none;
-    }
-    .nav-logo svg { width: 36px; height: 44px; }
-    .nav-wordmark {
-      display: flex;
-      flex-direction: column;
-      gap: 1px;
-    }
-    .nav-wordmark .name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 19px;
-      font-weight: 700;
-      color: var(--navy);
-      letter-spacing: 0.5px;
-      line-height: 1;
-    }
-    .nav-wordmark .sub {
-      font-size: 9px;
-      font-weight: 600;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--gold);
-      line-height: 1;
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 40px;
-      list-style: none;
-    }
-    .nav-links a {
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.5px;
-      color: var(--ink-mid);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--ink); }
-
-    .nav-contact {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--navy);
-      text-decoration: none;
-      letter-spacing: 0.3px;
-      border-bottom: 1px solid var(--navy);
-      padding-bottom: 1px;
-      transition: color 0.2s, border-color 0.2s;
-    }
-    .nav-contact:hover { color: var(--gold); border-color: var(--gold); }
-
-    /* ─── HERO ─── */
-    #hero {
       min-height: 100vh;
-      padding: 280px 6% 80px;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      background: var(--bg);
     }
 
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(247,247,245,0.88);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      height: 100px; display: flex; align-items: center; padding: 0 5%;
+    }
+    .nav-inner { max-width: 1100px; width: 100%; margin: 0 auto; display: flex; align-items: center; }
+    .nav-logo { font-size: 18px; font-weight: 600; color: var(--text); text-decoration: none; letter-spacing: -0.3px; display: flex; align-items: center; gap: 8px; margin-right: auto; }
+    .nav-logo-mark { width: 96px; height: 96px; border-radius: 6px; overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .nav-logo-mark img { width: 100%; height: 100%; object-fit: contain; }
+    .nav-tabs { display: flex; align-items: center; gap: 2px; list-style: none; }
+    .nav-tabs a { display: block; padding: 7px 14px; font-size: 13px; font-weight: 500; color: var(--mid); text-decoration: none; border-radius: 8px; transition: color 0.15s, background 0.15s; }
+    .nav-tabs a:hover { color: var(--text); background: var(--accent-r); }
+    .nav-tabs a.active { color: var(--text); background: var(--accent-r); font-weight: 600; }
+    .nav-cta { margin-left: 20px; font-size: 13px; font-weight: 500; color: white; background: var(--accent); border-radius: 8px; padding: 7px 16px; text-decoration: none; transition: opacity 0.15s; white-space: nowrap; }
+    .nav-cta:hover { opacity: 0.8; }
+
+    /* ── DROPDOWNS ── */
+    .nav-tabs li { position: relative; }
+    .nav-tabs li > a.has-dropdown::after { content: ' ▾'; font-size: 9px; opacity: 0.5; }
+    .nav-dropdown {
+      position: absolute; top: calc(100% + 8px); left: 0;
+      background: rgba(255,255,255,0.96); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border); border-radius: 10px;
+      box-shadow: var(--shadow-b); min-width: 200px;
+      padding: 6px; list-style: none;
+      opacity: 0; visibility: hidden; transform: translateY(-4px);
+      transition: opacity 0.15s, transform 0.15s, visibility 0.15s;
+      z-index: 200;
+    }
+    .nav-tabs li:hover .nav-dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+    .nav-dropdown li a {
+      display: block; padding: 8px 12px; font-size: 13px; font-weight: 500;
+      color: var(--mid); text-decoration: none; border-radius: 7px;
+      transition: color 0.12s, background 0.12s; white-space: nowrap;
+    }
+    .nav-dropdown li a:hover { color: var(--accent); background: var(--accent-r); }
+
+    /* ── MAIN ── */
+    main { flex: 1; display: flex; flex-direction: column; align-items: center; }
+
+    /* ── HERO / CHAT ── */
+    .hero { width: 100%; display: flex; flex-direction: column; align-items: center; padding: 56px 5% 80px; }
+
+    .hero-top { text-align: center; margin-bottom: 36px; max-width: 600px; }
     .hero-eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 36px;
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 500; letter-spacing: 0.8px; text-transform: uppercase;
+      color: var(--mid); background: var(--surface); border: 1px solid var(--border);
+      border-radius: 100px; padding: 5px 12px; margin-bottom: 20px;
     }
-    .hero-eyebrow .label { color: var(--ink-dim); }
-    .hero-eyebrow-line { flex: 0 0 48px; height: 1px; background: var(--gold); }
+    .hero-eyebrow-dot { width: 5px; height: 5px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 6px #22c55e; }
+    .hero-title { font-size: clamp(26px, 3.2vw, 42px); font-weight: 600; letter-spacing: -1.2px; line-height: 1.15; color: var(--text); margin-bottom: 12px; }
+    .hero-sub { font-size: 15px; color: var(--mid); line-height: 1.65; }
 
-    .hero-headline {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(64px, 9vw, 130px);
-      font-weight: 600;
-      line-height: 0.95;
-      letter-spacing: -2px;
-      color: var(--navy);
-      max-width: 900px;
-      margin-bottom: 52px;
+    /* ── CHAT WINDOW ── */
+    .chat-wrap { width: 100%; max-width: 700px; }
+    .chat-window {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; box-shadow: var(--shadow-b);
+      overflow: hidden; display: flex; flex-direction: column;
     }
-    .hero-headline em {
-      font-style: italic;
-      color: var(--gold);
+    .chat-header {
+      display: flex; align-items: center; gap: 12px;
+      padding: 15px 20px; border-bottom: 1px solid var(--border);
     }
+    .chat-avatar { width: 34px; height: 34px; background: var(--accent); border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .chat-avatar svg { width: 15px; height: 15px; fill: none; stroke: white; stroke-width: 2; }
+    .chat-name { font-size: 13px; font-weight: 600; color: var(--text); line-height: 1; margin-bottom: 3px; }
+    .chat-status { font-size: 11px; color: #22c55e; font-weight: 500; display: flex; align-items: center; gap: 4px; }
+    .chat-status-dot { width: 5px; height: 5px; border-radius: 50%; background: #22c55e; }
+    .chat-model { margin-left: auto; font-size: 11px; font-weight: 500; color: var(--dim); background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 3px 8px; }
 
-    .hero-bottom {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 48px;
-      flex-wrap: wrap;
-      max-width: 980px;
-    }
-    .hero-sub {
-      font-size: 16px;
-      font-weight: 400;
-      color: var(--ink-mid);
-      line-height: 1.75;
-      max-width: 420px;
-    }
-    .hero-cta-group {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 14px;
-    }
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--navy);
-      color: #fff;
-      font-family: 'Inter', sans-serif;
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: 0.3px;
-      padding: 14px 28px;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      transition: background 0.2s;
-      white-space: nowrap;
-    }
-    .btn-primary:hover { background: var(--gold); color: var(--navy); }
-    .btn-primary .arrow { transition: transform 0.2s; }
-    .btn-primary:hover .arrow { transform: translateX(4px); }
-    .hero-note {
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: var(--gold);
-    }
+    .chat-messages { padding: 24px 22px 16px; display: flex; flex-direction: column; gap: 16px; min-height: 300px; }
 
-    .hero-scroll-hint {
-      position: absolute;
-      bottom: 40px;
-      left: 6%;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      font-size: 11px;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--ink-dim);
-    }
-    .scroll-line {
-      width: 40px; height: 1px;
-      background: var(--rule);
-    }
+    .chat-welcome { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 8px 0; gap: 10px; }
+    .chat-welcome-icon { width: 46px; height: 46px; background: var(--bg); border: 1px solid var(--border); border-radius: 14px; display: flex; align-items: center; justify-content: center; }
+    .chat-welcome-icon svg { width: 20px; height: 20px; fill: none; stroke: var(--mid); stroke-width: 1.5; }
+    .chat-welcome-title { font-size: 16px; font-weight: 600; color: var(--text); letter-spacing: -0.3px; }
+    .chat-welcome-sub { font-size: 13px; color: var(--mid); line-height: 1.6; max-width: 400px; }
 
-    /* ─── TICKER ─── */
-    .ticker {
-      overflow: hidden;
-      border-top: 1px solid var(--rule);
-      border-bottom: 1px solid var(--rule);
-      padding: 14px 0;
-      background: var(--navy);
+    .chat-suggestions { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; padding-top: 6px; }
+    .suggestion {
+      font-size: 12.5px; font-weight: 500; color: var(--mid);
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 100px; padding: 7px 14px; cursor: pointer;
+      transition: color 0.15s, border-color 0.15s, background 0.15s; user-select: none;
     }
-    .ticker-track {
-      display: flex;
-      gap: 0;
-      animation: ticker-scroll 30s linear infinite;
-      width: max-content;
-    }
-    .ticker-item {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      padding: 0 28px;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.5);
-      white-space: nowrap;
-    }
-    .ticker-dot {
-      width: 4px; height: 4px;
-      border-radius: 50%;
-      background: var(--gold-b);
-      flex-shrink: 0;
-    }
-    @keyframes ticker-scroll {
-      from { transform: translateX(0); }
-      to { transform: translateX(-50%); }
-    }
+    .suggestion:hover { color: var(--text); border-color: var(--border-b); background: var(--surface); }
 
-    /* ─── SECTIONS ─── */
-    section { padding: 100px 6%; }
-    .section-intro {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 48px;
-      margin-bottom: 64px;
-      flex-wrap: wrap;
+    .chat-input-area { padding: 14px 16px; border-top: 1px solid var(--border); }
+    .chat-input-row {
+      display: flex; align-items: flex-end; gap: 10px;
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 12px 10px 16px;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
-    .section-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(40px, 5.5vw, 72px);
-      font-weight: 600;
-      line-height: 1;
-      letter-spacing: -1.5px;
-      color: var(--navy);
-      max-width: 600px;
-    }
-    .section-title em { font-style: italic; color: var(--gold); }
-    .section-desc {
-      font-size: 15px;
-      color: var(--ink-mid);
-      line-height: 1.8;
-      max-width: 380px;
-      padding-top: 8px;
-    }
+    .chat-input-row:focus-within { border-color: var(--border-b); box-shadow: 0 0 0 3px rgba(24,24,27,0.05); }
+    .chat-input { flex: 1; border: none; background: transparent; font-family: 'Inter', sans-serif; font-size: 14px; color: var(--text); resize: none; outline: none; line-height: 1.5; max-height: 120px; min-height: 22px; }
+    .chat-input::placeholder { color: var(--dim); }
+    .chat-send { width: 32px; height: 32px; background: var(--accent); border: none; border-radius: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; transition: opacity 0.15s; opacity: 0.3; }
+    .chat-send.ready { opacity: 1; }
+    .chat-send svg { width: 14px; height: 14px; fill: none; stroke: white; stroke-width: 2.5; }
+    .chat-footer-note { text-align: center; font-size: 11px; color: var(--dim); margin-top: 10px; }
 
-    /* ─── SERVICES ─── */
-    #services { background: var(--white); }
+    /* ── DIVIDER ── */
+    .section-divider { width: 100%; height: 1px; background: var(--border); }
 
-    .services-list { border-top: 1px solid var(--rule); }
+    /* ── TOOLS SECTION ── */
+    .tools-section { width: 100%; padding: 80px 5% 100px; }
+    .tools-inner { max-width: 900px; margin: 0 auto; }
 
-    .service-row {
-      display: grid;
-      grid-template-columns: 80px 1fr 1fr 60px;
-      align-items: center;
-      gap: 32px;
-      padding: 36px 0;
-      border-bottom: 1px solid var(--rule);
-      text-decoration: none;
-      color: inherit;
-      transition: background 0.2s;
-      cursor: default;
-    }
-    .service-row:hover { background: transparent; }
-    .service-row:hover .service-num { color: var(--gold); }
-    .service-row:hover .service-arrow { transform: translateX(6px); color: var(--gold); }
+    .tools-header { text-align: center; margin-bottom: 48px; }
+    .tools-tag { font-size: 11px; font-weight: 500; letter-spacing: 0.8px; text-transform: uppercase; color: var(--dim); margin-bottom: 14px; }
+    .tools-title { font-size: clamp(26px, 3vw, 38px); font-weight: 600; letter-spacing: -1px; line-height: 1.15; color: var(--text); margin-bottom: 12px; }
+    .tools-sub { font-size: 14px; color: var(--mid); line-height: 1.65; max-width: 480px; margin: 0 auto; }
 
-    .service-num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: 1px;
-      color: var(--ink-dim);
-      transition: color 0.2s;
-    }
-    .service-name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(22px, 3vw, 34px);
-      font-weight: 600;
-      color: var(--navy);
-      letter-spacing: -0.5px;
-    }
-    .service-detail {
-      font-size: 14px;
-      color: var(--ink-mid);
-      line-height: 1.7;
-    }
-    .service-arrow {
-      font-size: 18px;
-      color: var(--ink-dim);
-      transition: transform 0.3s, color 0.2s;
-      text-align: right;
-    }
-
-    /* ─── STATEMENT ─── */
-    #statement {
-      background: var(--navy);
-      text-align: center;
-      padding: 120px 6%;
-    }
-    .statement-quote {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(32px, 5vw, 64px);
-      font-style: italic;
-      font-weight: 400;
-      color: var(--white);
-      line-height: 1.2;
-      max-width: 900px;
-      margin: 0 auto;
-      letter-spacing: -1px;
-    }
-    .statement-quote em { color: var(--gold-b); font-style: normal; }
-    .statement-source {
-      margin-top: 40px;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.3);
-    }
-
-    /* ─── PROCESS ─── */
-    #process { background: var(--bg); }
-
-    .process-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 0;
-      border-top: 1px solid var(--rule);
-    }
-    .process-step {
-      padding: 52px 40px 52px 0;
-      border-right: 1px solid var(--rule);
-    }
-    .process-step:last-child { border-right: none; padding-right: 0; }
-    .process-step:not(:first-child) { padding-left: 40px; }
-
-    .step-num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 1.5px;
-      color: var(--gold);
-      margin-bottom: 28px;
-    }
-    .step-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 28px;
-      font-weight: 600;
-      color: var(--navy);
-      line-height: 1.15;
-      letter-spacing: -0.5px;
-      margin-bottom: 16px;
-    }
-    .step-desc {
-      font-size: 14px;
-      color: var(--ink-mid);
-      line-height: 1.8;
-    }
-
-    /* ─── WHY ─── */
-    #why { background: var(--white); }
-
-    .why-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 80px;
-      align-items: start;
-    }
-    .why-left {}
-    .why-intro {
-      font-size: 15px;
-      color: var(--ink-mid);
-      line-height: 1.8;
-      margin-top: 24px;
-      margin-bottom: 52px;
-    }
-    .why-items { border-top: 1px solid var(--rule); }
-    .why-item {
-      display: flex;
-      gap: 24px;
-      padding: 28px 0;
-      border-bottom: 1px solid var(--rule);
-    }
-    .why-item-num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 13px;
-      color: var(--gold);
-      font-weight: 600;
-      flex-shrink: 0;
-      padding-top: 2px;
-      width: 28px;
-    }
-    .why-item-title {
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--navy);
-      margin-bottom: 6px;
-    }
-    .why-item-desc {
-      font-size: 14px;
-      color: var(--ink-mid);
-      line-height: 1.7;
-    }
-
-    .why-right {
-      padding-top: 80px;
-    }
-    .why-feature-block {
-      background: var(--bg);
-      padding: 48px;
-      border: 1px solid var(--rule);
-    }
-    .wfb-label {
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 20px;
-    }
-    .wfb-headline {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 38px;
-      font-weight: 600;
-      color: var(--navy);
-      line-height: 1.1;
-      letter-spacing: -1px;
-      margin-bottom: 20px;
-    }
-    .wfb-body {
-      font-size: 14px;
-      color: var(--ink-mid);
-      line-height: 1.8;
-    }
-    .wfb-rule {
-      margin: 28px 0;
-      height: 1px;
-      background: var(--rule);
-    }
-    .wfb-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .wfb-tag {
-      font-size: 11px;
-      font-weight: 500;
-      letter-spacing: 0.8px;
-      padding: 5px 12px;
-      border: 1px solid var(--rule);
-      color: var(--ink-mid);
-    }
-    .wfb-tag.gold {
-      border-color: var(--gold);
-      color: var(--gold);
-    }
-
-    /* ─── LOGO FEATURE ─── */
-    #brand {
-      background: var(--bg);
-      padding: 80px 6%;
-    }
-    .brand-inner {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 80px;
-      padding: 72px;
-      border: 1px solid var(--rule);
-      background: var(--white);
-      flex-wrap: wrap;
-    }
-    .brand-logo-full {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
-    .brand-logo-full svg { width: 64px; height: 78px; }
-    .brand-wordmark {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-    .brand-wordmark .name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 42px;
-      font-weight: 700;
-      color: var(--navy);
-      line-height: 1;
-      letter-spacing: -1px;
-    }
-    .brand-wordmark .dividers {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .brand-wordmark .dash {
-      flex: 1;
-      height: 1.5px;
-      background: var(--gold);
-      max-width: 28px;
-    }
-    .brand-wordmark .sub {
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 4px;
-      text-transform: uppercase;
-      color: var(--navy);
-    }
-    .brand-text {
-      max-width: 320px;
-    }
-    .brand-text p {
-      font-size: 15px;
-      color: var(--ink-mid);
-      line-height: 1.8;
-    }
-
-    /* ─── CTA ─── */
-    #cta {
-      background: var(--navy);
-      padding: 120px 6%;
-    }
-    .cta-inner {
-      max-width: 780px;
-    }
-    .cta-eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-bottom: 36px;
-    }
-    .cta-eyebrow .label { color: rgba(255,255,255,0.35); }
-    .cta-eyebrow-line { flex: 0 0 48px; height: 1px; background: var(--gold-b); }
-    .cta-headline {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(52px, 7vw, 96px);
-      font-weight: 600;
-      line-height: 0.95;
-      letter-spacing: -2.5px;
-      color: var(--white);
-      margin-bottom: 44px;
-    }
-    .cta-headline em { font-style: italic; color: var(--gold-b); }
-    .cta-actions {
-      display: flex;
-      align-items: center;
-      gap: 32px;
-      flex-wrap: wrap;
-    }
-    .btn-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      background: var(--gold-b);
-      color: var(--navy);
-      font-family: 'Inter', sans-serif;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 0.3px;
-      padding: 16px 32px;
-      text-decoration: none;
-      transition: background 0.2s;
-      white-space: nowrap;
-    }
-    .btn-cta:hover { background: #FFD175; }
-    .cta-sub-link {
-      font-size: 13px;
-      font-weight: 500;
-      color: rgba(255,255,255,0.4);
-      text-decoration: none;
-      border-bottom: 1px solid rgba(255,255,255,0.15);
-      padding-bottom: 1px;
-      transition: color 0.2s, border-color 0.2s;
-    }
-    .cta-sub-link:hover { color: rgba(255,255,255,0.8); border-color: rgba(255,255,255,0.4); }
-    .cta-free-note {
-      margin-top: 28px;
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-      color: var(--gold-b);
-      opacity: 0.7;
-    }
-
-    /* ─── FOOTER ─── */
-    footer {
-      background: #060C1C;
-      padding: 64px 6% 40px;
-    }
-    .footer-top {
-      display: grid;
-      grid-template-columns: 1.8fr 1fr 1fr;
-      gap: 60px;
-      padding-bottom: 52px;
-      border-bottom: 1px solid rgba(255,255,255,0.07);
-      margin-bottom: 32px;
-    }
-    .footer-brand-logo {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      margin-bottom: 18px;
-    }
-    .footer-brand-logo svg { width: 28px; height: 34px; }
-    .footer-brand-logo .name {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 18px;
-      font-weight: 700;
-      color: #fff;
-      letter-spacing: 0.3px;
-    }
-    .footer-brand-desc {
-      font-size: 13px;
-      color: rgba(255,255,255,0.35);
-      line-height: 1.75;
-      max-width: 280px;
-    }
-    .footer-col-title {
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: rgba(255,255,255,0.2);
-      margin-bottom: 20px;
-    }
-    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
-    .footer-links a {
-      font-size: 13px;
-      color: rgba(255,255,255,0.4);
-      text-decoration: none;
-      transition: color 0.2s;
-    }
-    .footer-links a:hover { color: rgba(255,255,255,0.85); }
-    .footer-bottom {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .footer-copy {
-      font-size: 12px;
-      color: rgba(255,255,255,0.2);
-    }
-    .footer-copy strong { color: rgba(255,255,255,0.35); font-weight: 500; }
-    .footer-socials {
-      display: flex;
-      gap: 20px;
-    }
-    .footer-socials a {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 1px;
-      color: rgba(255,255,255,0.2);
-      text-decoration: none;
-      text-transform: uppercase;
-      transition: color 0.2s;
-    }
-    .footer-socials a:hover { color: rgba(255,255,255,0.6); }
-
-    /* ─── TOOLS SECTION ─── */
-    #tools {
-      background: var(--bg);
-      padding: 100px 6%;
-    }
-
-    .tools-selector {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 0;
-      border: 1px solid var(--rule);
-      margin-top: 52px;
-      margin-bottom: 0;
-    }
-
+    /* Tool tabs */
+    .tool-tabs { display: flex; gap: 6px; justify-content: center; margin-bottom: 32px; flex-wrap: wrap; }
     .tool-tab {
-      padding: 36px 40px;
-      border-right: 1px solid var(--rule);
-      cursor: pointer;
-      background: var(--white);
-      transition: background 0.2s;
-      position: relative;
-      user-select: none;
+      font-size: 13px; font-weight: 500; color: var(--mid);
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 9px; padding: 9px 18px; cursor: pointer;
+      transition: all 0.2s; user-select: none;
     }
-    .tool-tab:last-child { border-right: none; }
-    .tool-tab:hover { background: #F0EDE8; }
-    .tool-tab.active {
-      background: var(--navy);
-    }
-    .tool-tab.active .tool-tab-letter { color: var(--gold-b); }
-    .tool-tab.active .tool-tab-title { color: #fff; }
-    .tool-tab.active .tool-tab-desc { color: rgba(255,255,255,0.5); }
-    .tool-tab.active::after {
-      content: '';
-      position: absolute;
-      bottom: -1px;
-      left: 0; right: 0;
-      height: 3px;
-      background: var(--gold-b);
-    }
+    .tool-tab:hover { color: var(--text); border-color: var(--border-b); }
+    .tool-tab.active { color: var(--text); background: var(--accent); color: white; border-color: var(--accent); }
 
-    .tool-tab-letter {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 13px;
-      font-weight: 600;
-      letter-spacing: 2px;
-      color: var(--gold);
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
-    .tool-tab-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 22px;
-      font-weight: 600;
-      color: var(--navy);
-      line-height: 1.2;
-      margin-bottom: 8px;
-    }
-    .tool-tab-desc {
-      font-size: 13px;
-      color: var(--ink-dim);
-      line-height: 1.6;
-    }
-
-    .tool-panels {
-      border: 1px solid var(--rule);
-      border-top: none;
-      background: var(--white);
-    }
-    .tool-panel {
-      display: none;
-      padding: 56px 52px;
-    }
+    /* Tool panels */
+    .tool-panel { display: none; }
     .tool-panel.active { display: block; }
 
-    /* Tool A — Efficiency Calculator */
-    .calc-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 64px;
-      align-items: start;
+    .tool-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 40px; box-shadow: var(--shadow);
     }
-    .calc-inputs { display: flex; flex-direction: column; gap: 28px; }
-    .calc-field label {
-      display: block;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--ink-dim);
-      margin-bottom: 10px;
-    }
-    .calc-field input[type="range"] {
-      width: 100%;
-      -webkit-appearance: none;
-      height: 2px;
-      background: var(--rule);
-      outline: none;
-      margin-bottom: 8px;
-    }
-    .calc-field input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      width: 18px; height: 18px;
-      border-radius: 50%;
-      background: var(--navy);
-      cursor: pointer;
-      border: 3px solid var(--bg);
-      box-shadow: 0 0 0 1px var(--navy);
-    }
-    .calc-field-val {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 28px;
-      font-weight: 600;
-      color: var(--navy);
-    }
-    .calc-results { display: flex; flex-direction: column; gap: 0; }
-    .calc-result-item {
-      padding: 24px 0;
-      border-bottom: 1px solid var(--rule);
-    }
-    .calc-result-item:first-child { padding-top: 0; }
-    .calc-result-label {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--ink-dim);
-      margin-bottom: 6px;
-    }
-    .calc-result-value {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 42px;
-      font-weight: 600;
-      color: var(--navy);
-      line-height: 1;
-      transition: color 0.3s;
-    }
-    .calc-result-value.highlight { color: var(--gold); }
-    .calc-result-sub {
-      font-size: 13px;
-      color: var(--ink-dim);
-      margin-top: 4px;
-    }
-    .calc-cta {
-      margin-top: 32px;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      background: var(--navy);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      padding: 13px 24px;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-    .calc-cta:hover { background: var(--gold); color: var(--navy); }
+    .tool-card-title { font-size: 17px; font-weight: 600; letter-spacing: -0.3px; color: var(--text); margin-bottom: 6px; }
+    .tool-card-sub { font-size: 13px; color: var(--mid); margin-bottom: 32px; line-height: 1.6; }
 
-    /* Tool B — Health Check */
-    .health-questions { display: flex; flex-direction: column; gap: 0; max-width: 780px; }
-    .hq-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 32px;
-      padding: 28px 0;
-      border-bottom: 1px solid var(--rule);
-    }
-    .hq-item:first-child { border-top: 1px solid var(--rule); }
-    .hq-num {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--gold);
-      flex-shrink: 0;
-      width: 28px;
-    }
-    .hq-text {
-      flex: 1;
-      font-size: 15px;
-      color: var(--ink-mid);
-      line-height: 1.5;
-    }
-    .hq-btns { display: flex; gap: 8px; flex-shrink: 0; }
-    .hq-btn {
-      padding: 8px 20px;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      border: 1px solid var(--rule);
-      background: transparent;
-      color: var(--ink-mid);
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .hq-btn:hover { border-color: var(--navy); color: var(--navy); }
-    .hq-btn.yes.selected { background: var(--navy); color: #fff; border-color: var(--navy); }
-    .hq-btn.no.selected { background: #F0EDE8; color: var(--ink); border-color: var(--ink-dim); }
+    /* ── ROI CALCULATOR ── */
+    .calc-fields { display: flex; flex-direction: column; gap: 28px; margin-bottom: 32px; }
+    .calc-field label { display: flex; justify-content: space-between; align-items: center; font-size: 13px; font-weight: 500; color: var(--text); margin-bottom: 10px; }
+    .calc-field label span { font-size: 13px; font-weight: 600; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 2px 9px; }
+    input[type="range"] { width: 100%; appearance: none; height: 4px; background: var(--border); border-radius: 2px; outline: none; cursor: pointer; }
+    input[type="range"]::-webkit-slider-thumb { appearance: none; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); cursor: pointer; border: 2px solid white; box-shadow: 0 1px 4px rgba(0,0,0,0.2); }
+    input[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--accent); cursor: pointer; border: 2px solid white; }
 
-    .health-result {
-      margin-top: 40px;
-      padding: 40px;
-      background: var(--bg);
-      border: 1px solid var(--rule);
-      display: none;
+    .calc-result {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+      padding: 24px 28px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
     }
-    .health-result.show { display: block; }
-    .health-result-label {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 16px;
+    .calc-result-main {}
+    .calc-result-label { font-size: 11px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: var(--dim); margin-bottom: 6px; }
+    .calc-result-value { font-size: 40px; font-weight: 600; letter-spacing: -2px; color: var(--text); line-height: 1; }
+    .calc-result-sub { font-size: 12px; color: var(--mid); margin-top: 4px; }
+    .calc-cta { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; color: white; background: var(--accent); border-radius: 9px; padding: 11px 20px; text-decoration: none; transition: opacity 0.15s; white-space: nowrap; }
+    .calc-cta:hover { opacity: 0.8; }
+
+    /* ── HEALTH CHECK ── */
+    .hc-questions { display: flex; flex-direction: column; gap: 0; margin-bottom: 28px; }
+    .hc-row { display: flex; align-items: center; gap: 16px; padding: 18px 0; border-bottom: 1px solid var(--border); }
+    .hc-row:last-child { border-bottom: none; }
+    .hc-num { font-size: 11px; font-weight: 600; color: var(--dim); min-width: 24px; }
+    .hc-text { font-size: 14px; color: var(--text); line-height: 1.5; flex: 1; }
+    .hc-btns { display: flex; gap: 6px; flex-shrink: 0; }
+    .hc-btn {
+      font-size: 12px; font-weight: 500; border: 1px solid var(--border);
+      background: var(--bg); border-radius: 7px; padding: 6px 14px; cursor: pointer;
+      color: var(--mid); transition: all 0.15s;
     }
-    .health-result-title {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 36px;
-      font-weight: 600;
-      color: var(--navy);
-      margin-bottom: 16px;
-      line-height: 1.1;
+    .hc-btn:hover { border-color: var(--border-b); color: var(--text); }
+    .hc-btn.yes.selected { background: #dcfce7; border-color: #86efac; color: #16a34a; }
+    .hc-btn.no.selected  { background: #fee2e2; border-color: #fca5a5; color: #dc2626; }
+
+    .hc-result { display: none; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 24px 28px; }
+    .hc-result.visible { display: block; }
+    .hc-score-bar { height: 6px; background: var(--border); border-radius: 3px; margin-bottom: 16px; overflow: hidden; }
+    .hc-score-fill { height: 100%; border-radius: 3px; background: var(--accent); transition: width 0.6s ease; }
+    .hc-result-title { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+    .hc-result-body { font-size: 13px; color: var(--mid); line-height: 1.65; margin-bottom: 16px; }
+
+    /* ── STACK MAPPER ── */
+    .stack-cats { display: flex; flex-direction: column; gap: 24px; margin-bottom: 28px; }
+    .stack-cat-label { font-size: 11px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: var(--dim); margin-bottom: 10px; }
+    .stack-tools { display: flex; flex-wrap: wrap; gap: 7px; }
+    .stack-btn {
+      font-size: 12.5px; font-weight: 500; color: var(--mid);
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 8px; padding: 7px 14px; cursor: pointer;
+      transition: all 0.15s; user-select: none;
     }
-    .health-result-body {
-      font-size: 14px;
-      color: var(--ink-mid);
-      line-height: 1.8;
-      max-width: 560px;
+    .stack-btn:hover { color: var(--text); border-color: var(--border-b); }
+    .stack-btn.selected { color: var(--text); background: var(--accent-r); border-color: var(--border-b); font-weight: 600; }
+    .stack-btn.stack-other { color: var(--dim); border-style: dashed; }
+    .stack-btn.stack-other:hover { color: var(--mid); border-color: var(--border-b); border-style: dashed; }
+    .stack-other-wrap { display: none; align-items: center; gap: 6px; }
+    .stack-other-wrap.visible { display: flex; }
+    .stack-other-input {
+      font-family: 'Inter', sans-serif; font-size: 12.5px; color: var(--text);
+      background: var(--bg); border: 1px solid var(--border-b);
+      border-radius: 8px; padding: 6px 12px; outline: none; width: 160px;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
-    .health-score-bar {
-      height: 4px;
-      background: var(--rule);
-      margin-bottom: 32px;
+    .stack-other-input:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(24,24,27,0.06); }
+    .stack-other-input::placeholder { color: var(--dim); }
+    .stack-other-add {
+      width: 28px; height: 28px; border-radius: 7px;
+      background: var(--accent); border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      transition: opacity 0.15s; flex-shrink: 0;
+    }
+    .stack-other-add:hover { opacity: 0.8; }
+    .stack-other-add svg { width: 12px; height: 12px; stroke: white; fill: none; stroke-width: 2.5; }
+
+    .stack-result { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; min-height: 80px; }
+    .stack-result-empty { font-size: 13px; color: var(--dim); }
+    .stack-result-title { font-size: 12px; font-weight: 600; letter-spacing: 0.6px; text-transform: uppercase; color: var(--dim); margin-bottom: 10px; }
+    .stack-result-items { display: flex; flex-wrap: wrap; gap: 7px; }
+    .stack-result-item { font-size: 12px; font-weight: 500; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; color: var(--text); }
+
+    /* ── TRUST STRIP ── */
+    .trust-strip { padding: 40px 5%; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: center; gap: 36px; flex-wrap: wrap; }
+    .trust-item { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 500; color: var(--dim); }
+    .trust-item svg { width: 14px; height: 14px; stroke: var(--dim); fill: none; stroke-width: 2; }
+
+    /* ── FOOTER ── */
+    footer { border-top: 1px solid var(--border); padding: 20px 5%; }
+    .footer-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .footer-copy { font-size: 12px; color: var(--dim); }
+    .footer-links { display: flex; gap: 20px; list-style: none; }
+    .footer-links a { font-size: 12px; color: var(--dim); text-decoration: none; transition: color 0.15s; }
+    .footer-links a:hover { color: var(--mid); }
+
+    @media (max-width: 640px) {
+      .nav-cta { display: none; }
+      .nav-tabs a { padding: 7px 10px; font-size: 12px; }
+      .hc-row { flex-wrap: wrap; gap: 10px; }
+      .calc-result { flex-direction: column; align-items: flex-start; }
+      .trust-strip { gap: 18px; }
+    }
+
+    /* ── LEAD CAPTURE PANEL ── */
+    .lc-overlay {
+      position: fixed; inset: 0; z-index: 300;
+      background: rgba(24,24,27,0.4);
+      backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+      display: flex; align-items: flex-end; justify-content: center;
+      opacity: 0; pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .lc-overlay.open { opacity: 1; pointer-events: all; }
+    .lc-panel {
+      width: 100%; max-width: 600px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px 20px 0 0;
+      padding: 32px 32px 40px;
+      transform: translateY(100%);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
       position: relative;
-      overflow: hidden;
     }
-    .health-score-fill {
-      height: 100%;
-      background: var(--gold);
-      transition: width 0.8s ease;
-      width: 0;
+    .lc-overlay.open .lc-panel { transform: translateY(0); }
+    .lc-close {
+      position: absolute; top: 16px; right: 16px;
+      width: 28px; height: 28px; border-radius: 50%;
+      background: var(--bg); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: background 0.15s;
     }
+    .lc-close:hover { background: var(--border); }
+    .lc-close svg { width: 12px; height: 12px; stroke: var(--mid); fill: none; stroke-width: 2.5; }
 
-    /* Tool C — Stack Mapper */
-    .stack-intro {
-      font-size: 15px;
-      color: var(--ink-mid);
-      line-height: 1.7;
-      max-width: 580px;
-      margin-bottom: 36px;
+    .lc-summary {
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 12px; padding: 16px 18px; margin-bottom: 24px;
     }
-    .stack-categories { display: flex; flex-direction: column; gap: 32px; }
-    .stack-cat-label {
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      color: var(--ink-dim);
-      margin-bottom: 12px;
-    }
-    .stack-tools-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .stack-tool-btn {
-      padding: 8px 18px;
-      font-size: 13px;
-      font-weight: 500;
-      border: 1px solid var(--rule);
-      background: transparent;
-      color: var(--ink-mid);
-      cursor: pointer;
-      transition: all 0.15s;
-      border-radius: 0;
-    }
-    .stack-tool-btn:hover { border-color: var(--navy); color: var(--navy); }
-    .stack-tool-btn.selected {
-      background: var(--navy);
-      color: #fff;
-      border-color: var(--navy);
-    }
+    .lc-summary-label { font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--dim); margin-bottom: 8px; }
+    .lc-summary-body { font-size: 13px; color: var(--text); line-height: 1.6; }
 
-    .stack-result {
-      margin-top: 44px;
-      display: none;
-      border-top: 1px solid var(--rule);
-      padding-top: 40px;
-    }
-    .stack-result.show { display: block; }
-    .stack-result-header {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-bottom: 20px;
-    }
-    .stack-connections {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-    .stack-connection {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 20px;
-      background: var(--bg);
-      border: 1px solid var(--rule);
-      font-size: 13px;
-      color: var(--ink);
-    }
-    .stack-connection-dot {
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: var(--gold);
-      flex-shrink: 0;
-    }
-    .stack-empty {
-      font-size: 14px;
-      color: var(--ink-dim);
-      font-style: italic;
-    }
+    .lc-title { font-size: 18px; font-weight: 600; letter-spacing: -0.4px; color: var(--text); margin-bottom: 6px; }
+    .lc-sub { font-size: 13px; color: var(--mid); line-height: 1.6; margin-bottom: 22px; }
 
-    /* ─── ANIMATIONS ─── */
-    .reveal {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.8s ease, transform 0.8s ease;
+    .lc-form { display: flex; flex-direction: column; gap: 10px; }
+    .lc-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .lc-field {
+      display: flex; flex-direction: column; gap: 5px;
     }
-    .reveal.on { opacity: 1; transform: none; }
-    .reveal-delay-1 { transition-delay: 0.12s; }
-    .reveal-delay-2 { transition-delay: 0.24s; }
-    .reveal-delay-3 { transition-delay: 0.36s; }
+    .lc-field label { font-size: 11px; font-weight: 500; color: var(--mid); }
+    .lc-field input, .lc-field textarea {
+      font-family: 'Inter', sans-serif; font-size: 13px; color: var(--text);
+      background: var(--bg); border: 1px solid var(--border);
+      border-radius: 8px; padding: 10px 12px; outline: none;
+      transition: border-color 0.2s;
+    }
+    .lc-field input::placeholder, .lc-field textarea::placeholder { color: var(--dim); }
+    .lc-field input:focus, .lc-field textarea:focus { border-color: var(--border-b); }
+    .lc-field textarea { resize: none; min-height: 72px; line-height: 1.5; }
+    .lc-submit {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-top: 4px;
+    }
+    .lc-submit-note { font-size: 11px; color: var(--dim); }
+    .btn-dark { display: inline-flex; align-items: center; gap: 7px; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; color: white; background: var(--accent); border: none; border-radius: 9px; padding: 11px 22px; cursor: pointer; transition: opacity 0.15s; }
+    .btn-dark:hover { opacity: 0.8; }
 
-    /* ─── RESPONSIVE ─── */
-    @media (max-width: 900px) {
-      .nav-links { display: none; }
-      .service-row { grid-template-columns: 48px 1fr; }
-      .service-detail, .service-arrow { display: none; }
-      .process-grid { grid-template-columns: 1fr; }
-      .process-step { border-right: none; border-bottom: 1px solid var(--rule); padding: 40px 0; }
-      .process-step:last-child { border-bottom: none; }
-      .why-grid { grid-template-columns: 1fr; gap: 48px; }
-      .why-right { padding-top: 0; }
-      .footer-top { grid-template-columns: 1fr; gap: 40px; }
-      .section-intro { flex-direction: column; }
-      .hero-bottom { flex-direction: column; align-items: flex-start; }
-      .hero-cta-group { align-items: flex-start; }
-    }
-    @media (max-width: 600px) {
-      .brand-inner { padding: 40px 28px; flex-direction: column; gap: 32px; }
-      .cta-actions { flex-direction: column; align-items: flex-start; }
-      .footer-bottom { flex-direction: column; gap: 16px; }
-    }
+    /* Success state */
+    .lc-success { display: none; text-align: center; padding: 24px 0; }
+    .lc-success.visible { display: block; }
+    .lc-success-icon { font-size: 36px; margin-bottom: 12px; }
+    .lc-success-title { font-size: 17px; font-weight: 600; letter-spacing: -0.3px; color: var(--text); margin-bottom: 6px; }
+    .lc-success-sub { font-size: 13px; color: var(--mid); line-height: 1.65; }
   </style>
 </head>
 <body>
 
-<!-- ─── NAV ─── -->
-<nav id="navbar">
-  <a href="#" class="nav-logo">
-    <img src="logo.png" alt="Beacon Solutions" style="height:200px;width:auto;" />
-  </a>
-
-  <ul class="nav-links">
-    <li><a href="#services">Services</a></li>
-    <li><a href="#process">Process</a></li>
-    <li><a href="#why">Why Us</a></li>
-    <li><a href="#tools">Tools</a></li>
-    <li><a href="#about">About</a></li>
-  </ul>
-
-  <a href="#cta" class="nav-contact">Get in Touch</a>
-</nav>
-
-
-<!-- ─── HERO ─── -->
-<section id="hero" style="position:relative;">
-  <div class="hero-eyebrow reveal">
-    <span class="label">Business Technology Consulting</span>
-    <span class="hero-eyebrow-line"></span>
-  </div>
-
-  <h1 class="hero-headline reveal reveal-delay-1">
-    Technology that<br>works the way<br>
-    <em>you do.</em>
-  </h1>
-
-  <div class="hero-bottom reveal reveal-delay-2">
-    <p class="hero-sub">
-      We build the systems, integrations, and tools that make your business run better — faster operations, connected software, and clearer insight into what's working.
-    </p>
-    <div class="hero-cta-group">
-      <a href="#cta" class="btn-primary">
-        Start for free <span class="arrow">→</span>
+  <nav>
+    <div class="nav-inner">
+      <a href="home.html" class="nav-logo">
+        <div class="nav-logo-mark">
+          <img src="logo.png" alt="Beacon Solutions" />
+        </div>
       </a>
-      <span class="hero-note">No cost. No commitment.</span>
+      <ul class="nav-tabs">
+        <li><a href="home.html" class="active">Home</a></li>
+        <li><a href="offerings.html">Offerings</a></li>
+        <li>
+          <a href="resources.html" class="has-dropdown">Resources</a>
+          <ul class="nav-dropdown">
+            <li><a href="resources.html#diagnostics">Business Diagnostic Tools</a></li>
+            <li><a href="resources.html#tools">Production Ready Tools</a></li>
+            <li><a href="resources.html#custom">Custom Client Solutions</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="about.html" class="has-dropdown">About</a>
+          <ul class="nav-dropdown">
+            <li><a href="about.html#about-beacon">About Beacon</a></li>
+            <li><a href="about.html#founders">About Founders</a></li>
+          </ul>
+        </li>
+      </ul>
+      <a href="about.html#contact" class="nav-cta">Get in touch</a>
     </div>
-  </div>
+  </nav>
 
-  <div class="hero-scroll-hint reveal">
-    <span class="scroll-line"></span>
-    <span class="label">Scroll</span>
-  </div>
-</section>
-
-
-<!-- ─── TICKER ─── -->
-<div class="ticker" aria-hidden="true">
-  <div class="ticker-track">
-    <!-- repeated twice for seamless loop -->
-    <span class="ticker-item"><span class="ticker-dot"></span>Process Automation</span>
-    <span class="ticker-item"><span class="ticker-dot"></span>Systems Integration</span>
-    <span class="ticker-item"><span class="ticker-dot"></span>Custom Software</span>
-    <span class="ticker-item"><span class="ticker-dot"></span>Business Intelligence</span>
-    <span class="ticker-item"><span class="ticker-dot"></span>Workflow Optimisation</span>
-    <span class="ticker-item"><span class="ticker-dot"></span>Data & Reporting</span>
-    <span class="ticker-item"><span class="ticker-dot"></span>API Development</span>
-    <span class="ticker-item"><span class="ticker-dot"></span>Tech Strategy</span>
-    <span class="ticker-item"><span class="ticker-dot"></span>Process Automation</span>
-    <span class="ticker-item"><span class="ticker-dot"></span>Systems Integration</span>
-    <span class="ticker-item"><span class="ticker-dot"></span>Custom Software</span>
-    <span class="ticker-item"><span class="ticker-dot"></span>Business Intelligence</span>
-    <span class="ticker-item"><span class="ticker-dot"></span>Workflow Optimisation</span>
-    <span class="ticker-item"><span class="ticker-dot"></span>Data & Reporting</span>
-    <span class="ticker-item"><span class="ticker-dot"></span>API Development</span>
-    <span class="ticker-item"><span class="ticker-dot"></span>Tech Strategy</span>
-  </div>
-</div>
-
-
-<!-- ─── SERVICES ─── -->
-<section id="services">
-  <div class="section-intro">
-    <div>
-      <span class="label" style="color:var(--ink-dim);">What We Build</span>
-      <h2 class="section-title reveal" style="margin-top:14px;">
-        Four ways we<br>move your business<br><em>forward.</em>
-      </h2>
-    </div>
-    <p class="section-desc reveal">
-      From a single integration to a complete operational overhaul — we scope the work, build it right, and deliver solutions that grow with you.
-    </p>
-  </div>
-
-  <div class="services-list">
-    <div class="service-row reveal">
-      <span class="service-num">01</span>
-      <span class="service-name">Process Automation</span>
-      <span class="service-detail">Eliminate repetitive manual work. We map your operations and build automated workflows that free your team to focus on higher-value tasks.</span>
-      <span class="service-arrow">→</span>
-    </div>
-    <div class="service-row reveal reveal-delay-1">
-      <span class="service-num">02</span>
-      <span class="service-name">Systems Integration</span>
-      <span class="service-detail">Your tools shouldn't work in silos. We connect your software stack so data flows cleanly between platforms — no more duplicate entry, no more blind spots.</span>
-      <span class="service-arrow">→</span>
-    </div>
-    <div class="service-row reveal reveal-delay-2">
-      <span class="service-num">03</span>
-      <span class="service-name">Custom Software Development</span>
-      <span class="service-detail">When off-the-shelf doesn't cut it, we build it. Web apps, internal tools, dashboards, and APIs — delivered clean and maintained long-term.</span>
-      <span class="service-arrow">→</span>
-    </div>
-    <div class="service-row reveal reveal-delay-3">
-      <span class="service-num">04</span>
-      <span class="service-name">Reporting & Business Intelligence</span>
-      <span class="service-detail">Surface the insight buried in your data. We build dashboards and reporting systems that give leadership clear, real-time visibility into what matters.</span>
-      <span class="service-arrow">→</span>
-    </div>
-  </div>
-</section>
-
-
-<!-- ─── STATEMENT ─── -->
-<section id="statement">
-  <blockquote class="statement-quote reveal">
-    "Every hour lost to a broken process<br>is an hour your competition<br>is spending on <em>growth.</em>"
-  </blockquote>
-  <p class="statement-source reveal">Beacon Solutions — We fix the friction.</p>
-</section>
-
-
-<!-- ─── PROCESS ─── -->
-<section id="process">
-  <div class="section-intro">
-    <div>
-      <span class="label" style="color:var(--ink-dim);">How It Works</span>
-      <h2 class="section-title reveal" style="margin-top:14px;">
-        Simple.<br><em>Deliberate.</em><br>Effective.
-      </h2>
-    </div>
-    <p class="section-desc reveal">
-      We've built a process that takes your challenge from conversation to live solution without the bloat, the delays, or the guesswork.
-    </p>
-  </div>
-
-  <div class="process-grid">
-    <div class="process-step reveal">
-      <div class="step-num">01 — Discovery</div>
-      <h3 class="step-title">Understand<br>your world.</h3>
-      <p class="step-desc">A focused, free strategy session. You walk us through your operations, your pain points, and your goals — we identify exactly where the right technology creates the most impact.</p>
-    </div>
-    <div class="process-step reveal reveal-delay-1">
-      <div class="step-num">02 — Build</div>
-      <h3 class="step-title">Build with<br>precision.</h3>
-      <p class="step-desc">We design and build your solution with your team in the loop from day one. Real progress in days, not months. Feedback-driven and transparent at every stage.</p>
-    </div>
-    <div class="process-step reveal reveal-delay-2">
-      <div class="step-num">03 — Deploy</div>
-      <h3 class="step-title">Deliver and<br>improve.</h3>
-      <p class="step-desc">We ship clean, documented, and maintainable work. After go-live, we monitor, refine, and expand — because the best systems get better over time.</p>
-    </div>
-  </div>
-</section>
-
-
-<!-- ─── WHY BEACON ─── -->
-<section id="why">
-  <div class="why-grid">
-    <div class="why-left">
-      <span class="label" style="color:var(--ink-dim);">Why Beacon</span>
-      <h2 class="section-title reveal" style="margin-top:14px;">
-        A different<br>kind of firm.
-      </h2>
-      <p class="why-intro reveal">
-        We started Beacon Solutions because too many businesses are held back by technology that doesn't talk to each other, processes that were never designed to scale, and no clear picture of what's actually happening. We fix that.
-      </p>
-      <div class="why-items">
-        <div class="why-item reveal">
-          <span class="why-item-num">01</span>
-          <div>
-            <div class="why-item-title">Execution over advice</div>
-            <div class="why-item-desc">We don't hand you a strategy document and disappear. We stay until the solution is live, tested, and delivering results.</div>
-          </div>
+  <main>
+    <section class="hero">
+      <div class="hero-top">
+        <div class="hero-eyebrow">
+          <span class="hero-eyebrow-dot"></span>
+          Beacon Assistant — Online
         </div>
-        <div class="why-item reveal reveal-delay-1">
-          <span class="why-item-num">02</span>
-          <div>
-            <div class="why-item-title">Free to start, always</div>
-            <div class="why-item-desc">We earn your trust before asking for anything. Every first engagement is on us — no contracts, no pressure.</div>
+        <h1 class="hero-title">How can we help you? Ask us anything.</h1>
+        <p class="hero-sub">Get instant answers about Beacon, what we build, and how we can help your business run smarter. We're here to help — no sales pitch, no runaround.</p>
+      </div>
+
+      <div class="chat-wrap">
+        <div class="chat-window">
+          <div class="chat-header">
+            <div class="chat-avatar">
+              <svg viewBox="0 0 16 16"><path d="M8 1L2 4.5v7L8 15l6-3.5v-7L8 1z"/></svg>
+            </div>
+            <div>
+              <div class="chat-name">Beacon Assistant</div>
+              <div class="chat-status"><span class="chat-status-dot"></span>Online</div>
+            </div>
+            <span class="chat-model">Powered by AI</span>
           </div>
-        </div>
-        <div class="why-item reveal reveal-delay-2">
-          <span class="why-item-num">03</span>
-          <div>
-            <div class="why-item-title">Right tool for the job</div>
-            <div class="why-item-desc">We're not ideologically attached to any one technology. We use whatever — automation, custom code, integrations, or AI — that genuinely fits your need.</div>
+
+          <div class="chat-messages">
+            <div class="chat-welcome">
+              <div class="chat-welcome-icon">
+                <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </div>
+              <div class="chat-welcome-title">Ask us anything.</div>
+              <div class="chat-welcome-sub">Ask about our solutions, how we work, what we build, or what might be right for your specific situation. We'll point you in the right direction.</div>
+              <div class="chat-suggestions">
+                <span class="suggestion">What does Beacon do?</span>
+                <span class="suggestion">What tools do you offer?</span>
+                <span class="suggestion">How does a project work?</span>
+                <span class="suggestion">Can you automate my workflows?</span>
+                <span class="suggestion">How do I get started?</span>
+                <span class="suggestion">What's the cost?</span>
+              </div>
+            </div>
           </div>
-        </div>
-        <div class="why-item reveal reveal-delay-3">
-          <span class="why-item-num">04</span>
-          <div>
-            <div class="why-item-title">Deep integration expertise</div>
-            <div class="why-item-desc">Our strength is connecting things — platforms, data sources, teams, and workflows — into systems that actually work together.</div>
+
+          <div class="chat-input-area">
+            <div class="chat-input-row">
+              <textarea class="chat-input" id="chatInput" placeholder="Ask a question about Beacon…" rows="1"></textarea>
+              <button class="chat-send" id="sendBtn" aria-label="Send">
+                <svg viewBox="0 0 16 16"><path d="M14 8H2M8 2l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+            <p class="chat-footer-note">AI-powered assistant — coming soon</p>
           </div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <div class="why-right">
-      <div class="why-feature-block reveal">
-        <div class="wfb-label">Results that compound</div>
-        <h3 class="wfb-headline">Better systems create better decisions.</h3>
-        <p class="wfb-body">When your tools are connected, your workflows are clean, and your data is visible — every person in your business makes faster, smarter decisions. That's the compounding return on well-built technology.</p>
-        <div class="wfb-rule"></div>
-        <div class="wfb-label">We work with</div>
-        <div class="wfb-tags">
-          <span class="wfb-tag gold">Zapier / Make</span>
-          <span class="wfb-tag gold">REST APIs</span>
-          <span class="wfb-tag">Node.js</span>
-          <span class="wfb-tag">Python</span>
-          <span class="wfb-tag">React</span>
-          <span class="wfb-tag">SQL / Databases</span>
-          <span class="wfb-tag">Webhooks</span>
-          <span class="wfb-tag">AI where relevant</span>
+    <div class="section-divider"></div>
+
+    <!-- 3 INTERACTIVE TOOLS -->
+    <section class="tools-section">
+      <div class="tools-inner">
+        <div class="tools-header">
+          <div class="tools-tag">See what's possible</div>
+          <h2 class="tools-title">Find out what Beacon<br>can do for your business.</h2>
+          <p class="tools-sub">Three quick tools that turn your specific situation into a clear picture of where the opportunities are.</p>
         </div>
+
+        <div class="tool-tabs">
+          <button class="tool-tab active" onclick="switchTool('roi', this)">💰 ROI Calculator</button>
+          <button class="tool-tab" onclick="switchTool('health', this)">🩺 Business Health Check</button>
+          <button class="tool-tab" onclick="switchTool('stack', this)">🔗 Stack Mapper</button>
+        </div>
+
+        <!-- ROI CALCULATOR -->
+        <div class="tool-panel active" id="panel-roi">
+          <div class="tool-card">
+            <div class="tool-card-title">ROI Calculator</div>
+            <div class="tool-card-sub">See how much manual work is actually costing your business — in real dollars, every year.</div>
+            <div class="calc-fields">
+              <div class="calc-field">
+                <label>Team size <span id="emp-val">25 people</span></label>
+                <input type="range" id="calc-emp" min="1" max="200" value="25" oninput="calcUpdate()">
+              </div>
+              <div class="calc-field">
+                <label>Hours per person spent on manual tasks per week <span id="hrs-val">8 hrs</span></label>
+                <input type="range" id="calc-hrs" min="1" max="40" value="8" oninput="calcUpdate()">
+              </div>
+              <div class="calc-field">
+                <label>Average hourly rate <span id="rate-val">$45/hr</span></label>
+                <input type="range" id="calc-rate" min="15" max="150" value="45" step="5" oninput="calcUpdate()">
+              </div>
+            </div>
+            <div class="calc-result">
+              <div class="calc-result-main">
+                <div class="calc-result-label">Estimated annual cost of manual work</div>
+                <div class="calc-result-value" id="calc-output">$468,000</div>
+                <div class="calc-result-sub">That's time and money that could be reclaimed with the right systems.</div>
+              </div>
+              <a href="about.html#contact" class="calc-cta">
+                Let's fix this
+                <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.5h8M6.5 2.5l4 4-4 4" stroke-linecap="round"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- BUSINESS HEALTH CHECK -->
+        <div class="tool-panel" id="panel-health">
+          <div class="tool-card">
+            <div class="tool-card-title">Business Health Check</div>
+            <div class="tool-card-sub">Five quick questions about how your operations actually run today. Honest answers only — you'll get a tailored result.</div>
+            <div class="hc-questions">
+              <div class="hc-row">
+                <span class="hc-num">01</span>
+                <span class="hc-text">Your core software tools (CRM, finance, ops) share data automatically without manual entry.</span>
+                <div class="hc-btns">
+                  <button class="hc-btn yes" onclick="hcAnswer(0,'yes',this)">Yes</button>
+                  <button class="hc-btn no" onclick="hcAnswer(0,'no',this)">No</button>
+                </div>
+              </div>
+              <div class="hc-row">
+                <span class="hc-num">02</span>
+                <span class="hc-text">You have a single, reliable view of your business performance available at any time.</span>
+                <div class="hc-btns">
+                  <button class="hc-btn yes" onclick="hcAnswer(1,'yes',this)">Yes</button>
+                  <button class="hc-btn no" onclick="hcAnswer(1,'no',this)">No</button>
+                </div>
+              </div>
+              <div class="hc-row">
+                <span class="hc-num">03</span>
+                <span class="hc-text">You can generate a full performance report in under 5 minutes without touching a spreadsheet.</span>
+                <div class="hc-btns">
+                  <button class="hc-btn yes" onclick="hcAnswer(2,'yes',this)">Yes</button>
+                  <button class="hc-btn no" onclick="hcAnswer(2,'no',this)">No</button>
+                </div>
+              </div>
+              <div class="hc-row">
+                <span class="hc-num">04</span>
+                <span class="hc-text">When something breaks in your operations, you know about it before a customer tells you.</span>
+                <div class="hc-btns">
+                  <button class="hc-btn yes" onclick="hcAnswer(3,'yes',this)">Yes</button>
+                  <button class="hc-btn no" onclick="hcAnswer(3,'no',this)">No</button>
+                </div>
+              </div>
+              <div class="hc-row">
+                <span class="hc-num">05</span>
+                <span class="hc-text">Your team spends less than 2 hours per day on tasks that feel repetitive and should be automated.</span>
+                <div class="hc-btns">
+                  <button class="hc-btn yes" onclick="hcAnswer(4,'yes',this)">Yes</button>
+                  <button class="hc-btn no" onclick="hcAnswer(4,'no',this)">No</button>
+                </div>
+              </div>
+            </div>
+            <div class="hc-result" id="hc-result">
+              <div class="hc-score-bar"><div class="hc-score-fill" id="hc-fill" style="width:0%"></div></div>
+              <div class="hc-result-title" id="hc-title">—</div>
+              <div class="hc-result-body" id="hc-body">—</div>
+              <a href="about.html#contact" class="calc-cta" style="display:inline-flex;">
+                Talk to us about the gaps
+                <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.5h8M6.5 2.5l4 4-4 4" stroke-linecap="round"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- STACK MAPPER -->
+        <div class="tool-panel" id="panel-stack">
+          <div class="tool-card">
+            <div class="tool-card-title">Stack Mapper</div>
+            <div class="tool-card-sub">Select the tools your business currently uses. We'll show you exactly what Beacon can connect, automate, and improve.</div>
+            <div class="stack-cats">
+              <div>
+                <div class="stack-cat-label">CRM & Sales</div>
+                <div class="stack-tools">
+                  <button class="stack-btn" onclick="stackToggle(this)">Salesforce</button>
+                  <button class="stack-btn" onclick="stackToggle(this)">HubSpot</button>
+                  <button class="stack-btn" onclick="stackToggle(this)">Pipedrive</button>
+                  <button class="stack-btn" onclick="stackToggle(this)">Zoho CRM</button>
+                  <button class="stack-btn" onclick="stackToggle(this)">Close</button>
+                  <button class="stack-btn" onclick="stackToggle(this)">Monday CRM</button>
+                  <button class="stack-btn stack-other" onclick="toggleOther(this)">+ Other</button>
+                  <div class="stack-other-wrap"><input class="stack-other-input" placeholder="Tool name…" /><button class="stack-other-add" onclick="addOther(this)"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></button></div>
+                </div>
+              </div>
+              <div>
+                <div class="stack-cat-label">Finance & Accounting</div>
+                <div class="stack-tools">
+                  <button class="stack-btn" onclick="stackToggle(this)">QuickBooks</button>
+                  <button class="stack-btn" onclick="stackToggle(this)">Xero</button>
+                  <button class="stack-btn" onclick="stackToggle(this)">Stripe</button>
+                  <button class="stack-btn" onclick="stackToggle(this)">FreshBooks</button>
+                  <button class="stack-btn" onclick="stackToggle(this)">Wave</button>
+                  <button class="stack-btn stack-other" onclick="toggleOther(this)">+ Other</button>
+                  <div class="stack-other-wrap"><input class="stack-other-input" placeholder="Tool name…" /><button class="stack-other-add" onclick="addOther(this)"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></button></div>
+                </div>
+              </div>
+              <div>
+                <div class="stack-cat-label">Communication & Collaboration</div>
+                <div class="stack-tools">
+                  <button class="stack-btn" onclick="stackToggle(this)">Slack</button>
+                  <button class="stack-btn" onclick="stackToggle(this)">Microsoft Teams</button>
+                  <button class="stack-btn" onclick="stackToggle(this)">Gmail</button>
+                  <button class="stack-btn" onclick="stackToggle(this)">Outlook</button>
+                  <button class="stack-btn" onclick="stackToggle(this)">Zoom</button>
+                  <button class="stack-btn stack-other" onclick="toggleOther(this)">+ Other</button>
+                  <div class="stack-other-wrap"><input class="stack-other-input" placeholder="Tool name…" /><button class="stack-other-add" onclick="addOther(this)"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></button></div>
+                </div>
+              </div>
+              <div>
+                <div class="stack-cat-label">Operations & Project Management</div>
+                <div class="stack-tools">
+                  <button class="stack-btn" onclick="stackToggle(this)">Asana</button>
+                  <button class="stack-btn" onclick="stackToggle(this)">Notion</button>
+                  <button class="stack-btn" onclick="stackToggle(this)">Monday.com</button>
+                  <button class="stack-btn" onclick="stackToggle(this)">Airtable</button>
+                  <button class="stack-btn" onclick="stackToggle(this)">ClickUp</button>
+                  <button class="stack-btn" onclick="stackToggle(this)">Jira</button>
+                  <button class="stack-btn stack-other" onclick="toggleOther(this)">+ Other</button>
+                  <div class="stack-other-wrap"><input class="stack-other-input" placeholder="Tool name…" /><button class="stack-other-add" onclick="addOther(this)"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></button></div>
+                </div>
+              </div>
+              <div>
+                <div class="stack-cat-label">E-commerce & Marketing</div>
+                <div class="stack-tools">
+                  <button class="stack-btn" onclick="stackToggle(this)">Shopify</button>
+                  <button class="stack-btn" onclick="stackToggle(this)">WooCommerce</button>
+                  <button class="stack-btn" onclick="stackToggle(this)">Mailchimp</button>
+                  <button class="stack-btn" onclick="stackToggle(this)">Klaviyo</button>
+                  <button class="stack-btn" onclick="stackToggle(this)">Google Analytics</button>
+                  <button class="stack-btn stack-other" onclick="toggleOther(this)">+ Other</button>
+                  <div class="stack-other-wrap"><input class="stack-other-input" placeholder="Tool name…" /><button class="stack-other-add" onclick="addOther(this)"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></button></div>
+                </div>
+              </div>
+            </div>
+            <div class="stack-result" id="stack-result">
+              <div class="stack-result-empty" id="stack-empty">Select the tools above to see what Beacon can do with your stack.</div>
+              <div id="stack-output" style="display:none;">
+                <div class="stack-result-title">What we can build with your stack</div>
+                <div class="stack-result-items" id="stack-items"></div>
+              </div>
+            </div>
+            <div style="margin-top:16px;display:none;" id="stack-cta-wrap">
+              <a href="about.html#contact" class="calc-cta">
+                See the full picture
+                <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.5h8M6.5 2.5l4 4-4 4" stroke-linecap="round"/></svg>
+              </a>
+            </div>
+          </div>
+        </div>
+
       </div>
+    </section>
+
+    <div class="trust-strip">
+      <span class="trust-item">
+        <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Midwest-based, client-first
+      </span>
+      <span class="trust-item">
+        <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        Built for small &amp; mid-size businesses
+      </span>
+      <span class="trust-item">
+        <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        Real solutions, not proposals
+      </span>
     </div>
-  </div>
-</section>
+  </main>
 
-
-<!-- ─── TOOLS ─── -->
-<section id="tools">
-  <div class="section-intro">
-    <div>
-      <span class="label" style="color:var(--ink-dim);">Interactive Tools</span>
-      <h2 class="section-title reveal" style="margin-top:14px;">
-        See what's possible<br>for <em>your</em> business.
-      </h2>
-    </div>
-    <p class="section-desc reveal">
-      Don't take our word for it. Use one of these tools to get a clear, personalised picture of where technology can move the needle for you.
-    </p>
-  </div>
-
-  <!-- Tab Selector -->
-  <div class="tools-selector reveal">
-    <div class="tool-tab active" onclick="selectTool('a')">
-      <div class="tool-tab-letter">A</div>
-      <div class="tool-tab-title">Efficiency Audit</div>
-      <div class="tool-tab-desc">Find out exactly how much manual work is costing you — in hours and dollars.</div>
-    </div>
-    <div class="tool-tab" onclick="selectTool('b')">
-      <div class="tool-tab-letter">B</div>
-      <div class="tool-tab-title">Systems Health Check</div>
-      <div class="tool-tab-desc">Five questions to pinpoint where your tech stack is holding you back.</div>
-    </div>
-    <div class="tool-tab" onclick="selectTool('c')">
-      <div class="tool-tab-letter">C</div>
-      <div class="tool-tab-title">Tech Stack Mapper</div>
-      <div class="tool-tab-desc">Select the tools you use and see what's possible to connect and automate.</div>
-    </div>
-  </div>
-
-  <!-- Tool Panels -->
-  <div class="tool-panels">
-
-    <!-- Panel A: Efficiency Calculator -->
-    <div class="tool-panel active" id="panel-a">
-      <div class="calc-grid">
-        <div class="calc-inputs">
-          <div class="calc-field">
-            <label>Number of employees</label>
-            <input type="range" id="calc-employees" min="1" max="500" value="25" oninput="calcUpdate()">
-            <div class="calc-field-val" id="calc-employees-val">25</div>
-          </div>
-          <div class="calc-field">
-            <label>Manual task hours per employee / week</label>
-            <input type="range" id="calc-hours" min="1" max="40" value="8" oninput="calcUpdate()">
-            <div class="calc-field-val" id="calc-hours-val">8 hrs</div>
-          </div>
-          <div class="calc-field">
-            <label>Average hourly rate ($)</label>
-            <input type="range" id="calc-rate" min="15" max="200" value="45" step="5" oninput="calcUpdate()">
-            <div class="calc-field-val" id="calc-rate-val">$45 / hr</div>
-          </div>
-          <a href="#cta" class="calc-cta">Recover this time with Beacon →</a>
-        </div>
-        <div class="calc-results">
-          <div class="calc-result-item">
-            <div class="calc-result-label">Annual hours lost to manual work</div>
-            <div class="calc-result-value" id="res-hours">10,400</div>
-            <div class="calc-result-sub">across your team</div>
-          </div>
-          <div class="calc-result-item">
-            <div class="calc-result-label">Annual cost of inefficiency</div>
-            <div class="calc-result-value" id="res-cost">$468,000</div>
-            <div class="calc-result-sub">in lost productive capacity</div>
-          </div>
-          <div class="calc-result-item">
-            <div class="calc-result-label">3-year compounded cost</div>
-            <div class="calc-result-value" id="res-3yr">$1.4M</div>
-            <div class="calc-result-sub">if nothing changes</div>
-          </div>
-          <div class="calc-result-item">
-            <div class="calc-result-label">Recoverable with automation</div>
-            <div class="calc-result-value highlight" id="res-save">$328,000</div>
-            <div class="calc-result-sub">estimated 70% recapture rate</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Panel B: Health Check -->
-    <div class="tool-panel" id="panel-b">
-      <div class="health-questions">
-        <div class="hq-item">
-          <span class="hq-num">01</span>
-          <span class="hq-text">Your tools automatically share data with each other — no manual exports or copy-pasting.</span>
-          <div class="hq-btns">
-            <button class="hq-btn yes" onclick="hqAnswer(0,'yes',this)">Yes</button>
-            <button class="hq-btn no" onclick="hqAnswer(0,'no',this)">No</button>
-          </div>
-        </div>
-        <div class="hq-item">
-          <span class="hq-num">02</span>
-          <span class="hq-text">Your team has a single, reliable source of truth for business performance data.</span>
-          <div class="hq-btns">
-            <button class="hq-btn yes" onclick="hqAnswer(1,'yes',this)">Yes</button>
-            <button class="hq-btn no" onclick="hqAnswer(1,'no',this)">No</button>
-          </div>
-        </div>
-        <div class="hq-item">
-          <span class="hq-num">03</span>
-          <span class="hq-text">You can generate a full performance report in under 5 minutes — without touching a spreadsheet.</span>
-          <div class="hq-btns">
-            <button class="hq-btn yes" onclick="hqAnswer(2,'yes',this)">Yes</button>
-            <button class="hq-btn no" onclick="hqAnswer(2,'no',this)">No</button>
-          </div>
-        </div>
-        <div class="hq-item">
-          <span class="hq-num">04</span>
-          <span class="hq-text">Your customer-facing and internal systems are fully connected and in sync.</span>
-          <div class="hq-btns">
-            <button class="hq-btn yes" onclick="hqAnswer(3,'yes',this)">Yes</button>
-            <button class="hq-btn no" onclick="hqAnswer(3,'no',this)">No</button>
-          </div>
-        </div>
-        <div class="hq-item">
-          <span class="hq-num">05</span>
-          <span class="hq-text">When something in your operations breaks, you know immediately — before a customer tells you.</span>
-          <div class="hq-btns">
-            <button class="hq-btn yes" onclick="hqAnswer(4,'yes',this)">Yes</button>
-            <button class="hq-btn no" onclick="hqAnswer(4,'no',this)">No</button>
-          </div>
-        </div>
-      </div>
-      <div class="health-result" id="health-result">
-        <div class="health-score-bar"><div class="health-score-fill" id="health-fill"></div></div>
-        <div class="health-result-label" id="health-label">Your Result</div>
-        <div class="health-result-title" id="health-title">—</div>
-        <div class="health-result-body" id="health-body">—</div>
-        <a href="#cta" class="calc-cta" style="margin-top:28px;">Talk to us about the gaps →</a>
-      </div>
-    </div>
-
-    <!-- Panel C: Stack Mapper -->
-    <div class="tool-panel" id="panel-c">
-      <p class="stack-intro">Select every tool your business currently uses. We'll show you exactly what we can connect, automate, and improve.</p>
-      <div class="stack-categories">
-        <div>
-          <div class="stack-cat-label">CRM & Sales</div>
-          <div class="stack-tools-row">
-            <button class="stack-tool-btn" onclick="stackToggle(this,'Salesforce')">Salesforce</button>
-            <button class="stack-tool-btn" onclick="stackToggle(this,'HubSpot')">HubSpot</button>
-            <button class="stack-tool-btn" onclick="stackToggle(this,'Pipedrive')">Pipedrive</button>
-            <button class="stack-tool-btn" onclick="stackToggle(this,'Zoho CRM')">Zoho CRM</button>
-            <button class="stack-tool-btn" onclick="stackToggle(this,'Close')">Close</button>
-          </div>
-        </div>
-        <div>
-          <div class="stack-cat-label">Finance & Accounting</div>
-          <div class="stack-tools-row">
-            <button class="stack-tool-btn" onclick="stackToggle(this,'QuickBooks')">QuickBooks</button>
-            <button class="stack-tool-btn" onclick="stackToggle(this,'Xero')">Xero</button>
-            <button class="stack-tool-btn" onclick="stackToggle(this,'Stripe')">Stripe</button>
-            <button class="stack-tool-btn" onclick="stackToggle(this,'FreshBooks')">FreshBooks</button>
-            <button class="stack-tool-btn" onclick="stackToggle(this,'Wave')">Wave</button>
-          </div>
-        </div>
-        <div>
-          <div class="stack-cat-label">Communication & Collaboration</div>
-          <div class="stack-tools-row">
-            <button class="stack-tool-btn" onclick="stackToggle(this,'Slack')">Slack</button>
-            <button class="stack-tool-btn" onclick="stackToggle(this,'Microsoft Teams')">Microsoft Teams</button>
-            <button class="stack-tool-btn" onclick="stackToggle(this,'Gmail')">Gmail</button>
-            <button class="stack-tool-btn" onclick="stackToggle(this,'Outlook')">Outlook</button>
-            <button class="stack-tool-btn" onclick="stackToggle(this,'Zoom')">Zoom</button>
-          </div>
-        </div>
-        <div>
-          <div class="stack-cat-label">Project Management</div>
-          <div class="stack-tools-row">
-            <button class="stack-tool-btn" onclick="stackToggle(this,'Notion')">Notion</button>
-            <button class="stack-tool-btn" onclick="stackToggle(this,'Asana')">Asana</button>
-            <button class="stack-tool-btn" onclick="stackToggle(this,'Monday.com')">Monday.com</button>
-            <button class="stack-tool-btn" onclick="stackToggle(this,'Jira')">Jira</button>
-            <button class="stack-tool-btn" onclick="stackToggle(this,'ClickUp')">ClickUp</button>
-            <button class="stack-tool-btn" onclick="stackToggle(this,'Trello')">Trello</button>
-          </div>
-        </div>
-        <div>
-          <div class="stack-cat-label">E-commerce & Marketing</div>
-          <div class="stack-tools-row">
-            <button class="stack-tool-btn" onclick="stackToggle(this,'Shopify')">Shopify</button>
-            <button class="stack-tool-btn" onclick="stackToggle(this,'WooCommerce')">WooCommerce</button>
-            <button class="stack-tool-btn" onclick="stackToggle(this,'Mailchimp')">Mailchimp</button>
-            <button class="stack-tool-btn" onclick="stackToggle(this,'Klaviyo')">Klaviyo</button>
-            <button class="stack-tool-btn" onclick="stackToggle(this,'ActiveCampaign')">ActiveCampaign</button>
-          </div>
-        </div>
-        <div>
-          <div class="stack-cat-label">Data & Analytics</div>
-          <div class="stack-tools-row">
-            <button class="stack-tool-btn" onclick="stackToggle(this,'Google Analytics')">Google Analytics</button>
-            <button class="stack-tool-btn" onclick="stackToggle(this,'Airtable')">Airtable</button>
-            <button class="stack-tool-btn" onclick="stackToggle(this,'Google Sheets')">Google Sheets</button>
-            <button class="stack-tool-btn" onclick="stackToggle(this,'Tableau')">Tableau</button>
-            <button class="stack-tool-btn" onclick="stackToggle(this,'Power BI')">Power BI</button>
-          </div>
-        </div>
-      </div>
-      <div class="stack-result" id="stack-result">
-        <div class="stack-result-header">Integration Opportunities Identified</div>
-        <div class="stack-connections" id="stack-connections"></div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-
-<!-- ─── BRAND / LOGO FEATURE ─── -->
-<section id="about" style="padding: 0 0 100px;">
-  <div style="padding: 0 6%;">
-    <div class="brand-inner reveal">
-      <!-- Full logo representation -->
-      <div class="brand-logo-full">
-        <img src="logo.png" alt="Beacon Solutions" style="width:200px;height:auto;" />
-      </div>
-
-      <div class="brand-text">
-        <p>Beacon Solutions was built on one belief: the best technology is <strong style="color:var(--navy);">invisible</strong>. It just works — quietly, reliably, in the background — letting your team focus on what they actually do best.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- ─── CTA ─── -->
-<section id="cta">
-  <div class="cta-inner">
-    <div class="cta-eyebrow reveal">
-      <span class="label">Get Started</span>
-      <span class="cta-eyebrow-line"></span>
-    </div>
-    <h2 class="cta-headline reveal">
-      Let's build<br>something<br><em>extraordinary.</em>
-    </h2>
-    <div class="cta-actions reveal">
-      <a href="mailto:hello@beaconsolutions.ai" class="btn-cta">
-        Book a free strategy call →
-      </a>
-      <a href="mailto:hello@beaconsolutions.ai" class="cta-sub-link">
-        Or send us a message
-      </a>
-    </div>
-    <p class="cta-free-note reveal">Free to start · No commitment · Results first</p>
-  </div>
-</section>
-
-
-<!-- ─── FOOTER ─── -->
-<footer>
-  <div class="footer-top">
-    <div>
-      <div class="footer-brand-logo">
-        <img src="logo.png" alt="Beacon Solutions"
-             style="height:44px;width:auto;filter:brightness(0) invert(1);opacity:0.7;" />
-      </div>
-      <p class="footer-brand-desc">Technology consulting for businesses that want to operate smarter — connected systems, streamlined processes, and real visibility into performance.</p>
-    </div>
-
-    <div>
-      <h4 class="footer-col-title">Services</h4>
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-copy">© 2026 Beacon Solutions</span>
       <ul class="footer-links">
-        <li><a href="#services">Process Automation</a></li>
-        <li><a href="#services">Systems Integration</a></li>
-        <li><a href="#services">Custom Software</a></li>
-        <li><a href="#services">Reporting & BI</a></li>
+        <li><a href="offerings.html">Offerings</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="about.html#contact">Contact</a></li>
       </ul>
     </div>
+  </footer>
 
-    <div>
-      <h4 class="footer-col-title">Company</h4>
-      <ul class="footer-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#process">How It Works</a></li>
-        <li><a href="#cta">Contact</a></li>
-        <li><a href="#cta">Free Consultation</a></li>
-      </ul>
+  <!-- LEAD CAPTURE PANEL -->
+  <div class="lc-overlay" id="lcOverlay">
+    <div class="lc-panel">
+      <div class="lc-close" onclick="closeCapture()">
+        <svg viewBox="0 0 12 12"><line x1="1" y1="1" x2="11" y2="11"/><line x1="11" y1="1" x2="1" y2="11"/></svg>
+      </div>
+
+      <!-- Form state -->
+      <div id="lc-form-state">
+        <div class="lc-summary">
+          <div class="lc-summary-label">Your results</div>
+          <div class="lc-summary-body" id="lc-summary-body">—</div>
+        </div>
+        <div class="lc-title">Want us to walk you through what this means?</div>
+        <div class="lc-sub">Drop your details below and we'll send you a personalized breakdown — along with specific ways Beacon can help based on what you just shared.</div>
+        <form class="lc-form" id="lcForm" onsubmit="submitCapture(event)">
+          <div class="lc-row">
+            <div class="lc-field">
+              <label>Your name *</label>
+              <input type="text" id="lc-name" placeholder="Jane Smith" required />
+            </div>
+            <div class="lc-field">
+              <label>Email address *</label>
+              <input type="email" id="lc-email" placeholder="jane@company.com" required />
+            </div>
+          </div>
+          <div class="lc-field">
+            <label>Company name</label>
+            <input type="text" id="lc-company" placeholder="Your company" />
+          </div>
+          <div class="lc-field">
+            <label>Anything else you'd like us to know? (optional)</label>
+            <textarea id="lc-message" placeholder="Tell us about your biggest operational challenge…"></textarea>
+          </div>
+          <div class="lc-submit">
+            <span class="lc-submit-note">We respond within 24 hours — no sales pitch.</span>
+            <button type="submit" class="btn-dark">
+              Send my results
+              <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.5h8M6.5 2.5l4 4-4 4" stroke-linecap="round"/></svg>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Success state -->
+      <div class="lc-success" id="lc-success">
+        <div class="lc-success-icon">✅</div>
+        <div class="lc-success-title">We've got your results.</div>
+        <div class="lc-success-sub">Scott or Matt will reach out within 24 hours with a personalized breakdown and some concrete ideas for your business. Keep an eye on your inbox.</div>
+      </div>
     </div>
   </div>
 
-  <div class="footer-bottom">
-    <p class="footer-copy">© 2026 <strong>Beacon Solutions</strong>. All rights reserved.</p>
-    <div class="footer-socials">
-      <a href="#">LinkedIn</a>
-      <a href="#">Twitter / X</a>
-      <a href="#">Instagram</a>
-    </div>
-  </div>
-</footer>
-
-
-<script>
-  // Nav scroll
-  const nav = document.getElementById('navbar');
-  window.addEventListener('scroll', () => {
-    nav.classList.toggle('scrolled', window.scrollY > 10);
-  });
-
-  // Reveal on scroll
-  const reveals = document.querySelectorAll('.reveal');
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
+  <script>
+    // ── CHAT ──
+    const input = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('sendBtn');
+    input.addEventListener('input', () => {
+      input.style.height = 'auto';
+      input.style.height = Math.min(input.scrollHeight, 120) + 'px';
+      sendBtn.classList.toggle('ready', input.value.trim().length > 0);
     });
-  }, { threshold: 0.08 });
-  reveals.forEach(el => io.observe(el));
+    input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) e.preventDefault(); });
+    document.querySelectorAll('.suggestion').forEach(btn => {
+      btn.addEventListener('click', () => {
+        input.value = btn.textContent;
+        input.dispatchEvent(new Event('input'));
+        input.focus();
+      });
+    });
 
-  // Trigger hero reveals immediately
-  document.querySelectorAll('#hero .reveal').forEach((el, i) => {
-    setTimeout(() => el.classList.add('on'), 100 + i * 120);
-  });
-
-  // ─── TOOL TABS ───
-  function selectTool(id) {
-    document.querySelectorAll('.tool-tab').forEach(t => t.classList.remove('active'));
-    document.querySelectorAll('.tool-panel').forEach(p => p.classList.remove('active'));
-    document.querySelector(`.tool-tab:nth-child(${id === 'a' ? 1 : id === 'b' ? 2 : 3})`).classList.add('active');
-    document.getElementById('panel-' + id).classList.add('active');
-  }
-
-  // ─── TOOL A: EFFICIENCY CALCULATOR ───
-  function fmt(n) {
-    if (n >= 1000000) return '$' + (n / 1000000).toFixed(1) + 'M';
-    if (n >= 1000) return '$' + Math.round(n / 1000) + 'K';
-    return '$' + n.toLocaleString();
-  }
-  function fmtHrs(n) {
-    if (n >= 1000) return (n / 1000).toFixed(1) + 'K';
-    return n.toLocaleString();
-  }
-  function calcUpdate() {
-    const emp   = +document.getElementById('calc-employees').value;
-    const hrs   = +document.getElementById('calc-hours').value;
-    const rate  = +document.getElementById('calc-rate').value;
-    document.getElementById('calc-employees-val').textContent = emp;
-    document.getElementById('calc-hours-val').textContent = hrs + ' hrs';
-    document.getElementById('calc-rate-val').textContent = '$' + rate + ' / hr';
-    const annualHrs  = emp * hrs * 52;
-    const annualCost = annualHrs * rate;
-    const threeYr    = annualCost * 3;
-    const saveable   = Math.round(annualCost * 0.7);
-    document.getElementById('res-hours').textContent = fmtHrs(annualHrs);
-    document.getElementById('res-cost').textContent  = fmt(annualCost);
-    document.getElementById('res-3yr').textContent   = fmt(threeYr);
-    document.getElementById('res-save').textContent  = fmt(saveable);
-  }
-  calcUpdate();
-
-  // ─── TOOL B: HEALTH CHECK ───
-  const hqAnswers = [null, null, null, null, null];
-  const hqResults = [
-    {
-      score: [0,1],
-      label: 'Significant Gaps Identified',
-      title: 'Your systems are working against you.',
-      body: 'The data points to real friction — disconnected tools, manual processes, and limited visibility are costing you time and money every day. The good news: this is exactly what we fix. A single engagement with Beacon typically recovers 60–80% of that inefficiency within 60 days.'
-    },
-    {
-      score: [2,3],
-      label: 'Room to Grow',
-      title: 'Solid foundation. Untapped potential.',
-      body: 'You\'ve built some good habits, but there are clear gaps where the right technology would make a meaningful difference. The biggest wins are usually in connecting the systems you already have — so they work as one instead of several.'
-    },
-    {
-      score: [4,5],
-      label: 'Well Integrated',
-      title: 'You\'re ahead of the curve.',
-      body: 'Your operations are in strong shape. The next frontier is optimisation — smarter reporting, predictive insights, and automation that compounds over time. We can help you find the hidden 20% that takes a good system to a great one.'
+    // ── TOOL TABS ──
+    function switchTool(id, btn) {
+      document.querySelectorAll('.tool-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tool-tab').forEach(t => t.classList.remove('active'));
+      document.getElementById('panel-' + id).classList.add('active');
+      btn.classList.add('active');
     }
-  ];
-  function hqAnswer(idx, val, btn) {
-    const row = btn.closest('.hq-item');
-    row.querySelectorAll('.hq-btn').forEach(b => b.classList.remove('selected'));
-    btn.classList.add('selected');
-    hqAnswers[idx] = val === 'yes';
-    const answered = hqAnswers.filter(a => a !== null).length;
-    if (answered === 5) {
-      const score = hqAnswers.filter(Boolean).length;
-      const result = hqResults.find(r => score >= r.score[0] && score <= r.score[1]);
-      document.getElementById('health-label').textContent = result.label;
-      document.getElementById('health-title').textContent = result.title;
-      document.getElementById('health-body').textContent  = result.body;
-      const pct = (score / 5) * 100;
-      document.getElementById('health-fill').style.width = pct + '%';
-      const res = document.getElementById('health-result');
-      res.classList.add('show');
-      setTimeout(() => res.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 100);
-    }
-  }
 
-  // ─── TOOL C: STACK MAPPER ───
-  const stackSelected = new Set();
-  const integrationMap = {
-    'Salesforce':       ['HubSpot','Slack','Gmail','Outlook','Stripe','QuickBooks','Xero','Mailchimp','Klaviyo','Google Analytics','Airtable','Google Sheets','Notion','Asana','Jira'],
-    'HubSpot':          ['Salesforce','Slack','Gmail','Outlook','Stripe','Mailchimp','Klaviyo','ActiveCampaign','Google Analytics','Airtable','Notion','Shopify'],
-    'Pipedrive':        ['Slack','Gmail','Mailchimp','Stripe','Google Sheets','Zapier'],
-    'QuickBooks':       ['Salesforce','HubSpot','Stripe','Shopify','WooCommerce','Airtable','Google Sheets','Slack'],
-    'Xero':             ['Salesforce','HubSpot','Stripe','Shopify','WooCommerce','Airtable','Google Sheets','Slack'],
-    'Stripe':           ['Salesforce','HubSpot','QuickBooks','Xero','Shopify','WooCommerce','Slack','Mailchimp','Airtable'],
-    'Slack':            ['Salesforce','HubSpot','Stripe','QuickBooks','Asana','Jira','Monday.com','Notion','ClickUp','Shopify','Google Analytics','Google Sheets','Airtable'],
-    'Microsoft Teams':  ['Salesforce','HubSpot','Asana','Jira','Monday.com','Outlook','Stripe','Power BI'],
-    'Gmail':            ['Salesforce','HubSpot','Pipedrive','Mailchimp','Klaviyo','Airtable','Google Sheets'],
-    'Shopify':          ['Salesforce','HubSpot','QuickBooks','Xero','Stripe','Klaviyo','Mailchimp','Google Analytics','Airtable'],
-    'WooCommerce':      ['QuickBooks','Xero','Stripe','Mailchimp','Klaviyo','Google Analytics','Google Sheets'],
-    'Mailchimp':        ['Salesforce','HubSpot','Shopify','WooCommerce','Stripe','Google Analytics','Airtable'],
-    'Klaviyo':          ['Shopify','WooCommerce','HubSpot','Salesforce','Google Analytics'],
-    'Notion':           ['Slack','Asana','GitHub','Google Analytics','Airtable','HubSpot'],
-    'Asana':            ['Slack','Microsoft Teams','Salesforce','HubSpot','Google Sheets','Airtable'],
-    'Jira':             ['Slack','Microsoft Teams','GitHub','Salesforce','HubSpot','Google Sheets'],
-    'Google Analytics': ['Salesforce','HubSpot','Shopify','WooCommerce','Airtable','Google Sheets','Slack','Tableau','Power BI'],
-    'Airtable':         ['Salesforce','HubSpot','Slack','Stripe','Google Sheets','Notion','Asana','Shopify','Mailchimp'],
-    'Google Sheets':    ['Salesforce','HubSpot','QuickBooks','Xero','Stripe','Airtable','Google Analytics','Slack','Asana'],
-    'Tableau':          ['Salesforce','Google Analytics','Power BI','Google Sheets','Airtable','QuickBooks'],
-    'Power BI':         ['Salesforce','Google Analytics','Tableau','Microsoft Teams','Outlook','QuickBooks','Xero'],
-  };
-  function stackToggle(btn, tool) {
-    btn.classList.toggle('selected');
-    if (stackSelected.has(tool)) stackSelected.delete(tool);
-    else stackSelected.add(tool);
-    stackUpdate();
-  }
-  function stackUpdate() {
-    const result  = document.getElementById('stack-result');
-    const container = document.getElementById('stack-connections');
-    container.innerHTML = '';
-    if (stackSelected.size < 2) {
-      result.classList.remove('show');
-      return;
+    // ── ROI CALCULATOR ──
+    let roiData = {};
+    function calcUpdate() {
+      const emp  = +document.getElementById('calc-emp').value;
+      const hrs  = +document.getElementById('calc-hrs').value;
+      const rate = +document.getElementById('calc-rate').value;
+      document.getElementById('emp-val').textContent  = emp + ' people';
+      document.getElementById('hrs-val').textContent  = hrs + ' hrs';
+      document.getElementById('rate-val').textContent = '$' + rate + '/hr';
+      const annual = emp * hrs * rate * 52;
+      document.getElementById('calc-output').textContent =
+        '$' + annual.toLocaleString('en-US', { maximumFractionDigits: 0 });
+      roiData = { emp, hrs, rate, annual };
     }
-    const pairs = new Set();
-    stackSelected.forEach(toolA => {
-      const compatible = integrationMap[toolA] || [];
-      compatible.forEach(toolB => {
-        if (stackSelected.has(toolB)) {
-          const key = [toolA, toolB].sort().join('|');
-          pairs.add(key);
+    calcUpdate();
+
+    // Wire ROI "Let's fix this" to open capture
+    document.querySelector('#panel-roi .calc-cta').addEventListener('click', function(e) {
+      e.preventDefault();
+      const val = '$' + roiData.annual.toLocaleString('en-US', { maximumFractionDigits: 0 });
+      openCapture(
+        `ROI Calculator — ${roiData.emp} people × ${roiData.hrs} hrs/week @ $${roiData.rate}/hr = ${val}/year in manual work costs.`,
+        'roi'
+      );
+    });
+
+    // ── HEALTH CHECK ──
+    const hcAnswers = [null, null, null, null, null];
+    const hcQuestions = [
+      'Core tools share data automatically',
+      'Single reliable view of performance',
+      'Reports in under 5 minutes',
+      'Know about issues before customers do',
+      'Less than 2 hrs/day on repetitive tasks'
+    ];
+    function hcAnswer(idx, val, btn) {
+      const row = btn.closest('.hc-row');
+      row.querySelectorAll('.hc-btn').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+      hcAnswers[idx] = val;
+      if (hcAnswers.every(a => a !== null)) showHcResult();
+    }
+    function showHcResult() {
+      const yeses = hcAnswers.filter(a => a === 'yes').length;
+      const pct = (yeses / 5) * 100;
+      const titles = [
+        'Significant opportunity ahead.',
+        'There\'s clear room to improve.',
+        'You\'re partway there — gaps remain.',
+        'Solid foundation, a few things to tighten.',
+        'You\'re running lean — let\'s keep it that way.'
+      ];
+      const bodies = [
+        'Your operations have multiple disconnected points that are costing you time and visibility every day. Beacon can help you identify and fix the highest-impact gaps first.',
+        'A few key systems improvements could meaningfully reduce manual work and improve how your business runs. We can help you prioritize and execute.',
+        'Some things are working well — but there are real opportunities to connect the gaps, reduce manual effort, and get better visibility into your operations.',
+        'Your operations are mostly connected and visible. With a few targeted improvements, you could be running nearly friction-free.',
+        'You\'re already operating at a high level. We can help you stay ahead — whether that\'s maintaining what\'s working or adding new capabilities as your business scales.'
+      ];
+      const result = document.getElementById('hc-result');
+      document.getElementById('hc-fill').style.width = pct + '%';
+      document.getElementById('hc-title').textContent = titles[yeses];
+      document.getElementById('hc-body').textContent = bodies[yeses];
+      result.classList.add('visible');
+      result.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+      // Auto-open capture after a short delay
+      const summary = hcQuestions.map((q, i) =>
+        `${hcAnswers[i] === 'yes' ? '✓' : '✗'} ${q}`
+      ).join(' | ');
+      setTimeout(() => openCapture(
+        `Health Check Score: ${yeses}/5 — "${titles[yeses]}" | Answers: ${summary}`,
+        'health'
+      ), 800);
+    }
+
+    // Wire Health Check "Talk to us" link
+    document.querySelector('#panel-health .calc-cta').addEventListener('click', function(e) {
+      e.preventDefault();
+      const yeses = hcAnswers.filter(a => a !== null && a === 'yes').length;
+      const answered = hcAnswers.filter(a => a !== null).length;
+      const summary = answered > 0
+        ? hcQuestions.map((q, i) => hcAnswers[i] ? `${hcAnswers[i] === 'yes' ? '✓' : '✗'} ${q}` : `– ${q}`).join(' | ')
+        : 'No answers recorded yet.';
+      openCapture(`Health Check: ${yeses}/${answered} systems healthy | ${summary}`, 'health');
+    });
+
+    // ── STACK MAPPER ──
+    const stackMap = {
+      'Salesforce':       ['CRM → Finance auto-sync', 'Lead scoring automation', 'Sales pipeline reports'],
+      'HubSpot':          ['CRM → email sequence automation', 'Deal pipeline alerts', 'Contact enrichment agent'],
+      'Pipedrive':        ['Pipeline automation', 'Activity reminders agent', 'Deal reporting'],
+      'Zoho CRM':         ['Zoho → accounting sync', 'Lead workflow automation'],
+      'Close':            ['Outreach automation', 'Follow-up sequencing'],
+      'Monday CRM':       ['CRM pipeline automation', 'Team notification workflows'],
+      'QuickBooks':       ['Invoice automation', 'Expense categorization agent', 'Financial reporting'],
+      'Xero':             ['Xero → CRM sync', 'Invoice reminders automation'],
+      'Stripe':           ['Payment → accounting sync', 'Revenue dashboards', 'Dunning automation'],
+      'FreshBooks':       ['Invoice workflow automation', 'Time tracking sync'],
+      'Wave':             ['Expense sync automation', 'Financial summary reports'],
+      'Slack':            ['Ops alerts to Slack', 'Approval workflow bot', 'Daily digest automations'],
+      'Microsoft Teams':  ['Teams notification workflows', 'Meeting summary agent'],
+      'Gmail':            ['Email triage automation', 'Follow-up reminders', 'Contact sync'],
+      'Outlook':          ['Calendar + CRM sync', 'Email workflow automation'],
+      'Zoom':             ['Meeting summary agent', 'Recording transcription workflow'],
+      'Asana':            ['Task creation from email/Slack', 'Project reporting automation'],
+      'Notion':           ['Notion knowledge base agent', 'Documentation automation'],
+      'Monday.com':       ['Board automation', 'Cross-team status reporting'],
+      'Airtable':         ['Airtable → CRM sync', 'Custom workflow builder'],
+      'ClickUp':          ['Task automation', 'Sprint reporting agent'],
+      'Jira':             ['Bug triage automation', 'Sprint summary reports'],
+      'Shopify':          ['Order → fulfillment automation', 'Inventory alerts', 'Customer win-back flows'],
+      'WooCommerce':      ['Order processing automation', 'Abandoned cart recovery'],
+      'Mailchimp':        ['Audience segmentation automation', 'Campaign performance reports'],
+      'Klaviyo':          ['Behavioral email automation', 'Revenue attribution dashboard'],
+      'Google Analytics': ['Traffic reporting agent', 'Anomaly detection alerts'],
+    };
+    const selected = new Set();
+    function stackToggle(btn) {
+      const tool = btn.textContent.trim();
+      btn.classList.toggle('selected');
+      selected.has(tool) ? selected.delete(tool) : selected.add(tool);
+      updateStackResult();
+    }
+    function updateStackResult() {
+      const empty = document.getElementById('stack-empty');
+      const output = document.getElementById('stack-output');
+      const items = document.getElementById('stack-items');
+      const ctaWrap = document.getElementById('stack-cta-wrap');
+      if (selected.size === 0) {
+        empty.style.display = ''; output.style.display = 'none'; ctaWrap.style.display = 'none'; return;
+      }
+      const capabilities = new Set();
+      selected.forEach(tool => { if (stackMap[tool]) stackMap[tool].forEach(c => capabilities.add(c)); });
+      items.innerHTML = [...capabilities].map(c => `<span class="stack-result-item">${c}</span>`).join('');
+      empty.style.display = 'none'; output.style.display = ''; ctaWrap.style.display = '';
+    }
+
+    // ── STACK OTHER ──
+    function toggleOther(btn) {
+      const wrap = btn.nextElementSibling;
+      const isVisible = wrap.classList.contains('visible');
+      wrap.classList.toggle('visible', !isVisible);
+      if (!isVisible) {
+        wrap.querySelector('.stack-other-input').focus();
+      }
+    }
+
+    function addOther(addBtn) {
+      const wrap = addBtn.closest('.stack-other-wrap');
+      const input = wrap.querySelector('.stack-other-input');
+      const tool = input.value.trim();
+      if (!tool) return;
+
+      // Create a new selected chip and insert before the "+ Other" button
+      const otherBtn = wrap.previousElementSibling;
+      const chip = document.createElement('button');
+      chip.className = 'stack-btn selected';
+      chip.textContent = tool;
+      chip.onclick = function() { stackToggle(this); };
+      otherBtn.parentNode.insertBefore(chip, otherBtn);
+
+      // Add to selected set
+      selected.add(tool);
+
+      // Clear input and hide
+      input.value = '';
+      wrap.classList.remove('visible');
+      updateStackResult();
+    }
+
+    // Allow Enter key to submit in the other input
+    document.querySelectorAll('.stack-other-input').forEach(inp => {
+      inp.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addOther(this.nextElementSibling);
+        }
+        if (e.key === 'Escape') {
+          this.value = '';
+          this.closest('.stack-other-wrap').classList.remove('visible');
         }
       });
     });
-    if (pairs.size === 0) {
-      container.innerHTML = '<span class="stack-empty">Select more tools to reveal integration opportunities.</span>';
-    } else {
-      pairs.forEach(pair => {
-        const [a, b] = pair.split('|');
-        const el = document.createElement('div');
-        el.className = 'stack-connection';
-        el.innerHTML = `<span class="stack-connection-dot"></span>${a} ↔ ${b}`;
-        container.appendChild(el);
-      });
+
+    // Wire Stack Mapper "See the full picture" to capture
+    document.getElementById('stack-cta-wrap').querySelector('.calc-cta').addEventListener('click', function(e) {
+      e.preventDefault();
+      const tools = [...selected].join(', ') || 'None selected';
+      const caps = new Set();
+      selected.forEach(t => { if (stackMap[t]) stackMap[t].forEach(c => caps.add(c)); });
+      const capList = [...caps].join(', ') || 'None';
+      openCapture(
+        `Stack Mapper — Tools selected: ${tools} | Potential automations: ${capList}`,
+        'stack'
+      );
+    });
+
+    // ── LEAD CAPTURE ──
+    let currentSummary = '';
+    let currentTool = '';
+
+    function openCapture(summary, tool) {
+      currentSummary = summary;
+      currentTool = tool;
+      document.getElementById('lc-summary-body').textContent = summary;
+      document.getElementById('lc-form-state').style.display = '';
+      document.getElementById('lc-success').classList.remove('visible');
+      document.getElementById('lcForm').reset();
+      document.getElementById('lcOverlay').classList.add('open');
+      document.body.style.overflow = 'hidden';
     }
-    result.classList.add('show');
-  }
-</script>
+
+    function closeCapture() {
+      document.getElementById('lcOverlay').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    // Close on overlay click
+    document.getElementById('lcOverlay').addEventListener('click', function(e) {
+      if (e.target === this) closeCapture();
+    });
+
+    function submitCapture(e) {
+      e.preventDefault();
+      const name    = document.getElementById('lc-name').value.trim();
+      const email   = document.getElementById('lc-email').value.trim();
+      const company = document.getElementById('lc-company').value.trim();
+      const message = document.getElementById('lc-message').value.trim();
+
+      const subject = encodeURIComponent(`Beacon Lead — ${currentTool.toUpperCase()} Diagnostic from ${name}${company ? ' @ ' + company : ''}`);
+      const body = encodeURIComponent(
+        `New lead from the Beacon website diagnostic tool.\n\n` +
+        `Name: ${name}\n` +
+        `Email: ${email}\n` +
+        `Company: ${company || 'Not provided'}\n\n` +
+        `Tool used: ${currentTool}\n` +
+        `Results summary:\n${currentSummary}\n\n` +
+        `Additional message:\n${message || 'None'}`
+      );
+
+      // Fire mailto to Beacon
+      window.location.href = `mailto:hello@beaconsolutions.io?subject=${subject}&body=${body}`;
+
+      // Show success state
+      document.getElementById('lc-form-state').style.display = 'none';
+      document.getElementById('lc-success').classList.add('visible');
+
+      // Auto-close after 4s
+      setTimeout(closeCapture, 4000);
+    }
+  </script>
 </body>
 </html>
