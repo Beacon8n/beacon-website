@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offerings — Beacon Solutions</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #F7F7F5; --surface: #FFFFFF; --border: #E4E4E0; --border-b: #D0D0CB;
+      --text: #18213B; --mid: #6B7499; --dim: #A1A8C4; --accent: #1B2B6B;
+      --accent-r: rgba(27,43,107,0.06); --gold: #E5A823; --gold-r: rgba(229,168,35,0.12);
+      --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; display: flex; flex-direction: column; }
+    nav { position: sticky; top: 0; z-index: 100; background: rgba(247,247,245,0.88); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); height: 100px; display: flex; align-items: center; padding: 0 5%; }
+    .nav-inner { max-width: 1100px; width: 100%; margin: 0 auto; display: flex; align-items: center; }
+    .nav-logo { font-size: 15px; font-weight: 600; color: var(--text); text-decoration: none; letter-spacing: -0.3px; display: flex; align-items: center; gap: 8px; margin-right: auto; }
+    .nav-logo-mark { width: 96px; height: 96px; border-radius: 6px; overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .nav-logo-mark img { width: 100%; height: 100%; object-fit: contain; }
+    .nav-tabs { display: flex; align-items: center; gap: 2px; list-style: none; }
+    .nav-tabs a { display: block; padding: 7px 14px; font-size: 13px; font-weight: 500; color: var(--mid); text-decoration: none; border-radius: 8px; transition: color 0.15s, background 0.15s; }
+    .nav-tabs a:hover { color: var(--text); background: var(--accent-r); }
+    .nav-tabs a.active { color: var(--text); background: var(--accent-r); font-weight: 600; }
+    .nav-cta { margin-left: 20px; font-size: 13px; font-weight: 500; color: white; background: var(--accent); border-radius: 8px; padding: 7px 16px; text-decoration: none; transition: opacity 0.15s; }
+    .nav-cta:hover { opacity: 0.8; }
+    .nav-tabs li { position: relative; }
+    .nav-tabs li > a.has-dropdown::after { content: ' ▾'; font-size: 9px; opacity: 0.5; }
+    .nav-dropdown { position: absolute; top: calc(100% + 8px); left: 0; background: rgba(255,255,255,0.96); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-b); min-width: 200px; padding: 6px; list-style: none; opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity 0.15s, transform 0.15s, visibility 0.15s; z-index: 200; }
+    .nav-tabs li:hover .nav-dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+    .nav-dropdown li a { display: block; padding: 8px 12px; font-size: 13px; font-weight: 500; color: var(--mid); text-decoration: none; border-radius: 7px; transition: color 0.12s, background 0.12s; white-space: nowrap; }
+    .nav-dropdown li a:hover { color: var(--accent); background: var(--accent-r); }
+    main { flex: 1; max-width: 1100px; width: 100%; margin: 0 auto; padding: 72px 5% 100px; }
+    .page-tag { font-size: 11px; font-weight: 500; letter-spacing: 0.8px; text-transform: uppercase; color: var(--dim); margin-bottom: 16px; }
+    .page-title { font-size: clamp(32px, 4vw, 52px); font-weight: 600; letter-spacing: -1.5px; line-height: 1.1; color: var(--text); margin-bottom: 16px; }
+    .page-sub { font-size: 16px; color: var(--mid); line-height: 1.65; max-width: 560px; margin-bottom: 64px; }
+
+    /* OFFERINGS GRID */
+    .offerings-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 72px; }
+    .offering-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 36px; transition: border-color 0.2s, box-shadow 0.2s; }
+    .offering-card:hover { border-color: var(--border-b); box-shadow: var(--shadow); }
+    .offering-card.featured { grid-column: span 2; background: var(--accent); border-color: var(--accent); }
+    .offering-card.featured .offering-title,
+    .offering-card.featured .offering-num { color: white; }
+    .offering-card.featured .offering-desc { color: rgba(255,255,255,0.6); }
+    .offering-card.featured .offering-tag { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.15); color: rgba(255,255,255,0.7); }
+    .offering-card.featured .offering-icon { background: rgba(255,255,255,0.1); }
+    .offering-card.featured .offering-icon svg { stroke: white; }
+    .offering-icon { width: 40px; height: 40px; background: var(--bg); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
+    .offering-icon svg { width: 18px; height: 18px; fill: none; stroke: var(--mid); stroke-width: 1.75; }
+    .offering-num { font-size: 10px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--dim); margin-bottom: 8px; }
+    .offering-title { font-size: 18px; font-weight: 600; letter-spacing: -0.4px; color: var(--text); margin-bottom: 10px; }
+    .offering-desc { font-size: 14px; color: var(--mid); line-height: 1.7; margin-bottom: 20px; }
+    .offering-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .offering-tag { font-size: 11px; font-weight: 500; color: var(--dim); background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 3px 9px; }
+
+    /* PRODUCTS SECTION */
+    .section-divider { height: 1px; background: var(--border); margin-bottom: 56px; }
+    .section-heading { font-size: 20px; font-weight: 600; letter-spacing: -0.5px; color: var(--text); margin-bottom: 8px; }
+    .section-sub { font-size: 14px; color: var(--mid); margin-bottom: 28px; line-height: 1.6; }
+    .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 72px; }
+    .product-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; transition: border-color 0.2s, box-shadow 0.2s; }
+    .product-card:hover { border-color: var(--border-b); box-shadow: var(--shadow); }
+    .product-badge { display: inline-block; font-size: 10px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; background: var(--bg); border: 1px solid var(--border); border-radius: 5px; padding: 2px 8px; color: var(--dim); margin-bottom: 12px; }
+    .product-name { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; color: var(--text); margin-bottom: 6px; }
+    .product-desc { font-size: 13px; color: var(--mid); line-height: 1.6; margin-bottom: 14px; }
+    .product-link { font-size: 12px; font-weight: 500; color: var(--text); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+    .product-link svg { width: 11px; height: 11px; stroke: currentColor; fill: none; stroke-width: 2; }
+    .product-link:hover { opacity: 0.7; }
+
+    /* ENGAGEMENT MODELS */
+    .engagements { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 72px; }
+    .engagement { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 28px 24px; }
+    .eng-name { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; color: var(--text); margin-bottom: 4px; }
+    .eng-duration { font-size: 12px; font-weight: 500; color: var(--dim); margin-bottom: 12px; }
+    .eng-desc { font-size: 13px; color: var(--mid); line-height: 1.65; }
+
+    /* CTA STRIP */
+    .cta-strip { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 44px 40px; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+    .cta-strip-title { font-size: 20px; font-weight: 600; letter-spacing: -0.4px; color: var(--text); margin-bottom: 5px; }
+    .cta-strip-sub { font-size: 13px; color: var(--mid); }
+    .btn-dark { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; color: white; background: var(--accent); border-radius: 9px; padding: 11px 22px; text-decoration: none; transition: opacity 0.15s; }
+    .btn-dark:hover { opacity: 0.8; }
+
+    footer { border-top: 1px solid var(--border); padding: 20px 5%; }
+    .footer-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .footer-copy { font-size: 12px; color: var(--dim); }
+    .footer-links { display: flex; gap: 20px; list-style: none; }
+    .footer-links a { font-size: 12px; color: var(--dim); text-decoration: none; transition: color 0.15s; }
+    .footer-links a:hover { color: var(--mid); }
+    @media (max-width: 768px) {
+      .offerings-grid, .products-grid, .engagements { grid-template-columns: 1fr; }
+      .offering-card.featured { grid-column: span 1; }
+      .nav-cta { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="home.html" class="nav-logo">
+        <div class="nav-logo-mark"><img src="logo.png" alt="Beacon Solutions" /></div>
+      </a>
+      <ul class="nav-tabs">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="offerings.html" class="active">Offerings</a></li>
+        <li>
+          <a href="resources.html" class="has-dropdown">Resources</a>
+          <ul class="nav-dropdown">
+            <li><a href="resources.html#diagnostics">Business Diagnostic Tools</a></li>
+            <li><a href="resources.html#tools">Production Ready Tools</a></li>
+            <li><a href="resources.html#custom">Custom Client Solutions</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="about.html" class="has-dropdown">About</a>
+          <ul class="nav-dropdown">
+            <li><a href="about.html#about-beacon">About Beacon</a></li>
+            <li><a href="about.html#founders">About Founders</a></li>
+          </ul>
+        </li>
+      </ul>
+      <a href="about.html#contact" class="nav-cta">Get in touch</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="page-tag">Offerings</div>
+    <h1 class="page-title">What Beacon builds.</h1>
+    <p class="page-sub">We fix the operational and systematic inefficiencies that slow your business down — through automation, AI, and custom-built software. Two ways to work with us: ready-made tools you can deploy today, or scoped project work tailored to your exact situation.</p>
+
+    <div class="offerings-grid">
+      <div class="offering-card featured">
+        <div class="offering-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+        <div class="offering-num">Core offering</div>
+        <div class="offering-title">AI Systems & Workflow Automation</div>
+        <div class="offering-desc">We build intelligent agents and automated workflows that take over your most time-consuming, repetitive processes. From data extraction and document handling to customer communication and performance reporting — if your team does it manually and on a schedule, we can automate it.</div>
+        <div class="offering-tags">
+          <span class="offering-tag">AI Agents</span>
+          <span class="offering-tag">Workflow Automation</span>
+          <span class="offering-tag">Process Design</span>
+          <span class="offering-tag">System Integration</span>
+        </div>
+      </div>
+
+      <div class="offering-card">
+        <div class="offering-icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+        <div class="offering-num">02</div>
+        <div class="offering-title">Custom Software Development</div>
+        <div class="offering-desc">Production-quality applications built to your exact specs. We design and ship full-stack software — web apps, internal tools, client portals, APIs — that integrates cleanly with what you already use.</div>
+        <div class="offering-tags">
+          <span class="offering-tag">Web Apps</span><span class="offering-tag">Internal Tools</span><span class="offering-tag">APIs</span><span class="offering-tag">Databases</span>
+        </div>
+      </div>
+
+      <div class="offering-card">
+        <div class="offering-icon"><svg viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></div>
+        <div class="offering-num">03</div>
+        <div class="offering-title">System Integrations</div>
+        <div class="offering-desc">Your tools should talk to each other. We connect your CRM, finance software, communication platforms, and operational systems so data flows cleanly — no more manual syncing, no more blind spots between teams.</div>
+        <div class="offering-tags">
+          <span class="offering-tag">API Connections</span><span class="offering-tag">Data Sync</span><span class="offering-tag">Webhooks</span><span class="offering-tag">Middleware</span>
+        </div>
+      </div>
+
+      <div class="offering-card">
+        <div class="offering-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <div class="offering-num">04</div>
+        <div class="offering-title">Tech Strategy & Roadmapping</div>
+        <div class="offering-desc">Not sure where to start? We audit your current stack, identify your highest-leverage automation opportunities, and hand you a clear, prioritized roadmap — with honest guidance on what's worth building and what isn't.</div>
+        <div class="offering-tags">
+          <span class="offering-tag">Stack Audit</span><span class="offering-tag">Roadmap</span><span class="offering-tag">Vendor Guidance</span>
+        </div>
+      </div>
+
+      <div class="offering-card">
+        <div class="offering-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+        <div class="offering-num">05</div>
+        <div class="offering-title">Markdown & Documentation Systems</div>
+        <div class="offering-desc">Structured, intelligent documentation systems that keep your team aligned and your processes captured. Built in markdown with smart linking, search, and AI-assisted updates.</div>
+        <div class="offering-tags">
+          <span class="offering-tag">Markdown Systems</span><span class="offering-tag">Knowledge Bases</span><span class="offering-tag">Process Docs</span>
+        </div>
+      </div>
+
+      <div class="offering-card">
+        <div class="offering-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg></div>
+        <div class="offering-num">06</div>
+        <div class="offering-title">Ongoing Support & Retainers</div>
+        <div class="offering-desc">Your business evolves — your systems should too. Monthly retainers give you a dedicated Beacon team for new features, performance monitoring, and continuous improvement as your needs grow.</div>
+        <div class="offering-tags">
+          <span class="offering-tag">Monthly Retainer</span><span class="offering-tag">Monitoring</span><span class="offering-tag">Iteration</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <div class="section-heading">Prebuilt tools — ready to deploy</div>
+    <p class="section-sub">Production-ready solutions you can purchase and start using immediately. Configured, documented, and built to plug into your existing stack.</p>
+    <div class="products-grid">
+      <div class="product-card">
+        <span class="product-badge">Available now</span>
+        <div class="product-name">Workflow Automation Starter Kit</div>
+        <div class="product-desc">A set of preconfigured automation templates for the most common business workflows — approvals, notifications, data syncing, and reporting.</div>
+        <a href="about.html#contact" class="product-link">Learn more <svg viewBox="0 0 12 12"><path d="M2 6h8M6 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="product-card">
+        <span class="product-badge">Available now</span>
+        <div class="product-name">AI Document Processing Agent</div>
+        <div class="product-desc">Extract, categorize, and route information from incoming documents automatically. Works with invoices, contracts, forms, and reports.</div>
+        <a href="about.html#contact" class="product-link">Learn more <svg viewBox="0 0 12 12"><path d="M2 6h8M6 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="product-card">
+        <span class="product-badge">Available now</span>
+        <div class="product-name">Business Intelligence Dashboard</div>
+        <div class="product-desc">A prebuilt reporting dashboard that pulls from your existing tools and gives you a live view of operations, revenue, and team performance.</div>
+        <a href="about.html#contact" class="product-link">Learn more <svg viewBox="0 0 12 12"><path d="M2 6h8M6 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <div class="section-heading">How we work with you</div>
+    <p class="section-sub">Every engagement starts with a clear conversation — not a proposal. Here are the formats we typically use.</p>
+    <div class="engagements">
+      <div class="engagement">
+        <div class="eng-name">Discovery Sprint</div>
+        <div class="eng-duration">2 weeks · Fixed scope</div>
+        <div class="eng-desc">We map your current stack, identify the highest-leverage automation opportunities, and deliver a working prototype alongside a clear action plan.</div>
+      </div>
+      <div class="engagement">
+        <div class="eng-name">Project Build</div>
+        <div class="eng-duration">4–12 weeks · Fixed price</div>
+        <div class="eng-desc">A fully defined system or product, delivered on a fixed timeline. You own everything at handoff — fully documented and production-ready.</div>
+      </div>
+      <div class="engagement">
+        <div class="eng-name">Monthly Partnership</div>
+        <div class="eng-duration">Ongoing · Retainer</div>
+        <div class="eng-desc">Beacon acts as your embedded tech team — building, maintaining, and improving your systems continuously as your business grows.</div>
+      </div>
+    </div>
+
+    <div class="cta-strip">
+      <div>
+        <div class="cta-strip-title">Not sure what you need?</div>
+        <div class="cta-strip-sub">Tell us what's slowing your business down. We'll figure out the right approach together.</div>
+      </div>
+      <a href="about.html#contact" class="btn-dark">
+        Start the conversation
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.5h8M6.5 2.5l4 4-4 4" stroke-linecap="round"/></svg>
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-copy">© 2026 Beacon Solutions</span>
+      <ul class="footer-links">
+        <li><a href="offerings.html">Offerings</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="about.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

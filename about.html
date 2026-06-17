@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Beacon Solutions</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:       #F7F7F5;
+      --surface:  #FFFFFF;
+      --border:   #E4E4E0;
+      --border-b: #D0D0CB;
+      --text:     #18213B;
+      --mid:      #6B7499;
+      --dim:      #A1A8C4;
+      --accent:   #1B2B6B;
+      --accent-r: rgba(27,43,107,0.06);
+      --gold:     #E5A823;
+      --gold-r:   rgba(229,168,35,0.12);
+      --shadow:   0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; display: flex; flex-direction: column; }
+
+    /* NAV */
+    nav { position: sticky; top: 0; z-index: 100; background: rgba(247,247,245,0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); height: 100px; display: flex; align-items: center; padding: 0 5%; }
+    .nav-inner { max-width: 1100px; width: 100%; margin: 0 auto; display: flex; align-items: center; }
+    .nav-logo { font-size: 15px; font-weight: 600; color: var(--text); text-decoration: none; letter-spacing: -0.3px; display: flex; align-items: center; gap: 8px; margin-right: auto; }
+    .nav-logo-mark { width: 96px; height: 96px; border-radius: 6px; overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .nav-logo-mark img { width: 100%; height: 100%; object-fit: contain; }
+    .nav-tabs { display: flex; align-items: center; gap: 2px; list-style: none; }
+    .nav-tabs a { display: block; padding: 7px 14px; font-size: 13px; font-weight: 500; color: var(--mid); text-decoration: none; border-radius: 8px; transition: color 0.15s, background 0.15s; }
+    .nav-tabs a:hover { color: var(--text); background: var(--accent-r); }
+    .nav-tabs a.active { color: var(--text); background: var(--accent-r); font-weight: 600; }
+    .nav-cta { margin-left: 20px; font-size: 13px; font-weight: 500; color: white; background: var(--accent); border-radius: 8px; padding: 7px 16px; text-decoration: none; transition: opacity 0.15s; }
+    .nav-cta:hover { opacity: 0.8; }
+    .nav-tabs li { position: relative; }
+    .nav-tabs li > a.has-dropdown::after { content: ' ▾'; font-size: 9px; opacity: 0.5; }
+    .nav-dropdown { position: absolute; top: calc(100% + 8px); left: 0; background: rgba(255,255,255,0.96); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-b); min-width: 200px; padding: 6px; list-style: none; opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity 0.15s, transform 0.15s, visibility 0.15s; z-index: 200; }
+    .nav-tabs li:hover .nav-dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+    .nav-dropdown li a { display: block; padding: 8px 12px; font-size: 13px; font-weight: 500; color: var(--mid); text-decoration: none; border-radius: 7px; transition: color 0.12s, background 0.12s; white-space: nowrap; }
+    .nav-dropdown li a:hover { color: var(--accent); background: var(--accent-r); }
+
+    /* MAIN */
+    main { flex: 1; max-width: 1100px; width: 100%; margin: 0 auto; padding: 72px 5% 100px; }
+
+    /* HERO */
+    .about-hero { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; margin-bottom: 100px; }
+    .page-tag { font-size: 11px; font-weight: 500; letter-spacing: 0.8px; text-transform: uppercase; color: var(--dim); margin-bottom: 16px; }
+    .about-title { font-size: clamp(36px, 4.5vw, 56px); font-weight: 600; letter-spacing: -1.8px; line-height: 1.08; color: var(--text); margin-bottom: 20px; }
+    .about-lead { font-size: 16px; font-weight: 400; color: var(--mid); line-height: 1.75; }
+    .about-stats { display: flex; flex-direction: column; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+    .stat-row { background: var(--surface); padding: 24px 28px; }
+    .stat-value { font-size: 36px; font-weight: 600; letter-spacing: -1.5px; color: var(--text); line-height: 1; margin-bottom: 4px; }
+    .stat-label { font-size: 13px; font-weight: 400; color: var(--mid); }
+
+    /* DIVIDER */
+    .divider { height: 1px; background: var(--border); margin: 0 0 80px; }
+
+    /* MISSION */
+    .mission-section { max-width: 700px; margin: 0 auto 100px; text-align: center; }
+    .section-tag { font-size: 11px; font-weight: 500; letter-spacing: 0.8px; text-transform: uppercase; color: var(--dim); margin-bottom: 16px; }
+    .mission-quote { font-size: clamp(22px, 2.5vw, 30px); font-weight: 500; letter-spacing: -0.8px; line-height: 1.5; color: var(--text); }
+    .mission-quote em { font-style: italic; color: var(--gold); }
+
+    /* VALUES */
+    .values-section { margin-bottom: 100px; }
+    .section-heading { font-size: 20px; font-weight: 600; letter-spacing: -0.5px; color: var(--text); margin-bottom: 28px; }
+    .values-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .value-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 28px; }
+    .value-icon { font-size: 22px; margin-bottom: 14px; }
+    .value-title { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; color: var(--text); margin-bottom: 8px; }
+    .value-desc { font-size: 13px; color: var(--mid); line-height: 1.65; }
+
+    /* TEAM */
+    .team-section { margin-bottom: 100px; }
+    .team-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .team-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 36px; display: flex; gap: 24px; align-items: flex-start; }
+    .team-avatar { width: 56px; height: 56px; background: var(--bg); border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border); }
+    .team-avatar svg { width: 24px; height: 24px; stroke: var(--dim); fill: none; stroke-width: 1.5; }
+    .team-body {}
+    .team-name { font-size: 16px; font-weight: 600; color: var(--text); margin-bottom: 3px; letter-spacing: -0.3px; }
+    .team-role { font-size: 12px; font-weight: 500; color: var(--dim); text-transform: uppercase; letter-spacing: 0.6px; margin-bottom: 12px; }
+    .team-bio { font-size: 13px; color: var(--mid); line-height: 1.7; }
+
+    /* CONTACT */
+    .contact-section { background: var(--accent); border-radius: 20px; padding: 64px 56px; }
+    .contact-title { font-size: clamp(28px, 3.5vw, 42px); font-weight: 600; letter-spacing: -1.2px; color: white; margin-bottom: 12px; line-height: 1.15; }
+    .contact-sub { font-size: 15px; color: rgba(255,255,255,0.6); margin-bottom: 40px; line-height: 1.65; max-width: 480px; }
+    .contact-methods { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; max-width: 540px; }
+    .contact-method { background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 20px 22px; text-decoration: none; color: white; transition: background 0.15s; display: flex; align-items: center; gap: 14px; }
+    .contact-method:hover { background: rgba(255,255,255,0.12); }
+    .cm-icon { width: 36px; height: 36px; background: rgba(255,255,255,0.1); border-radius: 9px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .cm-icon svg { width: 16px; height: 16px; stroke: white; fill: none; stroke-width: 2; }
+    .cm-label { font-size: 11px; font-weight: 500; color: rgba(255,255,255,0.5); margin-bottom: 3px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .cm-value { font-size: 13px; font-weight: 500; color: white; }
+
+    /* FOOTER */
+    footer { border-top: 1px solid var(--border); padding: 20px 5%; }
+    .footer-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .footer-copy { font-size: 12px; color: var(--dim); }
+    .footer-links { display: flex; gap: 20px; list-style: none; }
+    .footer-links a { font-size: 12px; color: var(--dim); text-decoration: none; transition: color 0.15s; }
+    .footer-links a:hover { color: var(--mid); }
+
+    @media (max-width: 900px) {
+      .about-hero { grid-template-columns: 1fr; gap: 48px; }
+      .values-grid { grid-template-columns: repeat(2, 1fr); }
+      .team-grid { grid-template-columns: repeat(2, 1fr); }
+      .contact-methods { grid-template-columns: 1fr; }
+      .nav-cta { display: none; }
+    }
+    @media (max-width: 600px) {
+      .values-grid { grid-template-columns: 1fr; }
+      .contact-section { padding: 40px 28px; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="home.html" class="nav-logo">
+        <div class="nav-logo-mark">
+          <img src="logo.png" alt="Beacon Solutions" />
+        </div>
+      </a>
+      <ul class="nav-tabs">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="offerings.html">Offerings</a></li>
+        <li>
+          <a href="resources.html" class="has-dropdown">Resources</a>
+          <ul class="nav-dropdown">
+            <li><a href="resources.html#diagnostics">Business Diagnostic Tools</a></li>
+            <li><a href="resources.html#tools">Production Ready Tools</a></li>
+            <li><a href="resources.html#custom">Custom Client Solutions</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="about.html" class="active has-dropdown">About</a>
+          <ul class="nav-dropdown">
+            <li><a href="about.html#about-beacon">About Beacon</a></li>
+            <li><a href="about.html#founders">About Founders</a></li>
+          </ul>
+        </li>
+      </ul>
+      <a href="#contact" class="nav-cta">Get in touch</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="about-hero">
+      <div>
+        <div class="page-tag">About Beacon</div>
+        <h1 class="about-title">We build the tech that moves your business forward.</h1>
+        <p class="about-lead">Beacon is a tech consulting firm specializing in AI systems, automation, and custom software. We work with businesses of all sizes to identify where technology creates leverage — and then we build it.</p>
+      </div>
+      <div class="about-stats">
+        <div class="stat-row">
+          <div class="stat-value">10×</div>
+          <div class="stat-label">Faster delivery than traditional development</div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-value">80%</div>
+          <div class="stat-label">Average reduction in manual workflow time</div>
+        </div>
+        <div class="stat-row">
+          <div class="stat-value">48h</div>
+          <div class="stat-label">From brief to working prototype</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div class="mission-section">
+      <div class="section-tag">Our mission</div>
+      <p class="mission-quote">"We believe every business — regardless of size — should have access to the same intelligent systems that the largest companies in the world are building. <em>Our job is to close that gap.</em>"</p>
+    </div>
+
+    <div class="values-section">
+      <div class="section-heading">How we work</div>
+      <div class="values-grid">
+        <div class="value-card">
+          <div class="value-icon">🔍</div>
+          <div class="value-title">Clarity before speed</div>
+          <div class="value-desc">We spend time upfront understanding the real problem, not just the stated one. A week of clarity saves months of rework.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🏗️</div>
+          <div class="value-title">Build to last</div>
+          <div class="value-desc">We don't ship demos. Everything we deliver is production-ready, documented, and built to be maintained and extended by anyone.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🤝</div>
+          <div class="value-title">Honest counsel</div>
+          <div class="value-desc">If something won't work, we say so. Our goal is your success, not maximizing our engagement. We'd rather lose a project than lead you wrong.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">⚡</div>
+          <div class="value-title">Bias toward action</div>
+          <div class="value-desc">We prefer a working proof-of-concept over a perfect proposal. The fastest way to know if something works is to build it.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">🌐</div>
+          <div class="value-title">Stay at the frontier</div>
+          <div class="value-desc">The AI landscape moves fast. We invest heavily in staying current so our clients always benefit from the state of the art, not yesterday's tools.</div>
+        </div>
+        <div class="value-card">
+          <div class="value-icon">📖</div>
+          <div class="value-title">Knowledge sharing</div>
+          <div class="value-desc">We openly share what we learn — through guides, articles, and conversations. A more informed client makes for a better project.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="team-section">
+      <div class="section-heading">The founders</div>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-avatar">
+            <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div class="team-body">
+            <div class="team-name">Scott VanDrunen</div>
+            <div class="team-role">Co-Founder</div>
+            <div class="team-bio">Scott brings a hands-on understanding of how businesses actually operate day-to-day. Having worked in the workforce firsthand, he's seen exactly where disjointed software kills efficiency and what it costs — in time, money, and team morale. At Beacon, Scott leads client engagements, solution design, and the overall direction of what gets built.</div>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">
+            <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          </div>
+          <div class="team-body">
+            <div class="team-name">Matt Fournier</div>
+            <div class="team-role">Co-Founder</div>
+            <div class="team-bio">Matt shares the same frustration that started Beacon — watching businesses lose hours and profits to processes that were never designed to scale. He brings a sharp operational and technical perspective to every project, focused on building systems that are practical, durable, and actually used. Matt drives the technical architecture and delivery side of Beacon's work.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-section" id="contact">
+      <div class="contact-title">Let's build<br>something together.</div>
+      <p class="contact-sub">Tell us what you're working on. We'll respond within 24 hours with a straight answer — no sales pitch, no runaround.</p>
+      <div class="contact-methods">
+        <a href="mailto:hello@beaconsolutions.io" class="contact-method">
+          <div class="cm-icon">
+            <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+          <div>
+            <div class="cm-label">Email</div>
+            <div class="cm-value">hello@beaconsolutions.io</div>
+          </div>
+        </a>
+        <a href="#" class="contact-method">
+          <div class="cm-icon">
+            <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          </div>
+          <div>
+            <div class="cm-label">Schedule</div>
+            <div class="cm-value">Book a 30-min call</div>
+          </div>
+        </a>
+        <a href="#" class="contact-method">
+          <div class="cm-icon">
+            <svg viewBox="0 0 24 24"><path d="M21 2H3v16h5l3 3 3-3h7V2z"/></svg>
+          </div>
+          <div>
+            <div class="cm-label">Chat</div>
+            <div class="cm-value">Ask our AI assistant</div>
+          </div>
+        </a>
+        <a href="#" class="contact-method">
+          <div class="cm-icon">
+            <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          </div>
+          <div>
+            <div class="cm-label">LinkedIn</div>
+            <div class="cm-value">Follow our work</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-copy">© 2026 Beacon Solutions</span>
+      <ul class="footer-links">
+        <li><a href="offerings.html">Offerings</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services — Beacon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:       #F7F7F5;
+      --surface:  #FFFFFF;
+      --border:   #E4E4E0;
+      --border-b: #D0D0CB;
+      --text:     #18181B;
+      --mid:      #71717A;
+      --dim:      #A1A1AA;
+      --accent:   #18181B;
+      --accent-r: rgba(24,24,27,0.06);
+      --radius:   14px;
+      --shadow:   0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; display: flex; flex-direction: column; }
+
+    /* NAV */
+    nav { position: sticky; top: 0; z-index: 100; background: rgba(247,247,245,0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); height: 60px; display: flex; align-items: center; padding: 0 5%; }
+    .nav-inner { max-width: 1100px; width: 100%; margin: 0 auto; display: flex; align-items: center; }
+    .nav-logo { font-size: 15px; font-weight: 600; color: var(--text); text-decoration: none; letter-spacing: -0.3px; display: flex; align-items: center; gap: 8px; margin-right: auto; }
+    .nav-logo-mark { width: 26px; height: 26px; background: var(--accent); border-radius: 7px; display: flex; align-items: center; justify-content: center; }
+    .nav-logo-mark svg { width: 13px; height: 13px; fill: none; stroke: white; stroke-width: 2; }
+    .nav-tabs { display: flex; align-items: center; gap: 2px; list-style: none; }
+    .nav-tabs a { display: block; padding: 7px 14px; font-size: 13px; font-weight: 500; color: var(--mid); text-decoration: none; border-radius: 8px; transition: color 0.15s, background 0.15s; }
+    .nav-tabs a:hover { color: var(--text); background: var(--accent-r); }
+    .nav-tabs a.active { color: var(--text); background: var(--accent-r); font-weight: 600; }
+    .nav-cta { margin-left: 20px; font-size: 13px; font-weight: 500; color: white; background: var(--accent); border-radius: 8px; padding: 7px 16px; text-decoration: none; transition: opacity 0.15s; }
+    .nav-cta:hover { opacity: 0.8; }
+
+    /* MAIN */
+    main { flex: 1; max-width: 1100px; width: 100%; margin: 0 auto; padding: 72px 5% 100px; }
+
+    .page-header { margin-bottom: 64px; }
+    .page-tag { font-size: 11px; font-weight: 500; letter-spacing: 0.8px; text-transform: uppercase; color: var(--dim); margin-bottom: 16px; }
+    .page-title { font-size: clamp(32px, 4vw, 52px); font-weight: 600; letter-spacing: -1.5px; line-height: 1.1; color: var(--text); margin-bottom: 16px; }
+    .page-sub { font-size: 16px; font-weight: 400; color: var(--mid); line-height: 1.65; max-width: 560px; }
+
+    /* SERVICES GRID */
+    .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 64px; }
+    .service-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 36px; transition: border-color 0.2s, box-shadow 0.2s; }
+    .service-card:hover { border-color: var(--border-b); box-shadow: var(--shadow); }
+    .service-card.featured { grid-column: span 2; background: var(--accent); color: white; border-color: var(--accent); }
+    .service-card.featured .service-title { color: white; }
+    .service-card.featured .service-desc { color: rgba(255,255,255,0.65); }
+    .service-card.featured .service-tag { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.7); border-color: rgba(255,255,255,0.15); }
+    .service-card.featured .service-icon { background: rgba(255,255,255,0.1); }
+    .service-card.featured .service-icon svg { stroke: white; }
+
+    .service-icon { width: 40px; height: 40px; background: var(--bg); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
+    .service-icon svg { width: 18px; height: 18px; fill: none; stroke: var(--mid); stroke-width: 1.75; }
+    .service-number { font-size: 10px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--dim); margin-bottom: 8px; }
+    .service-title { font-size: 18px; font-weight: 600; letter-spacing: -0.4px; color: var(--text); margin-bottom: 10px; }
+    .service-desc { font-size: 14px; font-weight: 400; color: var(--mid); line-height: 1.7; margin-bottom: 20px; }
+    .service-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .service-tag { font-size: 11px; font-weight: 500; color: var(--dim); background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 3px 9px; }
+
+    /* ENGAGEMENT MODELS */
+    .section-label { font-size: 11px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: var(--dim); margin-bottom: 24px; }
+    .engagements { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .engagement { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 28px 24px; }
+    .eng-name { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; color: var(--text); margin-bottom: 6px; }
+    .eng-duration { font-size: 12px; font-weight: 500; color: var(--dim); margin-bottom: 14px; }
+    .eng-desc { font-size: 13px; color: var(--mid); line-height: 1.65; }
+
+    /* CTA STRIP */
+    .cta-strip { margin-top: 72px; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 48px 40px; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+    .cta-strip-text {}
+    .cta-strip-title { font-size: 22px; font-weight: 600; letter-spacing: -0.5px; color: var(--text); margin-bottom: 6px; }
+    .cta-strip-sub { font-size: 14px; color: var(--mid); }
+    .btn-dark { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 500; color: white; background: var(--accent); border-radius: 9px; padding: 11px 22px; text-decoration: none; transition: opacity 0.15s; }
+    .btn-dark:hover { opacity: 0.8; }
+
+    /* FOOTER */
+    footer { border-top: 1px solid var(--border); padding: 20px 5%; }
+    .footer-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .footer-copy { font-size: 12px; color: var(--dim); }
+    .footer-links { display: flex; gap: 20px; list-style: none; }
+    .footer-links a { font-size: 12px; color: var(--dim); text-decoration: none; transition: color 0.15s; }
+    .footer-links a:hover { color: var(--mid); }
+
+    @media (max-width: 768px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .service-card.featured { grid-column: span 1; }
+      .engagements { grid-template-columns: 1fr; }
+      .nav-cta { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="home.html" class="nav-logo">
+        <div class="nav-logo-mark">
+          <svg viewBox="0 0 16 16"><path d="M8 1L2 4.5v7L8 15l6-3.5v-7L8 1z"/></svg>
+        </div>
+        Beacon
+      </a>
+      <ul class="nav-tabs">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="services.html" class="active">Services</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <a href="about.html#contact" class="nav-cta">Get in touch</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="page-header">
+      <div class="page-tag">Services</div>
+      <h1 class="page-title">What we build<br>for you.</h1>
+      <p class="page-sub">From AI agents to full-stack platforms, we deliver production-ready systems that make your business faster, smarter, and more scalable.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="service-card featured">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <div class="service-number">01 — Core offering</div>
+        <div class="service-title">AI Systems & Automation</div>
+        <div class="service-desc">We design and deploy intelligent agents and automated workflows that handle your most time-consuming processes — from data extraction and document analysis to customer communication and reporting. Built on the latest models, tuned for your specific operations.</div>
+        <div class="service-tags">
+          <span class="service-tag">AI Agents</span>
+          <span class="service-tag">Workflow Automation</span>
+          <span class="service-tag">Claude / GPT-4</span>
+          <span class="service-tag">Custom Training</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <div class="service-number">02</div>
+        <div class="service-title">Custom Software Development</div>
+        <div class="service-desc">Production-quality applications built to your specifications. We write clean, maintainable code across the full stack — frontend, backend, APIs, and infrastructure.</div>
+        <div class="service-tags">
+          <span class="service-tag">Web Apps</span>
+          <span class="service-tag">APIs</span>
+          <span class="service-tag">Databases</span>
+          <span class="service-tag">Cloud</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+        </div>
+        <div class="service-number">03</div>
+        <div class="service-title">Data & Analytics</div>
+        <div class="service-desc">Turn raw data into actionable insight. We build pipelines, dashboards, and AI-powered analytics that surface what matters and automate routine reporting.</div>
+        <div class="service-tags">
+          <span class="service-tag">Dashboards</span>
+          <span class="service-tag">Data Pipelines</span>
+          <span class="service-tag">BI Tools</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <div class="service-number">04</div>
+        <div class="service-title">Tech Strategy & Consulting</div>
+        <div class="service-desc">Not sure where to start? We audit your current stack, identify the highest-leverage opportunities, and build you a clear roadmap for adopting AI and modern tooling.</div>
+        <div class="service-tags">
+          <span class="service-tag">Roadmapping</span>
+          <span class="service-tag">Audits</span>
+          <span class="service-tag">Vendor Selection</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        <div class="service-number">05</div>
+        <div class="service-title">Integrations & Connectivity</div>
+        <div class="service-desc">Connect your tools and make them work together. We build deep integrations with CRMs, ERPs, communication platforms, and any API-accessible system in your stack.</div>
+        <div class="service-tags">
+          <span class="service-tag">API Integrations</span>
+          <span class="service-tag">Webhooks</span>
+          <span class="service-tag">Zapier / Make</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+        </div>
+        <div class="service-number">06</div>
+        <div class="service-title">Ongoing Support & Maintenance</div>
+        <div class="service-desc">Your systems evolve — we stay with you. Monthly retainers give you access to our team for new features, performance tuning, and technical support.</div>
+        <div class="service-tags">
+          <span class="service-tag">Retainer</span>
+          <span class="service-tag">Monitoring</span>
+          <span class="service-tag">Iteration</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-label">Engagement models</div>
+    <div class="engagements">
+      <div class="engagement">
+        <div class="eng-name">Discovery Sprint</div>
+        <div class="eng-duration">2 weeks</div>
+        <div class="eng-desc">Rapid assessment of your tech stack and automation opportunities. Delivered as a working prototype and actionable roadmap.</div>
+      </div>
+      <div class="engagement">
+        <div class="eng-name">Project Build</div>
+        <div class="eng-duration">4 – 12 weeks</div>
+        <div class="eng-desc">Fixed-scope, fixed-timeline delivery of a specific system or product. You own everything at the end, fully documented.</div>
+      </div>
+      <div class="engagement">
+        <div class="eng-name">Monthly Partnership</div>
+        <div class="eng-duration">Ongoing</div>
+        <div class="eng-desc">A dedicated team embedded in your operations. Continuous building, maintenance, and strategic guidance every month.</div>
+      </div>
+    </div>
+
+    <div class="cta-strip">
+      <div class="cta-strip-text">
+        <div class="cta-strip-title">Ready to build something?</div>
+        <div class="cta-strip-sub">Let's talk through your project. No commitment, no sales pitch — just a straight conversation.</div>
+      </div>
+      <a href="about.html#contact" class="btn-dark">
+        Get in touch
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h8M7 3l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-copy">© 2026 Beacon Solutions</span>
+      <ul class="footer-links">
+        <li><a href="services.html">Services</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="about.html#contact">Contact</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>

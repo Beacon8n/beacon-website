@@ -1,0 +1,1749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beacon Solutions — Business Technology Consulting</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:      #F8F6F2;
+      --white:   #FFFFFF;
+      --ink:     #0A0A0A;
+      --ink-mid: #3A3A3A;
+      --ink-dim: #8A8A8A;
+      --rule:    #E0DDD8;
+      --navy:    #0D1B3E;
+      --gold:    #C8960C;
+      --gold-b:  #F5A623;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--rule); }
+
+    /* ─── UTILS ─── */
+    .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .rule  { display: block; width: 100%; height: 1px; background: var(--rule); }
+    .gold  { color: var(--gold); }
+    .label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6%;
+      background: var(--bg);
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.3s;
+    }
+    nav.scrolled { border-color: var(--rule); }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      text-decoration: none;
+    }
+    .nav-logo svg { width: 36px; height: 44px; }
+    .nav-wordmark {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .nav-wordmark .name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 0.5px;
+      line-height: 1;
+    }
+    .nav-wordmark .sub {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.5px;
+      color: var(--ink-mid);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--ink); }
+
+    .nav-contact {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--navy);
+      text-decoration: none;
+      letter-spacing: 0.3px;
+      border-bottom: 1px solid var(--navy);
+      padding-bottom: 1px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .nav-contact:hover { color: var(--gold); border-color: var(--gold); }
+
+    /* ─── HERO ─── */
+    #hero {
+      min-height: 100vh;
+      padding: 280px 6% 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: var(--bg);
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .hero-eyebrow .label { color: var(--ink-dim); }
+    .hero-eyebrow-line { flex: 0 0 48px; height: 1px; background: var(--gold); }
+
+    .hero-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(64px, 9vw, 130px);
+      font-weight: 600;
+      line-height: 0.95;
+      letter-spacing: -2px;
+      color: var(--navy);
+      max-width: 900px;
+      margin-bottom: 52px;
+    }
+    .hero-headline em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 48px;
+      flex-wrap: wrap;
+      max-width: 980px;
+    }
+    .hero-sub {
+      font-size: 16px;
+      font-weight: 400;
+      color: var(--ink-mid);
+      line-height: 1.75;
+      max-width: 420px;
+    }
+    .hero-cta-group {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 14px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--navy);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      padding: 14px 28px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    .btn-primary:hover { background: var(--gold); color: var(--navy); }
+    .btn-primary .arrow { transition: transform 0.2s; }
+    .btn-primary:hover .arrow { transform: translateX(4px); }
+    .hero-note {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .hero-scroll-hint {
+      position: absolute;
+      bottom: 40px;
+      left: 6%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+    }
+    .scroll-line {
+      width: 40px; height: 1px;
+      background: var(--rule);
+    }
+
+    /* ─── TICKER ─── */
+    .ticker {
+      overflow: hidden;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      padding: 14px 0;
+      background: var(--navy);
+    }
+    .ticker-track {
+      display: flex;
+      gap: 0;
+      animation: ticker-scroll 30s linear infinite;
+      width: max-content;
+    }
+    .ticker-item {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding: 0 28px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      white-space: nowrap;
+    }
+    .ticker-dot {
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: var(--gold-b);
+      flex-shrink: 0;
+    }
+    @keyframes ticker-scroll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* ─── SECTIONS ─── */
+    section { padding: 100px 6%; }
+    .section-intro {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 48px;
+      margin-bottom: 64px;
+      flex-wrap: wrap;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(40px, 5.5vw, 72px);
+      font-weight: 600;
+      line-height: 1;
+      letter-spacing: -1.5px;
+      color: var(--navy);
+      max-width: 600px;
+    }
+    .section-title em { font-style: italic; color: var(--gold); }
+    .section-desc {
+      font-size: 15px;
+      color: var(--ink-mid);
+      line-height: 1.8;
+      max-width: 380px;
+      padding-top: 8px;
+    }
+
+    /* ─── SERVICES ─── */
+    #services { background: var(--white); }
+
+    .services-list { border-top: 1px solid var(--rule); }
+
+    .service-row {
+      display: grid;
+      grid-template-columns: 80px 1fr 1fr 60px;
+      align-items: center;
+      gap: 32px;
+      padding: 36px 0;
+      border-bottom: 1px solid var(--rule);
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.2s;
+      cursor: default;
+    }
+    .service-row:hover { background: transparent; }
+    .service-row:hover .service-num { color: var(--gold); }
+    .service-row:hover .service-arrow { transform: translateX(6px); color: var(--gold); }
+
+    .service-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: var(--ink-dim);
+      transition: color 0.2s;
+    }
+    .service-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(22px, 3vw, 34px);
+      font-weight: 600;
+      color: var(--navy);
+      letter-spacing: -0.5px;
+    }
+    .service-detail {
+      font-size: 14px;
+      color: var(--ink-mid);
+      line-height: 1.7;
+    }
+    .service-arrow {
+      font-size: 18px;
+      color: var(--ink-dim);
+      transition: transform 0.3s, color 0.2s;
+      text-align: right;
+    }
+
+    /* ─── STATEMENT ─── */
+    #statement {
+      background: var(--navy);
+      text-align: center;
+      padding: 120px 6%;
+    }
+    .statement-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(32px, 5vw, 64px);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--white);
+      line-height: 1.2;
+      max-width: 900px;
+      margin: 0 auto;
+      letter-spacing: -1px;
+    }
+    .statement-quote em { color: var(--gold-b); font-style: normal; }
+    .statement-source {
+      margin-top: 40px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.3);
+    }
+
+    /* ─── PROCESS ─── */
+    #process { background: var(--bg); }
+
+    .process-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0;
+      border-top: 1px solid var(--rule);
+    }
+    .process-step {
+      padding: 52px 40px 52px 0;
+      border-right: 1px solid var(--rule);
+    }
+    .process-step:last-child { border-right: none; padding-right: 0; }
+    .process-step:not(:first-child) { padding-left: 40px; }
+
+    .step-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      color: var(--gold);
+      margin-bottom: 28px;
+    }
+    .step-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+      margin-bottom: 16px;
+    }
+    .step-desc {
+      font-size: 14px;
+      color: var(--ink-mid);
+      line-height: 1.8;
+    }
+
+    /* ─── WHY ─── */
+    #why { background: var(--white); }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .why-left {}
+    .why-intro {
+      font-size: 15px;
+      color: var(--ink-mid);
+      line-height: 1.8;
+      margin-top: 24px;
+      margin-bottom: 52px;
+    }
+    .why-items { border-top: 1px solid var(--rule); }
+    .why-item {
+      display: flex;
+      gap: 24px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .why-item-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px;
+      color: var(--gold);
+      font-weight: 600;
+      flex-shrink: 0;
+      padding-top: 2px;
+      width: 28px;
+    }
+    .why-item-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .why-item-desc {
+      font-size: 14px;
+      color: var(--ink-mid);
+      line-height: 1.7;
+    }
+
+    .why-right {
+      padding-top: 80px;
+    }
+    .why-feature-block {
+      background: var(--bg);
+      padding: 48px;
+      border: 1px solid var(--rule);
+    }
+    .wfb-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+    .wfb-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 38px;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.1;
+      letter-spacing: -1px;
+      margin-bottom: 20px;
+    }
+    .wfb-body {
+      font-size: 14px;
+      color: var(--ink-mid);
+      line-height: 1.8;
+    }
+    .wfb-rule {
+      margin: 28px 0;
+      height: 1px;
+      background: var(--rule);
+    }
+    .wfb-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .wfb-tag {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.8px;
+      padding: 5px 12px;
+      border: 1px solid var(--rule);
+      color: var(--ink-mid);
+    }
+    .wfb-tag.gold {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    /* ─── LOGO FEATURE ─── */
+    #brand {
+      background: var(--bg);
+      padding: 80px 6%;
+    }
+    .brand-inner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 80px;
+      padding: 72px;
+      border: 1px solid var(--rule);
+      background: var(--white);
+      flex-wrap: wrap;
+    }
+    .brand-logo-full {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    .brand-logo-full svg { width: 64px; height: 78px; }
+    .brand-wordmark {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .brand-wordmark .name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 42px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1;
+      letter-spacing: -1px;
+    }
+    .brand-wordmark .dividers {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-wordmark .dash {
+      flex: 1;
+      height: 1.5px;
+      background: var(--gold);
+      max-width: 28px;
+    }
+    .brand-wordmark .sub {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+    .brand-text {
+      max-width: 320px;
+    }
+    .brand-text p {
+      font-size: 15px;
+      color: var(--ink-mid);
+      line-height: 1.8;
+    }
+
+    /* ─── CTA ─── */
+    #cta {
+      background: var(--navy);
+      padding: 120px 6%;
+    }
+    .cta-inner {
+      max-width: 780px;
+    }
+    .cta-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .cta-eyebrow .label { color: rgba(255,255,255,0.35); }
+    .cta-eyebrow-line { flex: 0 0 48px; height: 1px; background: var(--gold-b); }
+    .cta-headline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(52px, 7vw, 96px);
+      font-weight: 600;
+      line-height: 0.95;
+      letter-spacing: -2.5px;
+      color: var(--white);
+      margin-bottom: 44px;
+    }
+    .cta-headline em { font-style: italic; color: var(--gold-b); }
+    .cta-actions {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .btn-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--gold-b);
+      color: var(--navy);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      padding: 16px 32px;
+      text-decoration: none;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+    .btn-cta:hover { background: #FFD175; }
+    .cta-sub-link {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.4);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+      padding-bottom: 1px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .cta-sub-link:hover { color: rgba(255,255,255,0.8); border-color: rgba(255,255,255,0.4); }
+    .cta-free-note {
+      margin-top: 28px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gold-b);
+      opacity: 0.7;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: #060C1C;
+      padding: 64px 6% 40px;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.8fr 1fr 1fr;
+      gap: 60px;
+      padding-bottom: 52px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      margin-bottom: 32px;
+    }
+    .footer-brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin-bottom: 18px;
+    }
+    .footer-brand-logo svg { width: 28px; height: 34px; }
+    .footer-brand-logo .name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.3px;
+    }
+    .footer-brand-desc {
+      font-size: 13px;
+      color: rgba(255,255,255,0.35);
+      line-height: 1.75;
+      max-width: 280px;
+    }
+    .footer-col-title {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.2);
+      margin-bottom: 20px;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-links a {
+      font-size: 13px;
+      color: rgba(255,255,255,0.4);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: rgba(255,255,255,0.85); }
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .footer-copy {
+      font-size: 12px;
+      color: rgba(255,255,255,0.2);
+    }
+    .footer-copy strong { color: rgba(255,255,255,0.35); font-weight: 500; }
+    .footer-socials {
+      display: flex;
+      gap: 20px;
+    }
+    .footer-socials a {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 1px;
+      color: rgba(255,255,255,0.2);
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .footer-socials a:hover { color: rgba(255,255,255,0.6); }
+
+    /* ─── TOOLS SECTION ─── */
+    #tools {
+      background: var(--bg);
+      padding: 100px 6%;
+    }
+
+    .tools-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0;
+      border: 1px solid var(--rule);
+      margin-top: 52px;
+      margin-bottom: 0;
+    }
+
+    .tool-tab {
+      padding: 36px 40px;
+      border-right: 1px solid var(--rule);
+      cursor: pointer;
+      background: var(--white);
+      transition: background 0.2s;
+      position: relative;
+      user-select: none;
+    }
+    .tool-tab:last-child { border-right: none; }
+    .tool-tab:hover { background: #F0EDE8; }
+    .tool-tab.active {
+      background: var(--navy);
+    }
+    .tool-tab.active .tool-tab-letter { color: var(--gold-b); }
+    .tool-tab.active .tool-tab-title { color: #fff; }
+    .tool-tab.active .tool-tab-desc { color: rgba(255,255,255,0.5); }
+    .tool-tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 0; right: 0;
+      height: 3px;
+      background: var(--gold-b);
+    }
+
+    .tool-tab-letter {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .tool-tab-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+    .tool-tab-desc {
+      font-size: 13px;
+      color: var(--ink-dim);
+      line-height: 1.6;
+    }
+
+    .tool-panels {
+      border: 1px solid var(--rule);
+      border-top: none;
+      background: var(--white);
+    }
+    .tool-panel {
+      display: none;
+      padding: 56px 52px;
+    }
+    .tool-panel.active { display: block; }
+
+    /* Tool A — Efficiency Calculator */
+    .calc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .calc-inputs { display: flex; flex-direction: column; gap: 28px; }
+    .calc-field label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+      margin-bottom: 10px;
+    }
+    .calc-field input[type="range"] {
+      width: 100%;
+      -webkit-appearance: none;
+      height: 2px;
+      background: var(--rule);
+      outline: none;
+      margin-bottom: 8px;
+    }
+    .calc-field input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 18px; height: 18px;
+      border-radius: 50%;
+      background: var(--navy);
+      cursor: pointer;
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 0 1px var(--navy);
+    }
+    .calc-field-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+    .calc-results { display: flex; flex-direction: column; gap: 0; }
+    .calc-result-item {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .calc-result-item:first-child { padding-top: 0; }
+    .calc-result-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+      margin-bottom: 6px;
+    }
+    .calc-result-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 42px;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1;
+      transition: color 0.3s;
+    }
+    .calc-result-value.highlight { color: var(--gold); }
+    .calc-result-sub {
+      font-size: 13px;
+      color: var(--ink-dim);
+      margin-top: 4px;
+    }
+    .calc-cta {
+      margin-top: 32px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      padding: 13px 24px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .calc-cta:hover { background: var(--gold); color: var(--navy); }
+
+    /* Tool B — Health Check */
+    .health-questions { display: flex; flex-direction: column; gap: 0; max-width: 780px; }
+    .hq-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    .hq-item:first-child { border-top: 1px solid var(--rule); }
+    .hq-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--gold);
+      flex-shrink: 0;
+      width: 28px;
+    }
+    .hq-text {
+      flex: 1;
+      font-size: 15px;
+      color: var(--ink-mid);
+      line-height: 1.5;
+    }
+    .hq-btns { display: flex; gap: 8px; flex-shrink: 0; }
+    .hq-btn {
+      padding: 8px 20px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      border: 1px solid var(--rule);
+      background: transparent;
+      color: var(--ink-mid);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .hq-btn:hover { border-color: var(--navy); color: var(--navy); }
+    .hq-btn.yes.selected { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .hq-btn.no.selected { background: #F0EDE8; color: var(--ink); border-color: var(--ink-dim); }
+
+    .health-result {
+      margin-top: 40px;
+      padding: 40px;
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      display: none;
+    }
+    .health-result.show { display: block; }
+    .health-result-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+    .health-result-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 16px;
+      line-height: 1.1;
+    }
+    .health-result-body {
+      font-size: 14px;
+      color: var(--ink-mid);
+      line-height: 1.8;
+      max-width: 560px;
+    }
+    .health-score-bar {
+      height: 4px;
+      background: var(--rule);
+      margin-bottom: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .health-score-fill {
+      height: 100%;
+      background: var(--gold);
+      transition: width 0.8s ease;
+      width: 0;
+    }
+
+    /* Tool C — Stack Mapper */
+    .stack-intro {
+      font-size: 15px;
+      color: var(--ink-mid);
+      line-height: 1.7;
+      max-width: 580px;
+      margin-bottom: 36px;
+    }
+    .stack-categories { display: flex; flex-direction: column; gap: 32px; }
+    .stack-cat-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--ink-dim);
+      margin-bottom: 12px;
+    }
+    .stack-tools-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .stack-tool-btn {
+      padding: 8px 18px;
+      font-size: 13px;
+      font-weight: 500;
+      border: 1px solid var(--rule);
+      background: transparent;
+      color: var(--ink-mid);
+      cursor: pointer;
+      transition: all 0.15s;
+      border-radius: 0;
+    }
+    .stack-tool-btn:hover { border-color: var(--navy); color: var(--navy); }
+    .stack-tool-btn.selected {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .stack-result {
+      margin-top: 44px;
+      display: none;
+      border-top: 1px solid var(--rule);
+      padding-top: 40px;
+    }
+    .stack-result.show { display: block; }
+    .stack-result-header {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+    .stack-connections {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .stack-connection {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px;
+      background: var(--bg);
+      border: 1px solid var(--rule);
+      font-size: 13px;
+      color: var(--ink);
+    }
+    .stack-connection-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+    .stack-empty {
+      font-size: 14px;
+      color: var(--ink-dim);
+      font-style: italic;
+    }
+
+    /* ─── ANIMATIONS ─── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.on { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: 0.12s; }
+    .reveal-delay-2 { transition-delay: 0.24s; }
+    .reveal-delay-3 { transition-delay: 0.36s; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .service-row { grid-template-columns: 48px 1fr; }
+      .service-detail, .service-arrow { display: none; }
+      .process-grid { grid-template-columns: 1fr; }
+      .process-step { border-right: none; border-bottom: 1px solid var(--rule); padding: 40px 0; }
+      .process-step:last-child { border-bottom: none; }
+      .why-grid { grid-template-columns: 1fr; gap: 48px; }
+      .why-right { padding-top: 0; }
+      .footer-top { grid-template-columns: 1fr; gap: 40px; }
+      .section-intro { flex-direction: column; }
+      .hero-bottom { flex-direction: column; align-items: flex-start; }
+      .hero-cta-group { align-items: flex-start; }
+    }
+    @media (max-width: 600px) {
+      .brand-inner { padding: 40px 28px; flex-direction: column; gap: 32px; }
+      .cta-actions { flex-direction: column; align-items: flex-start; }
+      .footer-bottom { flex-direction: column; gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ─── NAV ─── -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <img src="logo.png" alt="Beacon Solutions" style="height:200px;width:auto;" />
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#tools">Tools</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+
+  <a href="#cta" class="nav-contact">Get in Touch</a>
+</nav>
+
+
+<!-- ─── HERO ─── -->
+<section id="hero" style="position:relative;">
+  <div class="hero-eyebrow reveal">
+    <span class="label">Business Technology Consulting</span>
+    <span class="hero-eyebrow-line"></span>
+  </div>
+
+  <h1 class="hero-headline reveal reveal-delay-1">
+    Technology that<br>works the way<br>
+    <em>you do.</em>
+  </h1>
+
+  <div class="hero-bottom reveal reveal-delay-2">
+    <p class="hero-sub">
+      We build the systems, integrations, and tools that make your business run better — faster operations, connected software, and clearer insight into what's working.
+    </p>
+    <div class="hero-cta-group">
+      <a href="#cta" class="btn-primary">
+        Start for free <span class="arrow">→</span>
+      </a>
+      <span class="hero-note">No cost. No commitment.</span>
+    </div>
+  </div>
+
+  <div class="hero-scroll-hint reveal">
+    <span class="scroll-line"></span>
+    <span class="label">Scroll</span>
+  </div>
+</section>
+
+
+<!-- ─── TICKER ─── -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <!-- repeated twice for seamless loop -->
+    <span class="ticker-item"><span class="ticker-dot"></span>Process Automation</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Systems Integration</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Custom Software</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Business Intelligence</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Workflow Optimisation</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Data & Reporting</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>API Development</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Tech Strategy</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Process Automation</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Systems Integration</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Custom Software</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Business Intelligence</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Workflow Optimisation</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Data & Reporting</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>API Development</span>
+    <span class="ticker-item"><span class="ticker-dot"></span>Tech Strategy</span>
+  </div>
+</div>
+
+
+<!-- ─── SERVICES ─── -->
+<section id="services">
+  <div class="section-intro">
+    <div>
+      <span class="label" style="color:var(--ink-dim);">What We Build</span>
+      <h2 class="section-title reveal" style="margin-top:14px;">
+        Four ways we<br>move your business<br><em>forward.</em>
+      </h2>
+    </div>
+    <p class="section-desc reveal">
+      From a single integration to a complete operational overhaul — we scope the work, build it right, and deliver solutions that grow with you.
+    </p>
+  </div>
+
+  <div class="services-list">
+    <div class="service-row reveal">
+      <span class="service-num">01</span>
+      <span class="service-name">Process Automation</span>
+      <span class="service-detail">Eliminate repetitive manual work. We map your operations and build automated workflows that free your team to focus on higher-value tasks.</span>
+      <span class="service-arrow">→</span>
+    </div>
+    <div class="service-row reveal reveal-delay-1">
+      <span class="service-num">02</span>
+      <span class="service-name">Systems Integration</span>
+      <span class="service-detail">Your tools shouldn't work in silos. We connect your software stack so data flows cleanly between platforms — no more duplicate entry, no more blind spots.</span>
+      <span class="service-arrow">→</span>
+    </div>
+    <div class="service-row reveal reveal-delay-2">
+      <span class="service-num">03</span>
+      <span class="service-name">Custom Software Development</span>
+      <span class="service-detail">When off-the-shelf doesn't cut it, we build it. Web apps, internal tools, dashboards, and APIs — delivered clean and maintained long-term.</span>
+      <span class="service-arrow">→</span>
+    </div>
+    <div class="service-row reveal reveal-delay-3">
+      <span class="service-num">04</span>
+      <span class="service-name">Reporting & Business Intelligence</span>
+      <span class="service-detail">Surface the insight buried in your data. We build dashboards and reporting systems that give leadership clear, real-time visibility into what matters.</span>
+      <span class="service-arrow">→</span>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── STATEMENT ─── -->
+<section id="statement">
+  <blockquote class="statement-quote reveal">
+    "Every hour lost to a broken process<br>is an hour your competition<br>is spending on <em>growth.</em>"
+  </blockquote>
+  <p class="statement-source reveal">Beacon Solutions — We fix the friction.</p>
+</section>
+
+
+<!-- ─── PROCESS ─── -->
+<section id="process">
+  <div class="section-intro">
+    <div>
+      <span class="label" style="color:var(--ink-dim);">How It Works</span>
+      <h2 class="section-title reveal" style="margin-top:14px;">
+        Simple.<br><em>Deliberate.</em><br>Effective.
+      </h2>
+    </div>
+    <p class="section-desc reveal">
+      We've built a process that takes your challenge from conversation to live solution without the bloat, the delays, or the guesswork.
+    </p>
+  </div>
+
+  <div class="process-grid">
+    <div class="process-step reveal">
+      <div class="step-num">01 — Discovery</div>
+      <h3 class="step-title">Understand<br>your world.</h3>
+      <p class="step-desc">A focused, free strategy session. You walk us through your operations, your pain points, and your goals — we identify exactly where the right technology creates the most impact.</p>
+    </div>
+    <div class="process-step reveal reveal-delay-1">
+      <div class="step-num">02 — Build</div>
+      <h3 class="step-title">Build with<br>precision.</h3>
+      <p class="step-desc">We design and build your solution with your team in the loop from day one. Real progress in days, not months. Feedback-driven and transparent at every stage.</p>
+    </div>
+    <div class="process-step reveal reveal-delay-2">
+      <div class="step-num">03 — Deploy</div>
+      <h3 class="step-title">Deliver and<br>improve.</h3>
+      <p class="step-desc">We ship clean, documented, and maintainable work. After go-live, we monitor, refine, and expand — because the best systems get better over time.</p>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── WHY BEACON ─── -->
+<section id="why">
+  <div class="why-grid">
+    <div class="why-left">
+      <span class="label" style="color:var(--ink-dim);">Why Beacon</span>
+      <h2 class="section-title reveal" style="margin-top:14px;">
+        A different<br>kind of firm.
+      </h2>
+      <p class="why-intro reveal">
+        We started Beacon Solutions because too many businesses are held back by technology that doesn't talk to each other, processes that were never designed to scale, and no clear picture of what's actually happening. We fix that.
+      </p>
+      <div class="why-items">
+        <div class="why-item reveal">
+          <span class="why-item-num">01</span>
+          <div>
+            <div class="why-item-title">Execution over advice</div>
+            <div class="why-item-desc">We don't hand you a strategy document and disappear. We stay until the solution is live, tested, and delivering results.</div>
+          </div>
+        </div>
+        <div class="why-item reveal reveal-delay-1">
+          <span class="why-item-num">02</span>
+          <div>
+            <div class="why-item-title">Free to start, always</div>
+            <div class="why-item-desc">We earn your trust before asking for anything. Every first engagement is on us — no contracts, no pressure.</div>
+          </div>
+        </div>
+        <div class="why-item reveal reveal-delay-2">
+          <span class="why-item-num">03</span>
+          <div>
+            <div class="why-item-title">Right tool for the job</div>
+            <div class="why-item-desc">We're not ideologically attached to any one technology. We use whatever — automation, custom code, integrations, or AI — that genuinely fits your need.</div>
+          </div>
+        </div>
+        <div class="why-item reveal reveal-delay-3">
+          <span class="why-item-num">04</span>
+          <div>
+            <div class="why-item-title">Deep integration expertise</div>
+            <div class="why-item-desc">Our strength is connecting things — platforms, data sources, teams, and workflows — into systems that actually work together.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="why-right">
+      <div class="why-feature-block reveal">
+        <div class="wfb-label">Results that compound</div>
+        <h3 class="wfb-headline">Better systems create better decisions.</h3>
+        <p class="wfb-body">When your tools are connected, your workflows are clean, and your data is visible — every person in your business makes faster, smarter decisions. That's the compounding return on well-built technology.</p>
+        <div class="wfb-rule"></div>
+        <div class="wfb-label">We work with</div>
+        <div class="wfb-tags">
+          <span class="wfb-tag gold">Zapier / Make</span>
+          <span class="wfb-tag gold">REST APIs</span>
+          <span class="wfb-tag">Node.js</span>
+          <span class="wfb-tag">Python</span>
+          <span class="wfb-tag">React</span>
+          <span class="wfb-tag">SQL / Databases</span>
+          <span class="wfb-tag">Webhooks</span>
+          <span class="wfb-tag">AI where relevant</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── TOOLS ─── -->
+<section id="tools">
+  <div class="section-intro">
+    <div>
+      <span class="label" style="color:var(--ink-dim);">Interactive Tools</span>
+      <h2 class="section-title reveal" style="margin-top:14px;">
+        See what's possible<br>for <em>your</em> business.
+      </h2>
+    </div>
+    <p class="section-desc reveal">
+      Don't take our word for it. Use one of these tools to get a clear, personalised picture of where technology can move the needle for you.
+    </p>
+  </div>
+
+  <!-- Tab Selector -->
+  <div class="tools-selector reveal">
+    <div class="tool-tab active" onclick="selectTool('a')">
+      <div class="tool-tab-letter">A</div>
+      <div class="tool-tab-title">Efficiency Audit</div>
+      <div class="tool-tab-desc">Find out exactly how much manual work is costing you — in hours and dollars.</div>
+    </div>
+    <div class="tool-tab" onclick="selectTool('b')">
+      <div class="tool-tab-letter">B</div>
+      <div class="tool-tab-title">Systems Health Check</div>
+      <div class="tool-tab-desc">Five questions to pinpoint where your tech stack is holding you back.</div>
+    </div>
+    <div class="tool-tab" onclick="selectTool('c')">
+      <div class="tool-tab-letter">C</div>
+      <div class="tool-tab-title">Tech Stack Mapper</div>
+      <div class="tool-tab-desc">Select the tools you use and see what's possible to connect and automate.</div>
+    </div>
+  </div>
+
+  <!-- Tool Panels -->
+  <div class="tool-panels">
+
+    <!-- Panel A: Efficiency Calculator -->
+    <div class="tool-panel active" id="panel-a">
+      <div class="calc-grid">
+        <div class="calc-inputs">
+          <div class="calc-field">
+            <label>Number of employees</label>
+            <input type="range" id="calc-employees" min="1" max="500" value="25" oninput="calcUpdate()">
+            <div class="calc-field-val" id="calc-employees-val">25</div>
+          </div>
+          <div class="calc-field">
+            <label>Manual task hours per employee / week</label>
+            <input type="range" id="calc-hours" min="1" max="40" value="8" oninput="calcUpdate()">
+            <div class="calc-field-val" id="calc-hours-val">8 hrs</div>
+          </div>
+          <div class="calc-field">
+            <label>Average hourly rate ($)</label>
+            <input type="range" id="calc-rate" min="15" max="200" value="45" step="5" oninput="calcUpdate()">
+            <div class="calc-field-val" id="calc-rate-val">$45 / hr</div>
+          </div>
+          <a href="#cta" class="calc-cta">Recover this time with Beacon →</a>
+        </div>
+        <div class="calc-results">
+          <div class="calc-result-item">
+            <div class="calc-result-label">Annual hours lost to manual work</div>
+            <div class="calc-result-value" id="res-hours">10,400</div>
+            <div class="calc-result-sub">across your team</div>
+          </div>
+          <div class="calc-result-item">
+            <div class="calc-result-label">Annual cost of inefficiency</div>
+            <div class="calc-result-value" id="res-cost">$468,000</div>
+            <div class="calc-result-sub">in lost productive capacity</div>
+          </div>
+          <div class="calc-result-item">
+            <div class="calc-result-label">3-year compounded cost</div>
+            <div class="calc-result-value" id="res-3yr">$1.4M</div>
+            <div class="calc-result-sub">if nothing changes</div>
+          </div>
+          <div class="calc-result-item">
+            <div class="calc-result-label">Recoverable with automation</div>
+            <div class="calc-result-value highlight" id="res-save">$328,000</div>
+            <div class="calc-result-sub">estimated 70% recapture rate</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel B: Health Check -->
+    <div class="tool-panel" id="panel-b">
+      <div class="health-questions">
+        <div class="hq-item">
+          <span class="hq-num">01</span>
+          <span class="hq-text">Your tools automatically share data with each other — no manual exports or copy-pasting.</span>
+          <div class="hq-btns">
+            <button class="hq-btn yes" onclick="hqAnswer(0,'yes',this)">Yes</button>
+            <button class="hq-btn no" onclick="hqAnswer(0,'no',this)">No</button>
+          </div>
+        </div>
+        <div class="hq-item">
+          <span class="hq-num">02</span>
+          <span class="hq-text">Your team has a single, reliable source of truth for business performance data.</span>
+          <div class="hq-btns">
+            <button class="hq-btn yes" onclick="hqAnswer(1,'yes',this)">Yes</button>
+            <button class="hq-btn no" onclick="hqAnswer(1,'no',this)">No</button>
+          </div>
+        </div>
+        <div class="hq-item">
+          <span class="hq-num">03</span>
+          <span class="hq-text">You can generate a full performance report in under 5 minutes — without touching a spreadsheet.</span>
+          <div class="hq-btns">
+            <button class="hq-btn yes" onclick="hqAnswer(2,'yes',this)">Yes</button>
+            <button class="hq-btn no" onclick="hqAnswer(2,'no',this)">No</button>
+          </div>
+        </div>
+        <div class="hq-item">
+          <span class="hq-num">04</span>
+          <span class="hq-text">Your customer-facing and internal systems are fully connected and in sync.</span>
+          <div class="hq-btns">
+            <button class="hq-btn yes" onclick="hqAnswer(3,'yes',this)">Yes</button>
+            <button class="hq-btn no" onclick="hqAnswer(3,'no',this)">No</button>
+          </div>
+        </div>
+        <div class="hq-item">
+          <span class="hq-num">05</span>
+          <span class="hq-text">When something in your operations breaks, you know immediately — before a customer tells you.</span>
+          <div class="hq-btns">
+            <button class="hq-btn yes" onclick="hqAnswer(4,'yes',this)">Yes</button>
+            <button class="hq-btn no" onclick="hqAnswer(4,'no',this)">No</button>
+          </div>
+        </div>
+      </div>
+      <div class="health-result" id="health-result">
+        <div class="health-score-bar"><div class="health-score-fill" id="health-fill"></div></div>
+        <div class="health-result-label" id="health-label">Your Result</div>
+        <div class="health-result-title" id="health-title">—</div>
+        <div class="health-result-body" id="health-body">—</div>
+        <a href="#cta" class="calc-cta" style="margin-top:28px;">Talk to us about the gaps →</a>
+      </div>
+    </div>
+
+    <!-- Panel C: Stack Mapper -->
+    <div class="tool-panel" id="panel-c">
+      <p class="stack-intro">Select every tool your business currently uses. We'll show you exactly what we can connect, automate, and improve.</p>
+      <div class="stack-categories">
+        <div>
+          <div class="stack-cat-label">CRM & Sales</div>
+          <div class="stack-tools-row">
+            <button class="stack-tool-btn" onclick="stackToggle(this,'Salesforce')">Salesforce</button>
+            <button class="stack-tool-btn" onclick="stackToggle(this,'HubSpot')">HubSpot</button>
+            <button class="stack-tool-btn" onclick="stackToggle(this,'Pipedrive')">Pipedrive</button>
+            <button class="stack-tool-btn" onclick="stackToggle(this,'Zoho CRM')">Zoho CRM</button>
+            <button class="stack-tool-btn" onclick="stackToggle(this,'Close')">Close</button>
+          </div>
+        </div>
+        <div>
+          <div class="stack-cat-label">Finance & Accounting</div>
+          <div class="stack-tools-row">
+            <button class="stack-tool-btn" onclick="stackToggle(this,'QuickBooks')">QuickBooks</button>
+            <button class="stack-tool-btn" onclick="stackToggle(this,'Xero')">Xero</button>
+            <button class="stack-tool-btn" onclick="stackToggle(this,'Stripe')">Stripe</button>
+            <button class="stack-tool-btn" onclick="stackToggle(this,'FreshBooks')">FreshBooks</button>
+            <button class="stack-tool-btn" onclick="stackToggle(this,'Wave')">Wave</button>
+          </div>
+        </div>
+        <div>
+          <div class="stack-cat-label">Communication & Collaboration</div>
+          <div class="stack-tools-row">
+            <button class="stack-tool-btn" onclick="stackToggle(this,'Slack')">Slack</button>
+            <button class="stack-tool-btn" onclick="stackToggle(this,'Microsoft Teams')">Microsoft Teams</button>
+            <button class="stack-tool-btn" onclick="stackToggle(this,'Gmail')">Gmail</button>
+            <button class="stack-tool-btn" onclick="stackToggle(this,'Outlook')">Outlook</button>
+            <button class="stack-tool-btn" onclick="stackToggle(this,'Zoom')">Zoom</button>
+          </div>
+        </div>
+        <div>
+          <div class="stack-cat-label">Project Management</div>
+          <div class="stack-tools-row">
+            <button class="stack-tool-btn" onclick="stackToggle(this,'Notion')">Notion</button>
+            <button class="stack-tool-btn" onclick="stackToggle(this,'Asana')">Asana</button>
+            <button class="stack-tool-btn" onclick="stackToggle(this,'Monday.com')">Monday.com</button>
+            <button class="stack-tool-btn" onclick="stackToggle(this,'Jira')">Jira</button>
+            <button class="stack-tool-btn" onclick="stackToggle(this,'ClickUp')">ClickUp</button>
+            <button class="stack-tool-btn" onclick="stackToggle(this,'Trello')">Trello</button>
+          </div>
+        </div>
+        <div>
+          <div class="stack-cat-label">E-commerce & Marketing</div>
+          <div class="stack-tools-row">
+            <button class="stack-tool-btn" onclick="stackToggle(this,'Shopify')">Shopify</button>
+            <button class="stack-tool-btn" onclick="stackToggle(this,'WooCommerce')">WooCommerce</button>
+            <button class="stack-tool-btn" onclick="stackToggle(this,'Mailchimp')">Mailchimp</button>
+            <button class="stack-tool-btn" onclick="stackToggle(this,'Klaviyo')">Klaviyo</button>
+            <button class="stack-tool-btn" onclick="stackToggle(this,'ActiveCampaign')">ActiveCampaign</button>
+          </div>
+        </div>
+        <div>
+          <div class="stack-cat-label">Data & Analytics</div>
+          <div class="stack-tools-row">
+            <button class="stack-tool-btn" onclick="stackToggle(this,'Google Analytics')">Google Analytics</button>
+            <button class="stack-tool-btn" onclick="stackToggle(this,'Airtable')">Airtable</button>
+            <button class="stack-tool-btn" onclick="stackToggle(this,'Google Sheets')">Google Sheets</button>
+            <button class="stack-tool-btn" onclick="stackToggle(this,'Tableau')">Tableau</button>
+            <button class="stack-tool-btn" onclick="stackToggle(this,'Power BI')">Power BI</button>
+          </div>
+        </div>
+      </div>
+      <div class="stack-result" id="stack-result">
+        <div class="stack-result-header">Integration Opportunities Identified</div>
+        <div class="stack-connections" id="stack-connections"></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ─── BRAND / LOGO FEATURE ─── -->
+<section id="about" style="padding: 0 0 100px;">
+  <div style="padding: 0 6%;">
+    <div class="brand-inner reveal">
+      <!-- Full logo representation -->
+      <div class="brand-logo-full">
+        <img src="logo.png" alt="Beacon Solutions" style="width:200px;height:auto;" />
+      </div>
+
+      <div class="brand-text">
+        <p>Beacon Solutions was built on one belief: the best technology is <strong style="color:var(--navy);">invisible</strong>. It just works — quietly, reliably, in the background — letting your team focus on what they actually do best.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ─── CTA ─── -->
+<section id="cta">
+  <div class="cta-inner">
+    <div class="cta-eyebrow reveal">
+      <span class="label">Get Started</span>
+      <span class="cta-eyebrow-line"></span>
+    </div>
+    <h2 class="cta-headline reveal">
+      Let's build<br>something<br><em>extraordinary.</em>
+    </h2>
+    <div class="cta-actions reveal">
+      <a href="mailto:hello@beaconsolutions.ai" class="btn-cta">
+        Book a free strategy call →
+      </a>
+      <a href="mailto:hello@beaconsolutions.ai" class="cta-sub-link">
+        Or send us a message
+      </a>
+    </div>
+    <p class="cta-free-note reveal">Free to start · No commitment · Results first</p>
+  </div>
+</section>
+
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-logo">
+        <img src="logo.png" alt="Beacon Solutions"
+             style="height:44px;width:auto;filter:brightness(0) invert(1);opacity:0.7;" />
+      </div>
+      <p class="footer-brand-desc">Technology consulting for businesses that want to operate smarter — connected systems, streamlined processes, and real visibility into performance.</p>
+    </div>
+
+    <div>
+      <h4 class="footer-col-title">Services</h4>
+      <ul class="footer-links">
+        <li><a href="#services">Process Automation</a></li>
+        <li><a href="#services">Systems Integration</a></li>
+        <li><a href="#services">Custom Software</a></li>
+        <li><a href="#services">Reporting & BI</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="footer-col-title">Company</h4>
+      <ul class="footer-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#process">How It Works</a></li>
+        <li><a href="#cta">Contact</a></li>
+        <li><a href="#cta">Free Consultation</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 <strong>Beacon Solutions</strong>. All rights reserved.</p>
+    <div class="footer-socials">
+      <a href="#">LinkedIn</a>
+      <a href="#">Twitter / X</a>
+      <a href="#">Instagram</a>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+  // Nav scroll
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 10);
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.08 });
+  reveals.forEach(el => io.observe(el));
+
+  // Trigger hero reveals immediately
+  document.querySelectorAll('#hero .reveal').forEach((el, i) => {
+    setTimeout(() => el.classList.add('on'), 100 + i * 120);
+  });
+
+  // ─── TOOL TABS ───
+  function selectTool(id) {
+    document.querySelectorAll('.tool-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tool-panel').forEach(p => p.classList.remove('active'));
+    document.querySelector(`.tool-tab:nth-child(${id === 'a' ? 1 : id === 'b' ? 2 : 3})`).classList.add('active');
+    document.getElementById('panel-' + id).classList.add('active');
+  }
+
+  // ─── TOOL A: EFFICIENCY CALCULATOR ───
+  function fmt(n) {
+    if (n >= 1000000) return '$' + (n / 1000000).toFixed(1) + 'M';
+    if (n >= 1000) return '$' + Math.round(n / 1000) + 'K';
+    return '$' + n.toLocaleString();
+  }
+  function fmtHrs(n) {
+    if (n >= 1000) return (n / 1000).toFixed(1) + 'K';
+    return n.toLocaleString();
+  }
+  function calcUpdate() {
+    const emp   = +document.getElementById('calc-employees').value;
+    const hrs   = +document.getElementById('calc-hours').value;
+    const rate  = +document.getElementById('calc-rate').value;
+    document.getElementById('calc-employees-val').textContent = emp;
+    document.getElementById('calc-hours-val').textContent = hrs + ' hrs';
+    document.getElementById('calc-rate-val').textContent = '$' + rate + ' / hr';
+    const annualHrs  = emp * hrs * 52;
+    const annualCost = annualHrs * rate;
+    const threeYr    = annualCost * 3;
+    const saveable   = Math.round(annualCost * 0.7);
+    document.getElementById('res-hours').textContent = fmtHrs(annualHrs);
+    document.getElementById('res-cost').textContent  = fmt(annualCost);
+    document.getElementById('res-3yr').textContent   = fmt(threeYr);
+    document.getElementById('res-save').textContent  = fmt(saveable);
+  }
+  calcUpdate();
+
+  // ─── TOOL B: HEALTH CHECK ───
+  const hqAnswers = [null, null, null, null, null];
+  const hqResults = [
+    {
+      score: [0,1],
+      label: 'Significant Gaps Identified',
+      title: 'Your systems are working against you.',
+      body: 'The data points to real friction — disconnected tools, manual processes, and limited visibility are costing you time and money every day. The good news: this is exactly what we fix. A single engagement with Beacon typically recovers 60–80% of that inefficiency within 60 days.'
+    },
+    {
+      score: [2,3],
+      label: 'Room to Grow',
+      title: 'Solid foundation. Untapped potential.',
+      body: 'You\'ve built some good habits, but there are clear gaps where the right technology would make a meaningful difference. The biggest wins are usually in connecting the systems you already have — so they work as one instead of several.'
+    },
+    {
+      score: [4,5],
+      label: 'Well Integrated',
+      title: 'You\'re ahead of the curve.',
+      body: 'Your operations are in strong shape. The next frontier is optimisation — smarter reporting, predictive insights, and automation that compounds over time. We can help you find the hidden 20% that takes a good system to a great one.'
+    }
+  ];
+  function hqAnswer(idx, val, btn) {
+    const row = btn.closest('.hq-item');
+    row.querySelectorAll('.hq-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    hqAnswers[idx] = val === 'yes';
+    const answered = hqAnswers.filter(a => a !== null).length;
+    if (answered === 5) {
+      const score = hqAnswers.filter(Boolean).length;
+      const result = hqResults.find(r => score >= r.score[0] && score <= r.score[1]);
+      document.getElementById('health-label').textContent = result.label;
+      document.getElementById('health-title').textContent = result.title;
+      document.getElementById('health-body').textContent  = result.body;
+      const pct = (score / 5) * 100;
+      document.getElementById('health-fill').style.width = pct + '%';
+      const res = document.getElementById('health-result');
+      res.classList.add('show');
+      setTimeout(() => res.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 100);
+    }
+  }
+
+  // ─── TOOL C: STACK MAPPER ───
+  const stackSelected = new Set();
+  const integrationMap = {
+    'Salesforce':       ['HubSpot','Slack','Gmail','Outlook','Stripe','QuickBooks','Xero','Mailchimp','Klaviyo','Google Analytics','Airtable','Google Sheets','Notion','Asana','Jira'],
+    'HubSpot':          ['Salesforce','Slack','Gmail','Outlook','Stripe','Mailchimp','Klaviyo','ActiveCampaign','Google Analytics','Airtable','Notion','Shopify'],
+    'Pipedrive':        ['Slack','Gmail','Mailchimp','Stripe','Google Sheets','Zapier'],
+    'QuickBooks':       ['Salesforce','HubSpot','Stripe','Shopify','WooCommerce','Airtable','Google Sheets','Slack'],
+    'Xero':             ['Salesforce','HubSpot','Stripe','Shopify','WooCommerce','Airtable','Google Sheets','Slack'],
+    'Stripe':           ['Salesforce','HubSpot','QuickBooks','Xero','Shopify','WooCommerce','Slack','Mailchimp','Airtable'],
+    'Slack':            ['Salesforce','HubSpot','Stripe','QuickBooks','Asana','Jira','Monday.com','Notion','ClickUp','Shopify','Google Analytics','Google Sheets','Airtable'],
+    'Microsoft Teams':  ['Salesforce','HubSpot','Asana','Jira','Monday.com','Outlook','Stripe','Power BI'],
+    'Gmail':            ['Salesforce','HubSpot','Pipedrive','Mailchimp','Klaviyo','Airtable','Google Sheets'],
+    'Shopify':          ['Salesforce','HubSpot','QuickBooks','Xero','Stripe','Klaviyo','Mailchimp','Google Analytics','Airtable'],
+    'WooCommerce':      ['QuickBooks','Xero','Stripe','Mailchimp','Klaviyo','Google Analytics','Google Sheets'],
+    'Mailchimp':        ['Salesforce','HubSpot','Shopify','WooCommerce','Stripe','Google Analytics','Airtable'],
+    'Klaviyo':          ['Shopify','WooCommerce','HubSpot','Salesforce','Google Analytics'],
+    'Notion':           ['Slack','Asana','GitHub','Google Analytics','Airtable','HubSpot'],
+    'Asana':            ['Slack','Microsoft Teams','Salesforce','HubSpot','Google Sheets','Airtable'],
+    'Jira':             ['Slack','Microsoft Teams','GitHub','Salesforce','HubSpot','Google Sheets'],
+    'Google Analytics': ['Salesforce','HubSpot','Shopify','WooCommerce','Airtable','Google Sheets','Slack','Tableau','Power BI'],
+    'Airtable':         ['Salesforce','HubSpot','Slack','Stripe','Google Sheets','Notion','Asana','Shopify','Mailchimp'],
+    'Google Sheets':    ['Salesforce','HubSpot','QuickBooks','Xero','Stripe','Airtable','Google Analytics','Slack','Asana'],
+    'Tableau':          ['Salesforce','Google Analytics','Power BI','Google Sheets','Airtable','QuickBooks'],
+    'Power BI':         ['Salesforce','Google Analytics','Tableau','Microsoft Teams','Outlook','QuickBooks','Xero'],
+  };
+  function stackToggle(btn, tool) {
+    btn.classList.toggle('selected');
+    if (stackSelected.has(tool)) stackSelected.delete(tool);
+    else stackSelected.add(tool);
+    stackUpdate();
+  }
+  function stackUpdate() {
+    const result  = document.getElementById('stack-result');
+    const container = document.getElementById('stack-connections');
+    container.innerHTML = '';
+    if (stackSelected.size < 2) {
+      result.classList.remove('show');
+      return;
+    }
+    const pairs = new Set();
+    stackSelected.forEach(toolA => {
+      const compatible = integrationMap[toolA] || [];
+      compatible.forEach(toolB => {
+        if (stackSelected.has(toolB)) {
+          const key = [toolA, toolB].sort().join('|');
+          pairs.add(key);
+        }
+      });
+    });
+    if (pairs.size === 0) {
+      container.innerHTML = '<span class="stack-empty">Select more tools to reveal integration opportunities.</span>';
+    } else {
+      pairs.forEach(pair => {
+        const [a, b] = pair.split('|');
+        const el = document.createElement('div');
+        el.className = 'stack-connection';
+        el.innerHTML = `<span class="stack-connection-dot"></span>${a} ↔ ${b}`;
+        container.appendChild(el);
+      });
+    }
+    result.classList.add('show');
+  }
+</script>
+</body>
+</html>
