@@ -584,7 +584,6 @@
                   <button class="stack-btn" onclick="stackToggle(this)">Pipedrive</button>
                   <button class="stack-btn" onclick="stackToggle(this)">Zoho CRM</button>
                   <button class="stack-btn" onclick="stackToggle(this)">Keap</button>
-                  <button class="stack-btn" onclick="stackToggle(this)">Monday CRM</button>
                   <button class="stack-btn stack-other" onclick="toggleOther(this)">+ Other</button>
                   <div class="stack-other-wrap"><input class="stack-other-input" placeholder="Tool name…" /><button class="stack-other-add" onclick="addOther(this)"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></button></div>
                 </div>
@@ -636,6 +635,18 @@
                   <button class="stack-btn" onclick="stackToggle(this)">Klaviyo</button>
                   <button class="stack-btn" onclick="stackToggle(this)">Google Analytics</button>
                   <button class="stack-btn" onclick="stackToggle(this)">Squarespace</button>
+                  <button class="stack-btn" onclick="stackToggle(this)">Meta Ads</button>
+                  <button class="stack-btn stack-other" onclick="toggleOther(this)">+ Other</button>
+                  <div class="stack-other-wrap"><input class="stack-other-input" placeholder="Tool name…" /><button class="stack-other-add" onclick="addOther(this)"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></button></div>
+                </div>
+              </div>
+              <div>
+                <div class="stack-cat-label">HR & Payroll</div>
+                <div class="stack-tools">
+                  <button class="stack-btn" onclick="stackToggle(this)">Gusto</button>
+                  <button class="stack-btn" onclick="stackToggle(this)">ADP</button>
+                  <button class="stack-btn" onclick="stackToggle(this)">Paychex</button>
+                  <button class="stack-btn" onclick="stackToggle(this)">Rippling</button>
                   <button class="stack-btn stack-other" onclick="toggleOther(this)">+ Other</button>
                   <div class="stack-other-wrap"><input class="stack-other-input" placeholder="Tool name…" /><button class="stack-other-add" onclick="addOther(this)"><svg viewBox="0 0 12 12"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></button></div>
                 </div>
@@ -1010,7 +1021,6 @@
       'Pipedrive':        ['Pipeline automation', 'Activity reminders agent', 'Deal reporting'],
       'Zoho CRM':         ['Zoho → accounting sync', 'Lead workflow automation'],
       'Keap':             ['Lead → CRM automation', 'Follow-up email sequencing'],
-      'Monday CRM':       ['CRM pipeline automation', 'Team notification workflows'],
       'QuickBooks':       ['Invoice automation', 'Expense categorization agent', 'Financial reporting'],
       'Xero':             ['Xero → CRM sync', 'Invoice reminders automation'],
       'Stripe':           ['Payment → accounting sync', 'Revenue dashboards', 'Dunning automation'],
@@ -1034,6 +1044,11 @@
       'Klaviyo':          ['Behavioral email automation', 'Revenue attribution dashboard'],
       'Google Analytics': ['Traffic reporting agent', 'Anomaly detection alerts'],
       'Squarespace':      ['Contact form → CRM sync', 'Site analytics reporting'],
+      'Meta Ads':         ['Ad spend → revenue reporting', 'Lead sync to CRM'],
+      'Gusto':            ['Payroll → accounting sync', 'Onboarding workflow automation'],
+      'ADP':              ['Payroll → accounting sync', 'Time tracking integration'],
+      'Paychex':          ['Payroll → accounting sync', 'Compliance reporting automation'],
+      'Rippling':         ['HR + payroll + IT system sync', 'Onboarding automation'],
     };
     const selected = new Set();
     function stackToggle(btn) {
