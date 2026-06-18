@@ -481,25 +481,25 @@
         <div class="tool-panel active" id="panel-roi">
           <div class="tool-card">
             <div class="tool-card-title">ROI Calculator</div>
-            <div class="tool-card-sub">See how much manual work is actually costing your business — in real dollars, every year.</div>
+            <div class="tool-card-sub">See how much manual work is actually costing your business, in real dollars, every year.</div>
             <div class="calc-fields">
               <div class="calc-field">
-                <label>Team size <span id="emp-val">25 people</span></label>
-                <input type="range" id="calc-emp" min="1" max="200" value="25" oninput="calcUpdate()">
+                <label>Team members doing repetitive manual work <span id="emp-val">10 people</span></label>
+                <input type="range" id="calc-emp" min="1" max="60" value="10" oninput="calcUpdate()">
               </div>
               <div class="calc-field">
-                <label>Hours per person spent on manual tasks per week <span id="hrs-val">8 hrs</span></label>
-                <input type="range" id="calc-hrs" min="1" max="40" value="8" oninput="calcUpdate()">
+                <label>Hours per person spent on manual tasks per week <span id="hrs-val">6 hrs</span></label>
+                <input type="range" id="calc-hrs" min="1" max="20" value="6" oninput="calcUpdate()">
               </div>
               <div class="calc-field">
-                <label>Average hourly rate <span id="rate-val">$45/hr</span></label>
-                <input type="range" id="calc-rate" min="15" max="150" value="45" step="5" oninput="calcUpdate()">
+                <label>Average hourly rate <span id="rate-val">$35/hr</span></label>
+                <input type="range" id="calc-rate" min="20" max="75" value="35" step="5" oninput="calcUpdate()">
               </div>
             </div>
             <div class="calc-result">
               <div class="calc-result-main">
                 <div class="calc-result-label">Estimated annual cost of manual work</div>
-                <div class="calc-result-value" id="calc-output">$468,000</div>
+                <div class="calc-result-value" id="calc-output">$109,200</div>
                 <div class="calc-result-sub">That's time and money that could be reclaimed with the right systems.</div>
               </div>
               <a href="about.html#contact" class="calc-cta">
