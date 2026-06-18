@@ -515,7 +515,7 @@
         <div class="tool-panel" id="panel-health">
           <div class="tool-card">
             <div class="tool-card-title">Business Health Check</div>
-            <div class="tool-card-sub">Five quick questions about how your operations actually run today. Honest answers only — you'll get a tailored result.</div>
+            <div class="tool-card-sub">Seven quick questions about how your operations actually run today. Honest answers only, you'll get a tailored result.</div>
             <div class="hc-questions">
               <div class="hc-row">
                 <span class="hc-num">01</span>
@@ -555,6 +555,22 @@
                 <div class="hc-btns">
                   <button class="hc-btn yes" onclick="hcAnswer(4,'yes',this)">Yes</button>
                   <button class="hc-btn no" onclick="hcAnswer(4,'no',this)">No</button>
+                </div>
+              </div>
+              <div class="hc-row">
+                <span class="hc-num">06</span>
+                <span class="hc-text">If your customer base doubled tomorrow, your current tools and processes could handle it without falling apart.</span>
+                <div class="hc-btns">
+                  <button class="hc-btn yes" onclick="hcAnswer(5,'yes',this)">Yes</button>
+                  <button class="hc-btn no" onclick="hcAnswer(5,'no',this)">No</button>
+                </div>
+              </div>
+              <div class="hc-row">
+                <span class="hc-num">07</span>
+                <span class="hc-text">Your payroll, time tracking, and accounting systems stay in sync without someone manually reconciling them.</span>
+                <div class="hc-btns">
+                  <button class="hc-btn yes" onclick="hcAnswer(6,'yes',this)">Yes</button>
+                  <button class="hc-btn no" onclick="hcAnswer(6,'no',this)">No</button>
                 </div>
               </div>
             </div>
@@ -954,13 +970,15 @@
     });
 
     // ── HEALTH CHECK ──
-    const hcAnswers = [null, null, null, null, null];
+    const hcAnswers = [null, null, null, null, null, null, null];
     const hcQuestions = [
       'Core tools share data automatically',
       'Single reliable view of performance',
       'Reports in under 5 minutes',
       'Know about issues before customers do',
-      'Less than 2 hrs/day on repetitive tasks'
+      'Less than 2 hrs/day on repetitive tasks',
+      'Systems could handle doubled customer volume',
+      'Payroll and accounting stay in sync automatically'
     ];
     function hcAnswer(idx, val, btn) {
       const row = btn.closest('.hc-row');
@@ -971,20 +989,26 @@
     }
     function showHcResult() {
       const yeses = hcAnswers.filter(a => a === 'yes').length;
-      const pct = (yeses / 5) * 100;
+      const pct = (yeses / 7) * 100;
       const titles = [
         'Significant opportunity ahead.',
+        'There\'s a lot of room to improve.',
         'There\'s clear room to improve.',
-        'You\'re partway there — gaps remain.',
+        'You\'re partway there, real gaps remain.',
         'Solid foundation, a few things to tighten.',
-        'You\'re running lean — let\'s keep it that way.'
+        'You\'re in good shape, with room to sharpen further.',
+        'You\'re running lean, just a little more to gain.',
+        'You\'re operating at a high level. Let\'s keep it that way.'
       ];
       const bodies = [
         'Your operations have multiple disconnected points that are costing you time and visibility every day. Beacon can help you identify and fix the highest-impact gaps first.',
+        'Most of your day-to-day operations are running on manual work and guesswork. There\'s a lot of low-hanging fruit here, and a few focused fixes could free up real time fast.',
         'A few key systems improvements could meaningfully reduce manual work and improve how your business runs. We can help you prioritize and execute.',
-        'Some things are working well — but there are real opportunities to connect the gaps, reduce manual effort, and get better visibility into your operations.',
+        'Some things are working well, but there are real opportunities to connect the gaps, reduce manual effort, and get better visibility into your operations.',
         'Your operations are mostly connected and visible. With a few targeted improvements, you could be running nearly friction-free.',
-        'You\'re already operating at a high level. We can help you stay ahead — whether that\'s maintaining what\'s working or adding new capabilities as your business scales.'
+        'You\'ve got a strong foundation already. The remaining gaps are usually the ones that matter most once everything else is dialed in, worth a closer look.',
+        'You\'re already running tighter than most businesses your size. A small number of targeted fixes could close the last real gaps.',
+        'You\'re already operating at a high level. We can help you stay ahead, whether that\'s maintaining what\'s working or adding new capabilities as your business scales.'
       ];
       const result = document.getElementById('hc-result');
       document.getElementById('hc-fill').style.width = pct + '%';
