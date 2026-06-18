@@ -163,6 +163,8 @@
     .chat-capture-btn { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600; color: var(--accent); background: none; border: none; padding: 0; cursor: pointer; white-space: nowrap; text-decoration: underline; }
     .chat-capture-btn:hover { opacity: 0.7; }
     .chat-capture-checkbox { display: flex; align-items: center; gap: 2px; font-size: 10.5px; color: var(--mid); cursor: pointer; white-space: nowrap; }
+    .chat-link { color: var(--accent); text-decoration: underline; font-weight: 600; }
+    .chat-link:hover { opacity: 0.75; }
 
     /* ── DIVIDER ── */
     .section-divider { width: 100%; height: 1px; background: var(--border); }
@@ -769,6 +771,43 @@
       });
     });
 
+    const OFFERING_LINKS = [
+      { phrase: 'ROI Calculator', tool: 'roi' },
+      { phrase: 'Business Health Check', tool: 'health' },
+      { phrase: 'Stack Mapper', tool: 'stack' },
+      { phrase: 'Workflow Automation Starter Kit', href: 'offerings.html' },
+      { phrase: 'AI Document Processing Agent', href: 'offerings.html' },
+      { phrase: 'Business Intelligence Dashboard', href: 'offerings.html' },
+      { phrase: 'Discovery Sprint', href: 'offerings.html' },
+      { phrase: 'Project Build', href: 'offerings.html' },
+      { phrase: 'Monthly Partnership', href: 'offerings.html' }
+    ];
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function linkifyReply(text) {
+      let html = escapeHtml(text);
+      OFFERING_LINKS.forEach(({ phrase, tool, href }) => {
+        const escaped = escapeHtml(phrase);
+        const re = new RegExp(escaped.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g');
+        const link = tool
+          ? `<a href="#" class="chat-link" onclick="goToTool('${tool}'); return false;">${escaped}</a>`
+          : `<a href="${href}" class="chat-link">${escaped}</a>`;
+        html = html.replace(re, link);
+      });
+      return html;
+    }
+
+    function goToTool(id) {
+      const btn = Array.from(document.querySelectorAll('.tool-tab')).find(b => b.getAttribute('onclick').includes("'" + id + "'"));
+      if (btn) switchTool(id, btn);
+      document.querySelector('.tools-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
     function appendMessage(role, text) {
       if (!chatStarted) {
         const welcome = document.querySelector('.chat-welcome');
@@ -779,7 +818,11 @@
       row.className = 'chat-msg ' + role;
       const bubble = document.createElement('div');
       bubble.className = 'chat-bubble';
-      bubble.textContent = text;
+      if (role === 'assistant' && text) {
+        bubble.innerHTML = linkifyReply(text);
+      } else {
+        bubble.textContent = text;
+      }
       row.appendChild(bubble);
       chatMessages.appendChild(row);
       chatMessages.scrollTop = chatMessages.scrollHeight;
@@ -850,7 +893,8 @@
         appendMessage('assistant', reply);
         chatHistory.push({ role: 'assistant', content: reply });
         const assistantReplies = chatHistory.filter(m => m.role === 'assistant').length;
-        if (assistantReplies >= 2) showEmailCapture();
+        const mentionsOffering = OFFERING_LINKS.some(({ phrase }) => reply.includes(phrase));
+        if (mentionsOffering || assistantReplies >= 3) showEmailCapture();
       } catch (err) {
         typingRow.remove();
         appendMessage('assistant', "Sorry, something went wrong on my end. Try again, or email hello@beaconsolutions.io.");
