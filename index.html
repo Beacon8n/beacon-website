@@ -155,13 +155,13 @@
     .chat-typing span:nth-child(2) { animation-delay: 0.2s; }
     .chat-typing span:nth-child(3) { animation-delay: 0.4s; }
     @keyframes chatTyping { 0%, 80%, 100% { opacity: 0.3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
-    .chat-capture-bubble { max-width: fit-content; padding: 1px 4px; border-radius: 6px; }
+    .chat-capture-bubble { max-width: fit-content; padding: 0 3px; border-radius: 4px; }
     .chat-capture { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; }
     .chat-capture-text { font-size: 11px; color: var(--mid); white-space: nowrap; }
-    .chat-capture-input { width: 100px; font-family: 'Inter', sans-serif; font-size: 11px; padding: 1px 5px; border: 1px solid var(--border); border-radius: 4px; background: var(--surface); color: var(--text); outline: none; }
+    .chat-capture-input { width: 68px; font-family: 'Inter', sans-serif; font-size: 11px; padding: 0 4px; border: 1px solid var(--border); border-radius: 3px; background: var(--surface); color: var(--text); outline: none; }
     .chat-capture-input:focus { border-color: var(--border-b); }
-    .chat-capture-btn { font-family: 'Inter', sans-serif; font-size: 10.5px; font-weight: 500; color: white; background: var(--accent); border: none; border-radius: 4px; padding: 1px 6px; cursor: pointer; white-space: nowrap; }
-    .chat-capture-btn:hover { opacity: 0.85; }
+    .chat-capture-btn { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600; color: var(--accent); background: none; border: none; padding: 0; cursor: pointer; white-space: nowrap; text-decoration: underline; }
+    .chat-capture-btn:hover { opacity: 0.7; }
     .chat-capture-checkbox { display: flex; align-items: center; gap: 2px; font-size: 10.5px; color: var(--mid); cursor: pointer; white-space: nowrap; }
 
     /* ── DIVIDER ── */
