@@ -55,7 +55,7 @@
     .page-sub { font-size: 16px; font-weight: 400; color: var(--mid); line-height: 1.65; max-width: 520px; }
 
     /* FILTER TABS */
-    .filter-tabs { display: flex; gap: 6px; margin-bottom: 40px; flex-wrap: wrap; }
+    .filter-tabs { display: flex; gap: 6px; margin-bottom: 40px; flex-wrap: wrap; scroll-margin-top: 120px; }
     .filter-tab { font-size: 12.5px; font-weight: 500; color: var(--mid); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 6px 14px; cursor: pointer; transition: all 0.15s; user-select: none; }
     .filter-tab:hover { color: var(--text); border-color: var(--border-b); }
     .filter-tab.active { color: var(--text); background: var(--accent-r); border-color: var(--border-b); font-weight: 600; }
@@ -149,6 +149,7 @@
           <a href="resources.html" class="active has-dropdown">Resources</a>
           <ul class="nav-dropdown">
             <li><a href="index.html#diagnostics">Business Diagnostic Tools</a></li>
+            <li><a href="resources.html#news">Tech News and Developments</a></li>
           </ul>
         </li>
         <li>
@@ -170,7 +171,7 @@
       <p class="page-sub">Everything we know about AI, automation, and building better technology — shared openly.</p>
     </div>
 
-    <div class="filter-tabs">
+    <div class="filter-tabs" id="news">
       <span class="filter-tab active">All</span>
       <span class="filter-tab">AI & Automation</span>
       <span class="filter-tab">Development</span>
