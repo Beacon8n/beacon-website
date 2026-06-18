@@ -61,7 +61,7 @@
 
     /* PRODUCTS SECTION */
     .section-divider { height: 1px; background: var(--border); margin-bottom: 56px; }
-    .section-heading { font-size: 20px; font-weight: 600; letter-spacing: -0.5px; color: var(--text); margin-bottom: 8px; }
+    .section-heading { font-size: 20px; font-weight: 600; letter-spacing: -0.5px; color: var(--text); margin-bottom: 8px; scroll-margin-top: 120px; }
     .section-sub { font-size: 14px; color: var(--mid); margin-bottom: 28px; line-height: 1.6; }
     .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 72px; }
     .product-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; transition: border-color 0.2s, box-shadow 0.2s; }
@@ -108,13 +108,17 @@
       </a>
       <ul class="nav-tabs">
         <li><a href="index.html">Home</a></li>
-        <li><a href="offerings.html" class="active">Offerings</a></li>
+        <li>
+          <a href="offerings.html" class="active has-dropdown">Offerings</a>
+          <ul class="nav-dropdown">
+            <li><a href="offerings.html#tools">Production Ready Tools</a></li>
+            <li><a href="offerings.html#custom">Custom Client Solutions</a></li>
+          </ul>
+        </li>
         <li>
           <a href="resources.html" class="has-dropdown">Resources</a>
           <ul class="nav-dropdown">
             <li><a href="resources.html#diagnostics">Business Diagnostic Tools</a></li>
-            <li><a href="resources.html#tools">Production Ready Tools</a></li>
-            <li><a href="resources.html#custom">Custom Client Solutions</a></li>
           </ul>
         </li>
         <li>
@@ -201,7 +205,7 @@
 
     <div class="section-divider"></div>
 
-    <div class="section-heading">Prebuilt tools — ready to deploy</div>
+    <div class="section-heading" id="tools">Prebuilt tools — ready to deploy</div>
     <p class="section-sub">Production-ready solutions you can purchase and start using immediately. Configured, documented, and built to plug into your existing stack.</p>
     <div class="products-grid">
       <div class="product-card">
@@ -226,8 +230,8 @@
 
     <div class="section-divider"></div>
 
-    <div class="section-heading">How we work with you</div>
-    <p class="section-sub">Every engagement starts with a clear conversation — not a proposal. Here are the formats we typically use.</p>
+    <div class="section-heading" id="custom">How we work with you</div>
+    <p class="section-sub">Every engagement starts with a clear conversation, not a proposal. Here are the formats we typically use.</p>
     <div class="engagements">
       <div class="engagement">
         <div class="eng-name">Discovery Sprint</div>
