@@ -155,6 +155,16 @@
     .chat-typing span:nth-child(2) { animation-delay: 0.2s; }
     .chat-typing span:nth-child(3) { animation-delay: 0.4s; }
     @keyframes chatTyping { 0%, 80%, 100% { opacity: 0.3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
+    .chat-capture-bubble { max-width: 92%; }
+    .chat-capture { display: flex; flex-direction: column; gap: 10px; }
+    .chat-capture-text { font-weight: 600; }
+    .chat-capture-row { display: flex; gap: 8px; }
+    .chat-capture-input { flex: 1; font-family: 'Inter', sans-serif; font-size: 13px; padding: 8px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); outline: none; }
+    .chat-capture-input:focus { border-color: var(--border-b); }
+    .chat-capture-btn { font-family: 'Inter', sans-serif; font-size: 12.5px; font-weight: 500; color: white; background: var(--accent); border: none; border-radius: 8px; padding: 8px 14px; cursor: pointer; white-space: nowrap; }
+    .chat-capture-btn:hover { opacity: 0.85; }
+    .chat-capture-checkbox { display: flex; align-items: flex-start; gap: 6px; font-size: 12px; color: var(--mid); cursor: pointer; }
+    .chat-capture-checkbox input { margin-top: 2px; }
 
     /* ── DIVIDER ── */
     .section-divider { width: 100%; height: 1px; background: var(--border); }
@@ -740,6 +750,7 @@
     const chatMessages = document.querySelector('.chat-messages');
     let chatHistory = [];
     let chatStarted = false;
+    let captureShown = false;
 
     input.addEventListener('input', () => {
       input.style.height = 'auto';
@@ -777,6 +788,48 @@
       return row;
     }
 
+    function showEmailCapture() {
+      if (captureShown) return;
+      captureShown = true;
+
+      const row = document.createElement('div');
+      row.className = 'chat-msg assistant';
+      const bubble = document.createElement('div');
+      bubble.className = 'chat-bubble chat-capture-bubble';
+      bubble.innerHTML = `
+        <div class="chat-capture">
+          <div class="chat-capture-text">Want occasional updates from Beacon?</div>
+          <div class="chat-capture-row">
+            <input type="email" class="chat-capture-input" placeholder="you@company.com" />
+            <button class="chat-capture-btn">Submit</button>
+          </div>
+          <label class="chat-capture-checkbox">
+            <input type="checkbox" />
+            Yes, send me occasional updates from Beacon
+          </label>
+        </div>
+      `;
+      row.appendChild(bubble);
+      chatMessages.appendChild(row);
+      chatMessages.scrollTop = chatMessages.scrollHeight;
+
+      bubble.querySelector('.chat-capture-btn').addEventListener('click', () => {
+        const email = bubble.querySelector('.chat-capture-input').value.trim();
+        if (!email) return;
+        const wantsUpdates = bubble.querySelector('.chat-capture-checkbox input').checked;
+        const firstMessage = chatHistory.find(m => m.role === 'user');
+        const subject = encodeURIComponent('Beacon Chat Lead');
+        const body = encodeURIComponent(
+          `New lead from the Beacon Assistant chat.\n\n` +
+          `Email: ${email}\n` +
+          `Wants email updates: ${wantsUpdates ? 'Yes' : 'No'}\n` +
+          `First question asked: ${firstMessage ? firstMessage.content : 'N/A'}`
+        );
+        window.location.href = `mailto:hello@beaconsolutions.io?subject=${subject}&body=${body}`;
+        bubble.innerHTML = '<div class="chat-capture-text">Thanks, we\'ll be in touch.</div>';
+      });
+    }
+
     async function sendChat() {
       const text = input.value.trim();
       if (!text || sendBtn.disabled) return;
@@ -801,6 +854,7 @@
         const reply = data.reply || "Sorry, something went wrong on my end. Try again, or email hello@beaconsolutions.io.";
         appendMessage('assistant', reply);
         chatHistory.push({ role: 'assistant', content: reply });
+        showEmailCapture();
       } catch (err) {
         typingRow.remove();
         appendMessage('assistant', "Sorry, something went wrong on my end. Try again, or email hello@beaconsolutions.io.");
