@@ -782,8 +782,10 @@
             const ch = text.charAt(i);
             target.textContent += ch;
             i++;
-            let delay = 32 + Math.random() * 65;
-            if (',.!?'.includes(ch)) delay += 240;
+            let delay = 26 + Math.random() * Math.random() * 95;
+            if (ch === ' ') delay += 35 + Math.random() * 45;
+            if (',.!?'.includes(ch)) delay += 260 + Math.random() * 120;
+            if (Math.random() < 0.06) delay += 180 + Math.random() * 220;
             setTimeout(step, delay);
           } else if (onDone) {
             onDone();
