@@ -63,7 +63,10 @@
     .section-divider { height: 1px; background: var(--border); margin-bottom: 56px; }
     .section-heading { font-size: 20px; font-weight: 600; letter-spacing: -0.5px; color: var(--text); margin-bottom: 8px; scroll-margin-top: 120px; }
     .section-sub { font-size: 14px; color: var(--mid); margin-bottom: 28px; line-height: 1.6; }
-    .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 72px; }
+    .dual-section { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 72px; align-items: start; }
+    .dual-col { scroll-margin-top: 120px; }
+    .dual-col .section-sub { min-height: 52px; }
+    .products-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
     .product-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; transition: border-color 0.2s, box-shadow 0.2s; }
     .product-card:hover { border-color: var(--border-b); box-shadow: var(--shadow); }
     .product-badge { display: inline-block; font-size: 10px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; background: var(--bg); border: 1px solid var(--border); border-radius: 5px; padding: 2px 8px; color: var(--dim); margin-bottom: 12px; }
@@ -74,7 +77,7 @@
     .product-link:hover { opacity: 0.7; }
 
     /* ENGAGEMENT MODELS */
-    .engagements { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 72px; }
+    .engagements { display: grid; grid-template-columns: 1fr; gap: 12px; }
     .engagement { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 28px 24px; }
     .eng-name { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; color: var(--text); margin-bottom: 4px; }
     .eng-duration { font-size: 12px; font-weight: 500; color: var(--dim); margin-bottom: 12px; }
@@ -94,7 +97,8 @@
     .footer-links a { font-size: 12px; color: var(--dim); text-decoration: none; transition: color 0.15s; }
     .footer-links a:hover { color: var(--mid); }
     @media (max-width: 768px) {
-      .offerings-grid, .products-grid, .engagements { grid-template-columns: 1fr; }
+      .offerings-grid { grid-template-columns: 1fr; }
+      .dual-section { grid-template-columns: 1fr; gap: 56px; }
       .offering-card.featured { grid-column: span 1; }
       .nav-cta { display: none; }
     }
@@ -207,48 +211,52 @@
 
     <div class="section-divider"></div>
 
-    <div class="section-heading" id="tools">Prebuilt tools — ready to deploy</div>
-    <p class="section-sub">Production-ready solutions you can purchase and start using immediately. Configured, documented, and built to plug into your existing stack.</p>
-    <div class="products-grid">
-      <div class="product-card">
-        <span class="product-badge">Available now</span>
-        <div class="product-name">Workflow Automation Starter Kit</div>
-        <div class="product-desc">A set of preconfigured automation templates for the most common business workflows — approvals, notifications, data syncing, and reporting.</div>
-        <a href="about.html#contact" class="product-link">Learn more <svg viewBox="0 0 12 12"><path d="M2 6h8M6 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <div class="dual-section">
+      <div class="dual-col" id="tools">
+        <div class="section-heading">Production Ready Tools</div>
+        <p class="section-sub">Production-ready solutions you can purchase and start using immediately. Configured, documented, and built to plug into your existing stack.</p>
+        <div class="products-grid">
+          <div class="product-card">
+            <span class="product-badge">Available now</span>
+            <div class="product-name">Workflow Automation Starter Kit</div>
+            <div class="product-desc">A set of preconfigured automation templates for the most common business workflows — approvals, notifications, data syncing, and reporting.</div>
+            <a href="about.html#contact" class="product-link">Learn more <svg viewBox="0 0 12 12"><path d="M2 6h8M6 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+          <div class="product-card">
+            <span class="product-badge">Available now</span>
+            <div class="product-name">AI Document Processing Agent</div>
+            <div class="product-desc">Extract, categorize, and route information from incoming documents automatically. Works with invoices, contracts, forms, and reports.</div>
+            <a href="about.html#contact" class="product-link">Learn more <svg viewBox="0 0 12 12"><path d="M2 6h8M6 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+          <div class="product-card">
+            <span class="product-badge">Available now</span>
+            <div class="product-name">Business Intelligence Dashboard</div>
+            <div class="product-desc">A prebuilt reporting dashboard that pulls from your existing tools and gives you a live view of operations, revenue, and team performance.</div>
+            <a href="about.html#contact" class="product-link">Learn more <svg viewBox="0 0 12 12"><path d="M2 6h8M6 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </div>
       </div>
-      <div class="product-card">
-        <span class="product-badge">Available now</span>
-        <div class="product-name">AI Document Processing Agent</div>
-        <div class="product-desc">Extract, categorize, and route information from incoming documents automatically. Works with invoices, contracts, forms, and reports.</div>
-        <a href="about.html#contact" class="product-link">Learn more <svg viewBox="0 0 12 12"><path d="M2 6h8M6 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      </div>
-      <div class="product-card">
-        <span class="product-badge">Available now</span>
-        <div class="product-name">Business Intelligence Dashboard</div>
-        <div class="product-desc">A prebuilt reporting dashboard that pulls from your existing tools and gives you a live view of operations, revenue, and team performance.</div>
-        <a href="about.html#contact" class="product-link">Learn more <svg viewBox="0 0 12 12"><path d="M2 6h8M6 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      </div>
-    </div>
 
-    <div class="section-divider"></div>
-
-    <div class="section-heading" id="custom">How we work with you</div>
-    <p class="section-sub">Every engagement starts with a clear conversation, not a proposal. Here are the formats we typically use.</p>
-    <div class="engagements">
-      <div class="engagement">
-        <div class="eng-name">Discovery Sprint</div>
-        <div class="eng-duration">2 weeks · Fixed scope</div>
-        <div class="eng-desc">We map your current stack, identify the highest-leverage automation opportunities, and deliver a working prototype alongside a clear action plan.</div>
-      </div>
-      <div class="engagement">
-        <div class="eng-name">Project Build</div>
-        <div class="eng-duration">4–12 weeks · Fixed price</div>
-        <div class="eng-desc">A fully defined system or product, delivered on a fixed timeline. You own everything at handoff — fully documented and production-ready.</div>
-      </div>
-      <div class="engagement">
-        <div class="eng-name">Monthly Partnership</div>
-        <div class="eng-duration">Ongoing · Retainer</div>
-        <div class="eng-desc">Beacon acts as your embedded tech team — building, maintaining, and improving your systems continuously as your business grows.</div>
+      <div class="dual-col" id="custom">
+        <div class="section-heading">Custom Client Solutions</div>
+        <p class="section-sub">Every engagement starts with a clear conversation, not a proposal. Here are the formats we typically use.</p>
+        <div class="engagements">
+          <div class="engagement">
+            <div class="eng-name">Discovery Sprint</div>
+            <div class="eng-duration">2 weeks · Fixed scope</div>
+            <div class="eng-desc">We map your current stack, identify the highest-leverage automation opportunities, and deliver a working prototype alongside a clear action plan.</div>
+          </div>
+          <div class="engagement">
+            <div class="eng-name">Project Build</div>
+            <div class="eng-duration">4–12 weeks · Fixed price</div>
+            <div class="eng-desc">A fully defined system or product, delivered on a fixed timeline. You own everything at handoff — fully documented and production-ready.</div>
+          </div>
+          <div class="engagement">
+            <div class="eng-name">Monthly Partnership</div>
+            <div class="eng-duration">Ongoing · Retainer</div>
+            <div class="eng-desc">Beacon acts as your embedded tech team — building, maintaining, and improving your systems continuously as your business grows.</div>
+          </div>
+        </div>
       </div>
     </div>
 
