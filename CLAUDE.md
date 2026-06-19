@@ -27,12 +27,12 @@ Proposal-driven engagements where Beacon tailors a solution to a client's existi
 
 **What we build:**
 - Workflow automation tools
-- AI skills and agents
 - Custom coded solutions (full stack)
 - Web software and applications
+- System integrations connecting disjointed software
 - Markdown-based systems and documentation tools
 - Prebuilt production-ready tools (configured and deployed for clients)
-- System integrations connecting disjointed software
+- AI skills and agents, where AI is genuinely the right tool for the job
 
 ---
 
@@ -117,24 +117,25 @@ When someone lands on the Beacon website, they should feel:
 3. **Address the trust gap directly.** Two younger founders working on business-critical systems is an ask. The website should proactively build confidence — through clarity, professionalism, and proof.
 4. **Keep it scannable.** Business owners are busy. Headlines, short paragraphs, and clear section structure. No walls of text.
 5. **Every page should have a clear next step.** Visitors should never wonder what to do next.
+6. **AI is a tool, not the identity.** Beacon is a business-building, efficiency, and guidance consultancy. We use and promote AI where it genuinely helps, and a lot of what actually fixes a business (automation, integrations, good systems) has nothing to do with AI at all, some of it could have been built the same way 10 years ago. Never let "AI" become the headline or the whole pitch.
 
 ---
 
 ## Website as a Business Driver
 
-The website is not a brochure — it is the primary driver of new business. Every page and element should actively move visitors toward becoming customers.
+The website is not a brochure, it is the primary driver of new business. Every page and element should actively move visitors toward becoming customers.
 
-**The chatbot is the centerpiece conversion tool.** It should:
+**The chatbot is one of the website's conversion tools, not the company's whole identity.** It should:
 - Give visitors clear, confident context about who Beacon is and what we offer
 - Answer questions about services, process, pricing, and fit
-- Naturally guide conversations toward relevant prebuilt products or service engagements — not pushy, but purposeful. If someone asks about automation, surface the right tool. If they describe a pain, connect it to a solution.
+- Naturally guide conversations toward relevant prebuilt products or service engagements, not pushy, but purposeful. If someone asks about automation, surface the right tool. If they describe a pain, connect it to a solution.
 - Feel like talking to someone who actually knows the business and wants to help
 
 **Interactive tools create engagement and demonstrate value before any money changes hands.** The website should include three signature tools that give visitors real insight into their own business:
 
 1. **ROI Calculator** — Sliders for team size, hours spent on manual tasks, and hourly rate. Shows the estimated annual cost of operational inefficiency. Makes the problem concrete and financial.
 
-2. **Business Health Check** — A short yes/no diagnostic (5 questions) about whether their systems are connected, their data is reliable, and their operations are visible. Produces a score and a tailored result that directly points to what Beacon can fix.
+2. **Business Health Check** — A short yes/no diagnostic (7 questions) about whether their systems are connected, their data is reliable, their operations are visible, and they're ready to scale. Produces a score and a tailored result that directly points to what Beacon can fix.
 
 3. **Stack Mapper** — Visitors select the tools they currently use (CRM, finance, communication, ops, etc.). Beacon shows exactly which connections, automations, and improvements are possible with their existing stack. Makes the value tangible and specific to them.
 
@@ -146,7 +147,7 @@ The website is not a brochure — it is the primary driver of new business. Ever
 
 ## Pages & Structure
 
-- **Home** — AI assistant chat interface as the hero. First touchpoint. Should immediately communicate what Beacon is and invite engagement.
+- **Home** — Chat assistant as the hero, AI-powered under the hood but framed as a helpful guide, not an AI showcase. First touchpoint. Should immediately communicate what Beacon is and invite engagement.
 - **Services** — Clear breakdown of what we build and how engagements work. No confusion about offerings.
 - **Resources** — Articles, guides, and tools. Builds trust and demonstrates expertise over time.
 - **About** — Scott and Matt's story. Humanizes the brand and directly addresses the "who are these guys?" question.
