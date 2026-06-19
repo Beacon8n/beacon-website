@@ -86,15 +86,8 @@
     .hero { width: 100%; display: flex; flex-direction: column; align-items: center; padding: 56px 5% 80px; scroll-margin-top: 100px; }
 
     .hero-top { text-align: center; margin-bottom: 36px; max-width: 600px; }
-    .hero-eyebrow {
-      display: inline-flex; align-items: center; gap: 6px;
-      font-size: 11px; font-weight: 500; letter-spacing: 0.8px; text-transform: uppercase;
-      color: var(--mid); background: var(--surface); border: 1px solid var(--border);
-      border-radius: 100px; padding: 5px 12px; margin-bottom: 20px;
-    }
-    .hero-eyebrow-dot { width: 5px; height: 5px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 6px #22c55e; }
-    .hero-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(26px, 3.2vw, 42px); font-weight: 600; letter-spacing: -1.2px; line-height: 1.15; color: var(--text); margin-bottom: 12px; }
-    .hero-title-light { font-weight: 400; }
+    .hero-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(26px, 3.2vw, 42px); font-weight: 600; letter-spacing: -1.2px; line-height: 1.15; color: var(--accent); margin-bottom: 12px; }
+    .hero-title-light { font-weight: 400; color: rgba(27, 43, 107, 0.55); }
     .hero-title.typing-cursor::after { content: '|'; display: inline-block; margin-left: 2px; color: var(--accent); animation: heroBlink 0.8s step-end infinite; }
     @keyframes heroBlink { from, to { opacity: 1; } 50% { opacity: 0; } }
     .hero-sub { font-size: 15px; color: var(--mid); line-height: 1.65; }
@@ -420,10 +413,6 @@
   <main>
     <section class="hero" id="chat">
       <div class="hero-top">
-        <div class="hero-eyebrow">
-          <span class="hero-eyebrow-dot"></span>
-          Beacon Assistant — Online
-        </div>
         <h1 class="hero-title" id="heroTitle"><span id="heroTitlePart1"></span><span id="heroTitlePart2" class="hero-title-light"></span></h1>
         <p class="hero-sub">Get answers with Beacon Assistant. Ask us how we can benefit your business.</p>
       </div>
