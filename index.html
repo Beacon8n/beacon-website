@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet" />
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -92,7 +93,8 @@
       border-radius: 100px; padding: 5px 12px; margin-bottom: 20px;
     }
     .hero-eyebrow-dot { width: 5px; height: 5px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 6px #22c55e; }
-    .hero-title { font-size: clamp(26px, 3.2vw, 42px); font-weight: 600; letter-spacing: -1.2px; line-height: 1.15; color: var(--text); margin-bottom: 12px; }
+    .hero-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(26px, 3.2vw, 42px); font-weight: 600; letter-spacing: -1.2px; line-height: 1.15; color: var(--text); margin-bottom: 12px; }
+    .hero-title-light { font-weight: 400; }
     .hero-title.typing-cursor::after { content: '|'; display: inline-block; margin-left: 2px; color: var(--accent); animation: heroBlink 0.8s step-end infinite; }
     @keyframes heroBlink { from, to { opacity: 1; } 50% { opacity: 0; } }
     .hero-sub { font-size: 15px; color: var(--mid); line-height: 1.65; }
@@ -422,7 +424,7 @@
           <span class="hero-eyebrow-dot"></span>
           Beacon Assistant — Online
         </div>
-        <h1 class="hero-title" id="heroTitle">How can we help you? Ask us anything.</h1>
+        <h1 class="hero-title" id="heroTitle"><span id="heroTitlePart1"></span><span id="heroTitlePart2" class="hero-title-light"></span></h1>
         <p class="hero-sub">Get instant answers about Beacon, what we build, and how we can help your business run smarter. We're here to help — no sales pitch, no runaround.</p>
       </div>
 
@@ -785,20 +787,36 @@
     // ── HERO TYPING EFFECT ──
     (function() {
       const el = document.getElementById('heroTitle');
-      const fullText = el.textContent;
-      el.textContent = '';
+      const part1El = document.getElementById('heroTitlePart1');
+      const part2El = document.getElementById('heroTitlePart2');
+      const part1 = 'We want to help you, ';
+      const part2 = 'let us know how we can assist.';
       el.classList.add('typing-cursor');
-      let i = 0;
-      function typeChar() {
-        if (i < fullText.length) {
-          el.textContent += fullText.charAt(i);
-          i++;
-          setTimeout(typeChar, 28 + Math.random() * 35);
-        } else {
-          setTimeout(() => el.classList.remove('typing-cursor'), 1400);
+
+      function typeInto(target, text, onDone) {
+        let i = 0;
+        function step() {
+          if (i < text.length) {
+            const ch = text.charAt(i);
+            target.textContent += ch;
+            i++;
+            let delay = 32 + Math.random() * 65;
+            if (',.!?'.includes(ch)) delay += 240;
+            setTimeout(step, delay);
+          } else if (onDone) {
+            onDone();
+          }
         }
+        step();
       }
-      typeChar();
+
+      typeInto(part1El, part1, () => {
+        setTimeout(() => {
+          typeInto(part2El, part2, () => {
+            setTimeout(() => el.classList.remove('typing-cursor'), 1400);
+          });
+        }, 400);
+      });
     })();
 
     // ── CHAT ──
