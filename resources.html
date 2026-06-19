@@ -127,6 +127,15 @@
       .articles-grid { grid-template-columns: 1fr; }
       .nl-input { width: 100%; }
     }
+
+    /* SCROLL REVEAL */
+    .reveal, .reveal-group > * { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.in-view, .reveal-group.in-view > * { opacity: 1; transform: translateY(0); }
+    .reveal-group.in-view > *:nth-child(2) { transition-delay: 0.08s; }
+    .reveal-group.in-view > *:nth-child(3) { transition-delay: 0.16s; }
+    .reveal-group.in-view > *:nth-child(4) { transition-delay: 0.24s; }
+    .reveal-group.in-view > *:nth-child(5) { transition-delay: 0.32s; }
+    .reveal-group.in-view > *:nth-child(6) { transition-delay: 0.4s; }
   </style>
 </head>
 <body>
@@ -180,7 +189,7 @@
       <span class="filter-tab">Case Studies</span>
     </div>
 
-    <a href="#" class="featured-article">
+    <a href="#" class="featured-article reveal">
       <div>
         <div class="featured-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" style="width:11px;height:11px;vertical-align:-1px;margin-right:4px;"><polygon points="12 2 14.9 8.6 22 9.3 16.5 14.1 18.2 21 12 17.3 5.8 21 7.5 14.1 2 9.3 9.1 8.6"/></svg>Featured · Strategy</div>
         <div class="featured-title">The Hidden Cost of Repetitive Work (And What It's Actually Costing You)</div>
@@ -198,7 +207,7 @@
       </div>
     </a>
 
-    <div class="articles-grid">
+    <div class="articles-grid reveal-group">
       <a href="#" class="article-card">
         <div class="article-thumb">
           <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
@@ -268,7 +277,7 @@
     </div>
 
     <div class="section-title">Practical guides</div>
-    <div class="guides-list">
+    <div class="guides-list reveal-group">
       <a href="#" class="guide-row">
         <div class="guide-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
         <div class="guide-info">
@@ -303,7 +312,7 @@
       </a>
     </div>
 
-    <div class="newsletter">
+    <div class="newsletter reveal">
       <div class="nl-text">
         <div class="nl-title">Stay in the loop.</div>
         <div class="nl-sub">New articles and guides, once or twice a month. No noise.</div>
@@ -334,6 +343,21 @@
   </footer>
 
   <script>
+    // ── SCROLL REVEAL ──
+    (function() {
+      const targets = document.querySelectorAll('.reveal, .reveal-group');
+      if (!targets.length) return;
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      targets.forEach(t => io.observe(t));
+    })();
+
     document.querySelectorAll('.filter-tab').forEach(tab => {
       tab.addEventListener('click', () => {
         document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));

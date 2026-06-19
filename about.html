@@ -120,6 +120,15 @@
       .values-grid { grid-template-columns: 1fr; }
       .contact-section { padding: 40px 28px; }
     }
+
+    /* SCROLL REVEAL */
+    .reveal, .reveal-group > * { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.in-view, .reveal-group.in-view > * { opacity: 1; transform: translateY(0); }
+    .reveal-group.in-view > *:nth-child(2) { transition-delay: 0.08s; }
+    .reveal-group.in-view > *:nth-child(3) { transition-delay: 0.16s; }
+    .reveal-group.in-view > *:nth-child(4) { transition-delay: 0.24s; }
+    .reveal-group.in-view > *:nth-child(5) { transition-delay: 0.32s; }
+    .reveal-group.in-view > *:nth-child(6) { transition-delay: 0.4s; }
   </style>
 </head>
 <body>
@@ -168,15 +177,15 @@
       </div>
       <div class="about-stats">
         <div class="stat-row">
-          <div class="stat-value">10×</div>
+          <div class="stat-value" data-count="10" data-suffix="×">0×</div>
           <div class="stat-label">Faster delivery than traditional development</div>
         </div>
         <div class="stat-row">
-          <div class="stat-value">80%</div>
+          <div class="stat-value" data-count="80" data-suffix="%">0%</div>
           <div class="stat-label">Average reduction in manual workflow time</div>
         </div>
         <div class="stat-row">
-          <div class="stat-value">48h</div>
+          <div class="stat-value" data-count="48" data-suffix="h">0h</div>
           <div class="stat-label">From brief to working prototype</div>
         </div>
       </div>
@@ -191,7 +200,7 @@
 
     <div class="values-section">
       <div class="section-heading">How we work</div>
-      <div class="values-grid">
+      <div class="values-grid reveal-group">
         <div class="value-card">
           <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.2" y2="16.2"/></svg></div>
           <div class="value-title">Clarity before speed</div>
@@ -227,7 +236,7 @@
 
     <div class="team-section">
       <div class="section-heading">The founders</div>
-      <div class="team-grid">
+      <div class="team-grid reveal-group">
         <div class="team-card">
           <div class="team-avatar">
             <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
@@ -251,7 +260,7 @@
       </div>
     </div>
 
-    <div class="contact-section" id="contact">
+    <div class="contact-section reveal" id="contact">
       <div class="contact-title">Let's build<br>something together.</div>
       <p class="contact-sub">Tell us what you're working on. We'll respond within 24 hours with a straight answer — no sales pitch, no runaround.</p>
       <div class="contact-methods">
@@ -311,5 +320,50 @@
       </ul>
     </div>
   </footer>
+
+  <script>
+    // ── SCROLL REVEAL ──
+    (function() {
+      const targets = document.querySelectorAll('.reveal, .reveal-group');
+      if (!targets.length) return;
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      targets.forEach(t => io.observe(t));
+    })();
+
+    // ── ANIMATED STAT COUNTERS ──
+    (function() {
+      function animateCount(el) {
+        const target = parseInt(el.dataset.count, 10);
+        const suffix = el.dataset.suffix || '';
+        const duration = 1200;
+        const start = performance.now();
+        function frame(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.round(target * eased) + suffix;
+          if (progress < 1) requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      }
+      const statEls = document.querySelectorAll('.stat-value');
+      if (!statEls.length) return;
+      const statIO = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            animateCount(entry.target);
+            statIO.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.4 });
+      statEls.forEach(el => statIO.observe(el));
+    })();
+  </script>
 </body>
 </html>

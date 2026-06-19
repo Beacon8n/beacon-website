@@ -100,6 +100,15 @@
     .cta-strip { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 44px 40px; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
     .cta-strip-title { font-size: 20px; font-weight: 600; letter-spacing: -0.4px; color: var(--text); margin-bottom: 5px; }
     .cta-strip-sub { font-size: 13px; color: var(--mid); }
+
+    /* SCROLL REVEAL */
+    .reveal, .reveal-group > * { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.in-view, .reveal-group.in-view > * { opacity: 1; transform: translateY(0); }
+    .reveal-group.in-view > *:nth-child(2) { transition-delay: 0.08s; }
+    .reveal-group.in-view > *:nth-child(3) { transition-delay: 0.16s; }
+    .reveal-group.in-view > *:nth-child(4) { transition-delay: 0.24s; }
+    .reveal-group.in-view > *:nth-child(5) { transition-delay: 0.32s; }
+    .reveal-group.in-view > *:nth-child(6) { transition-delay: 0.4s; }
     .btn-dark { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; color: white; background: var(--accent); border-radius: 9px; padding: 11px 22px; text-decoration: none; transition: opacity 0.15s; }
     .btn-dark:hover { opacity: 0.8; }
 
@@ -156,7 +165,7 @@
     <h1 class="page-title">What Beacon builds.</h1>
     <p class="page-sub">Picture the report that builds itself, the customer data that syncs without anyone touching it, the bottleneck that just disappears. That's what we build: smart automation and custom software, AI where it genuinely helps, shaped around exactly how your business runs. Ready-made tools you can deploy this week, or something built from scratch just for you, either way, you'll walk away seeing what's actually possible next.</p>
 
-    <div class="offering-card featured" style="margin-bottom: 12px;">
+    <div class="offering-card featured reveal" style="margin-bottom: 12px;">
       <div class="offering-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
       <div class="offering-num">Core offering</div>
       <div class="offering-title">Workflow Automation & Custom Systems</div>
@@ -169,7 +178,7 @@
       </div>
     </div>
 
-    <div class="offerings-list">
+    <div class="offerings-list reveal-group">
       <div class="offering-row">
         <div class="offering-row-icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
         <div class="offering-row-body">
@@ -240,7 +249,7 @@
       </div>
     </div>
 
-    <div class="dual-cards">
+    <div class="dual-cards reveal-group">
       <div class="product-card">
         <span class="product-badge">Available now</span>
         <div class="product-name">Workflow Automation Starter Kit</div>
@@ -274,11 +283,11 @@
     </div>
 
     <div class="dual-links">
-      <a href="about.html#contact" class="section-link">Learn more <svg viewBox="0 0 12 12"><path d="M2 6h8M6 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="about.html#contact" class="section-link">More tools <svg viewBox="0 0 12 12"><path d="M2 6h8M6 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <a href="about.html#contact" class="section-link">Learn more <svg viewBox="0 0 12 12"><path d="M2 6h8M6 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
 
-    <div class="cta-strip">
+    <div class="cta-strip reveal">
       <div>
         <div class="cta-strip-title">Not sure what you need?</div>
         <div class="cta-strip-sub">Tell us what's slowing your business down. We'll figure out the right approach together.</div>
@@ -306,5 +315,21 @@
       </ul>
     </div>
   </footer>
+
+  <script>
+    (function() {
+      const targets = document.querySelectorAll('.reveal, .reveal-group');
+      if (!targets.length) return;
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      targets.forEach(t => io.observe(t));
+    })();
+  </script>
 </body>
 </html>
