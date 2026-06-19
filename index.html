@@ -111,13 +111,10 @@
     .chat-status-dot { width: 5px; height: 5px; border-radius: 50%; background: #22c55e; }
     .chat-model { margin-left: auto; font-size: 11px; font-weight: 500; color: var(--dim); background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 3px 8px; }
 
-    .chat-messages { padding: 24px 22px 16px; display: flex; flex-direction: column; gap: 16px; min-height: 300px; max-height: 440px; overflow-y: auto; }
+    .chat-messages { padding: 18px 22px 14px; display: flex; flex-direction: column; gap: 14px; min-height: 220px; max-height: 380px; overflow-y: auto; }
 
-    .chat-welcome { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 8px 0; gap: 10px; }
-    .chat-welcome-icon { width: 46px; height: 46px; background: var(--bg); border: 1px solid var(--border); border-radius: 14px; display: flex; align-items: center; justify-content: center; }
-    .chat-welcome-icon svg { width: 20px; height: 20px; fill: none; stroke: var(--mid); stroke-width: 1.5; }
-    .chat-welcome-title { font-size: 16px; font-weight: 600; color: var(--text); letter-spacing: -0.3px; }
-    .chat-welcome-sub { font-size: 13px; color: var(--mid); line-height: 1.6; max-width: 400px; }
+    .chat-welcome { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 2px 0; gap: 10px; }
+    .chat-welcome-sub { font-size: 13px; color: var(--mid); line-height: 1.55; max-width: 400px; }
 
     .chat-suggestions { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; padding-top: 6px; }
     .suggestion {
@@ -433,10 +430,6 @@
 
           <div class="chat-messages">
             <div class="chat-welcome">
-              <div class="chat-welcome-icon">
-                <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-              </div>
-              <div class="chat-welcome-title">Ask us anything.</div>
               <div class="chat-welcome-sub">Ask about our solutions, how we work, what we build, or what might be right for your specific situation. We'll point you in the right direction.</div>
               <div class="chat-suggestions">
                 <span class="suggestion">What does Beacon do?</span>
