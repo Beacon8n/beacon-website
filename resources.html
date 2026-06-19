@@ -103,6 +103,7 @@
     .nl-sub { font-size: 13px; color: var(--mid); }
     .nl-form { display: flex; gap: 8px; flex-wrap: wrap; }
     .nl-input { font-family: 'Inter', sans-serif; font-size: 13px; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 10px 16px; outline: none; width: 240px; transition: border-color 0.2s; }
+    .nl-input-phone { width: 160px; }
     .nl-input::placeholder { color: var(--dim); }
     .nl-input:focus { border-color: var(--border-b); }
     .btn-dark { display: inline-flex; align-items: center; gap: 7px; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; color: white; background: var(--accent); border: none; border-radius: 8px; padding: 10px 20px; cursor: pointer; transition: opacity 0.15s; }
@@ -309,6 +310,7 @@
       </div>
       <div class="nl-form">
         <input type="email" class="nl-input" placeholder="Your email address" />
+        <input type="tel" class="nl-input nl-input-phone" placeholder="Phone (optional)" />
         <button class="btn-dark">Subscribe</button>
       </div>
     </div>
