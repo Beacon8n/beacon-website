@@ -88,7 +88,8 @@
     .hero-top { text-align: center; margin-bottom: 36px; max-width: 600px; }
     .hero-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(26px, 3.2vw, 42px); font-weight: 600; letter-spacing: -1.2px; line-height: 1.15; color: var(--accent); margin-bottom: 12px; }
     .hero-title-light { font-weight: 400; color: rgba(27, 43, 107, 0.55); }
-    .hero-title.typing-cursor::after { content: '|'; display: inline-block; margin-left: 2px; color: var(--accent); animation: heroBlink 1.15s step-end infinite; }
+    .hero-cursor { display: inline-block; margin-left: 2px; color: var(--accent); animation: heroBlink 1.15s step-end infinite; transition: opacity 0.4s ease; }
+    .hero-cursor.done { animation: none; opacity: 0; }
     @keyframes heroBlink { from, to { opacity: 1; } 50% { opacity: 0; } }
     .hero-sub { font-size: 15px; color: var(--mid); line-height: 1.65; }
 
@@ -413,7 +414,7 @@
   <main>
     <section class="hero" id="chat">
       <div class="hero-top">
-        <h1 class="hero-title" id="heroTitle"><span id="heroTitlePart1"></span><span id="heroTitlePart2" class="hero-title-light"></span></h1>
+        <h1 class="hero-title" id="heroTitle"><span id="heroTitlePart1"></span><span id="heroTitlePart2" class="hero-title-light"></span><span class="hero-cursor" id="heroCursor">|</span></h1>
         <p class="hero-sub">Get answers with Beacon Assistant. Ask us how we can benefit your business.</p>
       </div>
 
@@ -775,12 +776,11 @@
   <script>
     // ── HERO TYPING EFFECT ──
     (function() {
-      const el = document.getElementById('heroTitle');
       const part1El = document.getElementById('heroTitlePart1');
       const part2El = document.getElementById('heroTitlePart2');
+      const cursorEl = document.getElementById('heroCursor');
       const part1 = 'We want to help, ';
       const part2 = 'let us know how we can.';
-      el.classList.add('typing-cursor');
 
       function typeInto(target, text, onDone) {
         let i = 0;
@@ -802,7 +802,7 @@
       typeInto(part1El, part1, () => {
         setTimeout(() => {
           typeInto(part2El, part2, () => {
-            setTimeout(() => el.classList.remove('typing-cursor'), 3200);
+            setTimeout(() => cursorEl.classList.add('done'), 3200);
           });
         }, 400);
       });
