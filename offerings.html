@@ -40,11 +40,10 @@
     .page-title { font-size: clamp(32px, 4vw, 52px); font-weight: 600; letter-spacing: -1.5px; line-height: 1.1; color: var(--text); margin-bottom: 16px; }
     .page-sub { font-size: 16px; color: var(--mid); line-height: 1.65; max-width: 560px; margin-bottom: 64px; }
 
-    /* OFFERINGS GRID */
-    .offerings-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 56px; }
+    /* OFFERINGS */
     .offering-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; transition: border-color 0.2s, box-shadow 0.2s; }
     .offering-card:hover { border-color: var(--border-b); box-shadow: var(--shadow); }
-    .offering-card.featured { grid-column: span 2; background: var(--accent); border-color: var(--accent); }
+    .offering-card.featured { background: var(--accent); border-color: var(--accent); }
     .offering-card.featured .offering-title,
     .offering-card.featured .offering-num { color: white; }
     .offering-card.featured .offering-desc { color: rgba(255,255,255,0.6); }
@@ -58,6 +57,17 @@
     .offering-desc { font-size: 13.5px; color: var(--mid); line-height: 1.55; margin-bottom: 14px; }
     .offering-tags { display: flex; flex-wrap: wrap; gap: 6px; }
     .offering-tag { font-size: 11px; font-weight: 500; color: var(--dim); background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 3px 9px; }
+
+    /* OFFERINGS LIST (compact rows for items 2-6) */
+    .offerings-list { display: flex; flex-direction: column; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin-bottom: 56px; }
+    .offering-row { background: var(--surface); padding: 14px 20px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .offering-row-icon { width: 28px; height: 28px; background: var(--bg); border-radius: 7px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .offering-row-icon svg { width: 13px; height: 13px; fill: none; stroke: var(--mid); stroke-width: 1.75; }
+    .offering-row-body { flex: 1; min-width: 220px; }
+    .offering-row-title { font-size: 14px; font-weight: 600; color: var(--text); letter-spacing: -0.2px; margin-bottom: 2px; }
+    .offering-row-desc { font-size: 12.5px; color: var(--mid); line-height: 1.45; }
+    .offering-row-tags { display: flex; gap: 5px; flex-shrink: 0; }
+    .offering-row-tag { font-size: 10.5px; font-weight: 500; color: var(--dim); background: var(--bg); border: 1px solid var(--border); border-radius: 5px; padding: 2px 7px; white-space: nowrap; }
 
     /* PRODUCTS SECTION */
     .section-divider { height: 1px; background: var(--border); margin-bottom: 56px; }
@@ -97,9 +107,8 @@
     .footer-links a { font-size: 12px; color: var(--dim); text-decoration: none; transition: color 0.15s; }
     .footer-links a:hover { color: var(--mid); }
     @media (max-width: 768px) {
-      .offerings-grid { grid-template-columns: 1fr; }
       .dual-section { grid-template-columns: 1fr; gap: 56px; }
-      .offering-card.featured { grid-column: span 1; }
+      .offering-row-tags { display: none; }
       .nav-cta { display: none; }
     }
   </style>
@@ -144,67 +153,73 @@
     <h1 class="page-title">What Beacon builds.</h1>
     <p class="page-sub">Picture the report that builds itself, the customer data that syncs without anyone touching it, the bottleneck that just disappears. That's what we build: smart automation and custom software, AI where it genuinely helps, shaped around exactly how your business runs. Ready-made tools you can deploy this week, or something built from scratch just for you, either way, you'll walk away seeing what's actually possible next.</p>
 
-    <div class="offerings-grid">
-      <div class="offering-card featured">
-        <div class="offering-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
-        <div class="offering-num">Core offering</div>
-        <div class="offering-title">Workflow Automation & Custom Systems</div>
-        <div class="offering-desc">We build automated workflows that take over your most time-consuming, repetitive processes. Some of that is AI-powered, a lot of it is just well-built automation that doesn't need to be fancy to work. From data extraction and document handling to customer communication and performance reporting, if your team does it manually and on a schedule, we can automate it.</div>
-        <div class="offering-tags">
-          <span class="offering-tag">Workflow Automation</span>
-          <span class="offering-tag">Process Design</span>
-          <span class="offering-tag">System Integration</span>
-          <span class="offering-tag">AI Agents</span>
+    <div class="offering-card featured" style="margin-bottom: 12px;">
+      <div class="offering-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+      <div class="offering-num">Core offering</div>
+      <div class="offering-title">Workflow Automation & Custom Systems</div>
+      <div class="offering-desc">We build automated workflows that take over your most time-consuming, repetitive processes. Some of that is AI-powered, a lot of it is just well-built automation that doesn't need to be fancy to work. From data extraction and document handling to customer communication and performance reporting, if your team does it manually and on a schedule, we can automate it.</div>
+      <div class="offering-tags">
+        <span class="offering-tag">Workflow Automation</span>
+        <span class="offering-tag">Process Design</span>
+        <span class="offering-tag">System Integration</span>
+        <span class="offering-tag">AI Agents</span>
+      </div>
+    </div>
+
+    <div class="offerings-list">
+      <div class="offering-row">
+        <div class="offering-row-icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+        <div class="offering-row-body">
+          <div class="offering-row-title">Custom Software Development</div>
+          <div class="offering-row-desc">Production-quality applications built to your exact specs, web apps, internal tools, client portals, APIs, that integrate cleanly with what you already use.</div>
+        </div>
+        <div class="offering-row-tags">
+          <span class="offering-row-tag">Web Apps</span>
+          <span class="offering-row-tag">APIs</span>
         </div>
       </div>
-
-      <div class="offering-card">
-        <div class="offering-icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
-        <div class="offering-num">02</div>
-        <div class="offering-title">Custom Software Development</div>
-        <div class="offering-desc">Production-quality applications built to your exact specs. We design and ship full-stack software — web apps, internal tools, client portals, APIs — that integrates cleanly with what you already use.</div>
-        <div class="offering-tags">
-          <span class="offering-tag">Web Apps</span><span class="offering-tag">Internal Tools</span><span class="offering-tag">APIs</span><span class="offering-tag">Databases</span>
+      <div class="offering-row">
+        <div class="offering-row-icon"><svg viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></div>
+        <div class="offering-row-body">
+          <div class="offering-row-title">System Integrations</div>
+          <div class="offering-row-desc">We connect your CRM, finance software, communication platforms, and operational systems so data flows cleanly, no more manual syncing.</div>
+        </div>
+        <div class="offering-row-tags">
+          <span class="offering-row-tag">API Connections</span>
+          <span class="offering-row-tag">Data Sync</span>
         </div>
       </div>
-
-      <div class="offering-card">
-        <div class="offering-icon"><svg viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></div>
-        <div class="offering-num">03</div>
-        <div class="offering-title">System Integrations</div>
-        <div class="offering-desc">Your tools should talk to each other. We connect your CRM, finance software, communication platforms, and operational systems so data flows cleanly — no more manual syncing, no more blind spots between teams.</div>
-        <div class="offering-tags">
-          <span class="offering-tag">API Connections</span><span class="offering-tag">Data Sync</span><span class="offering-tag">Webhooks</span><span class="offering-tag">Middleware</span>
+      <div class="offering-row">
+        <div class="offering-row-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <div class="offering-row-body">
+          <div class="offering-row-title">Tech Strategy & Roadmapping</div>
+          <div class="offering-row-desc">We audit your current stack and hand you a clear, prioritized roadmap, with honest guidance on what's worth building and what isn't.</div>
+        </div>
+        <div class="offering-row-tags">
+          <span class="offering-row-tag">Stack Audit</span>
+          <span class="offering-row-tag">Roadmap</span>
         </div>
       </div>
-
-      <div class="offering-card">
-        <div class="offering-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
-        <div class="offering-num">04</div>
-        <div class="offering-title">Tech Strategy & Roadmapping</div>
-        <div class="offering-desc">Not sure where to start? We audit your current stack, identify your highest-leverage automation opportunities, and hand you a clear, prioritized roadmap — with honest guidance on what's worth building and what isn't.</div>
-        <div class="offering-tags">
-          <span class="offering-tag">Stack Audit</span><span class="offering-tag">Roadmap</span><span class="offering-tag">Vendor Guidance</span>
+      <div class="offering-row">
+        <div class="offering-row-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
+        <div class="offering-row-body">
+          <div class="offering-row-title">Markdown & Documentation Systems</div>
+          <div class="offering-row-desc">Structured documentation systems that keep your team aligned and your processes captured, with smart linking and search.</div>
+        </div>
+        <div class="offering-row-tags">
+          <span class="offering-row-tag">Knowledge Bases</span>
+          <span class="offering-row-tag">Process Docs</span>
         </div>
       </div>
-
-      <div class="offering-card">
-        <div class="offering-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
-        <div class="offering-num">05</div>
-        <div class="offering-title">Markdown & Documentation Systems</div>
-        <div class="offering-desc">Structured, intelligent documentation systems that keep your team aligned and your processes captured. Built in markdown with smart linking, search, and AI-assisted updates.</div>
-        <div class="offering-tags">
-          <span class="offering-tag">Markdown Systems</span><span class="offering-tag">Knowledge Bases</span><span class="offering-tag">Process Docs</span>
+      <div class="offering-row">
+        <div class="offering-row-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg></div>
+        <div class="offering-row-body">
+          <div class="offering-row-title">Ongoing Support & Retainers</div>
+          <div class="offering-row-desc">Monthly retainers give you a dedicated Beacon team for new features, performance monitoring, and continuous improvement.</div>
         </div>
-      </div>
-
-      <div class="offering-card">
-        <div class="offering-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg></div>
-        <div class="offering-num">06</div>
-        <div class="offering-title">Ongoing Support & Retainers</div>
-        <div class="offering-desc">Your business evolves — your systems should too. Monthly retainers give you a dedicated Beacon team for new features, performance monitoring, and continuous improvement as your needs grow.</div>
-        <div class="offering-tags">
-          <span class="offering-tag">Monthly Retainer</span><span class="offering-tag">Monitoring</span><span class="offering-tag">Iteration</span>
+        <div class="offering-row-tags">
+          <span class="offering-row-tag">Monthly Retainer</span>
+          <span class="offering-row-tag">Monitoring</span>
         </div>
       </div>
     </div>
