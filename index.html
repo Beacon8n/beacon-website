@@ -31,7 +31,8 @@
     html { scroll-behavior: smooth; }
     body {
       font-family: 'Inter', system-ui, sans-serif;
-      background: var(--bg);
+      background: radial-gradient(circle at 80% 0%, rgba(27,43,107,0.06), transparent 45%), radial-gradient(circle at 5% 100%, rgba(229,168,35,0.05), transparent 40%), var(--bg);
+      background-attachment: fixed;
       color: var(--text);
       -webkit-font-smoothing: antialiased;
       min-height: 100vh;
@@ -94,7 +95,7 @@
     .hero-sub { font-size: 15px; color: var(--mid); line-height: 1.65; }
 
     /* ── CHAT WINDOW ── */
-    .chat-wrap { width: 100%; max-width: 700px; }
+    .chat-wrap { width: 100%; max-width: 700px; position: relative; z-index: 1; }
     .chat-window {
       background: var(--surface); border: 1px solid var(--border);
       border-radius: 20px; box-shadow: var(--shadow-b);
@@ -834,69 +835,6 @@
     let chatHistory = [];
     let chatStarted = false;
     let captureShown = false;
-
-    // ── CYCLING CHAT PLACEHOLDER ──
-    (function() {
-      const examples = [
-        'Ask a question about Beacon…',
-        'What does Beacon do?',
-        'Can you automate my workflows?',
-        'How do I get started?',
-        "What's the cost?"
-      ];
-      let exIndex = 0;
-      let paused = false;
-      input.addEventListener('focus', () => { paused = true; });
-      input.addEventListener('blur', () => { if (!input.value) paused = false; });
-
-      function waitIfPaused(next) {
-        if (paused || input.value) { setTimeout(() => waitIfPaused(next), 500); return; }
-        next();
-      }
-
-      function typeOut(text, done) {
-        let i = 0;
-        function step() {
-          waitIfPaused(() => {
-            if (i <= text.length) {
-              input.placeholder = text.slice(0, i);
-              i++;
-              setTimeout(step, 35 + Math.random() * 35);
-            } else {
-              setTimeout(done, 1900);
-            }
-          });
-        }
-        step();
-      }
-
-      function eraseIn(text, done) {
-        let i = text.length;
-        function step() {
-          waitIfPaused(() => {
-            if (i >= 0) {
-              input.placeholder = text.slice(0, i);
-              i--;
-              setTimeout(step, 18);
-            } else {
-              setTimeout(done, 350);
-            }
-          });
-        }
-        step();
-      }
-
-      function cycle() {
-        const text = examples[exIndex];
-        typeOut(text, () => {
-          eraseIn(text, () => {
-            exIndex = (exIndex + 1) % examples.length;
-            cycle();
-          });
-        });
-      }
-      cycle();
-    })();
 
     input.addEventListener('input', () => {
       input.style.height = 'auto';
