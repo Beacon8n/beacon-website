@@ -49,6 +49,12 @@
     .audio-btn svg { width: 13px; height: 13px; fill: currentColor; flex-shrink: 0; }
     .article-body p { font-size: 16px; line-height: 1.75; color: var(--text); margin-bottom: 22px; }
     .article-body strong { font-weight: 600; }
+    .article-stat-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 8px 0 12px; }
+    .article-stat { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
+    .article-stat-value { font-size: 36px; font-weight: 700; color: var(--accent); letter-spacing: -1.5px; line-height: 1; margin-bottom: 8px; }
+    .article-stat-label { font-size: 13.5px; color: var(--text); line-height: 1.5; }
+    .article-stat-source { font-size: 11.5px; color: var(--dim); margin-bottom: 28px; }
+    @media (max-width: 600px) { .article-stat-pair { grid-template-columns: 1fr; } }
     .article-end-cta { background: var(--accent); border-radius: 18px; padding: 36px 32px; text-align: center; margin: 32px 0 40px; }
     .article-end-cta-title { font-size: 19px; font-weight: 600; color: white; margin-bottom: 14px; letter-spacing: -0.3px; line-height: 1.4; }
     .btn-light { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; color: var(--accent); background: white; border-radius: 9px; padding: 11px 22px; text-decoration: none; transition: opacity 0.15s; }
@@ -117,6 +123,18 @@
       <p>By now, the idea behind this series probably feels a little less intimidating than it did at the start. AI isn't science fiction, it's a practical tool. Repetitive busywork isn't just an annoyance, it's real, recoverable time. Software that doesn't talk to itself isn't something you have to live with forever. And good reporting doesn't require becoming a numbers person. The natural next question is: how do you actually get any of this for your own business? In general, there are two paths, and understanding the difference makes the decision much less confusing.</p>
       <p><strong>The first path is a market-ready solution:</strong> software that already exists, already built, already used successfully by thousands of other businesses. Think of it like buying a well-made suit off the rack. It's already tailored reasonably well for a wide range of people, it's typically faster and less expensive to put into place, and it's been tested by everyone who used it before you. For needs that are fairly standard, scheduling appointments, basic bookkeeping, sending out email newsletters, an off-the-shelf solution is very often the right call. There's no reason to build something from scratch when a proven option already does the job well.</p>
       <p><strong>The second path is a custom-built solution:</strong> something designed specifically around how your business actually operates. This is more like a tailored suit, made to your exact measurements. It costs more time and investment up front, but it fits in places where nothing on the rack quite does. This is the right path when a part of your business is genuinely specialized, when you've outgrown what an off-the-shelf tool was built to handle, or when you need two unusual systems connected in a way nobody has built a ready-made bridge for yet.</p>
+      <div class="article-stat-pair">
+        <div class="article-stat">
+          <div class="article-stat-value">35%</div>
+          <div class="article-stat-label">of enterprise teams have already replaced at least one SaaS tool with custom-built software.</div>
+        </div>
+        <div class="article-stat">
+          <div class="article-stat-value">78%</div>
+          <div class="article-stat-label">plan to build more custom internal tools in 2026.</div>
+        </div>
+      </div>
+      <div class="article-stat-source">Source: Retool, 2026 Build vs. Buy Report (survey of 817 Retool customers and builders)</div>
+
       <p>In practice, almost no real business lives entirely on one path or the other. Most end up with a blend: a proven, off-the-shelf tool handling the standard parts of the business, with something custom-built filling in the specific gaps where the business doesn't quite fit a generic mold. The goal isn't to pick a side. It's to know which parts of your business genuinely need a custom fit, and which parts are better served by something already built, tested, and ready to go.</p>
       <p>A few honest questions tend to point toward the right answer: How unique is this particular part of your business, really, or is it something most businesses in your industry need too? How quickly do you need a solution in place? What can you invest now versus what makes more sense to grow into later? And will this need to flex and change as your business grows, or is it likely to stay the same for years?</p>
       <p>This is exactly the role Beacon Solutions plays. We don't walk in already committed to one path or the other, and we're not in the business of selling you more technology than you need. We start by understanding how your business actually works, day to day: the tasks your team does on repeat, the systems that don't talk to each other, the numbers you wish you could see at a glance. From there, we recommend the simplest, most reliable fit for each piece: connecting you with proven, ready-made tools where that's genuinely the better answer, and designing something custom-built where it isn't. Either way, the outcome we're working toward is the same: more time back for your team, fewer repetitive headaches, systems that finally work together, and numbers you can actually trust when it's time to make a decision.</p>
@@ -130,10 +148,11 @@
     <div class="article-sources">
       <div class="article-sources-title">Sources & Further Reading</div>
       <ul>
+        <li>Retool: 2026 Build vs. Buy Report, "The Build vs. Buy Shift: How Vibe Coding and Shadow IT Have Reshaped Enterprise Software"</li>
         <li>Gartner: general "build vs. buy" decision frameworks for business software (commonly cited in enterprise technology strategy, adaptable in spirit to small business decisions)</li>
         <li>SCORE / U.S. Small Business Administration: resources on evaluating technology investments for small business</li>
       </ul>
-      <div class="article-sources-note">Named as credible starting points for further reading; no specific statistics or links have been included here, as those should be verified directly before publishing.</div>
+      <div class="article-sources-note">The Retool figures above are cited directly from that report. Gartner and SCORE/SBA are named as credible starting points for further reading, not directly quoted. Note Retool's survey skews toward enterprise teams, not strictly small business, the trend direction is still relevant context.</div>
     </div>
   </main>
 

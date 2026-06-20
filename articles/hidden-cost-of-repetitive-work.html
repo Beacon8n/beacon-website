@@ -49,6 +49,12 @@
     .audio-btn svg { width: 13px; height: 13px; fill: currentColor; flex-shrink: 0; }
     .article-body p { font-size: 16px; line-height: 1.75; color: var(--text); margin-bottom: 22px; }
     .article-body strong { font-weight: 600; }
+    .article-stat { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 28px; margin: 8px 0 28px; }
+    .article-stat-value { font-size: 40px; font-weight: 700; color: var(--accent); letter-spacing: -1.5px; line-height: 1; margin-bottom: 8px; }
+    .article-stat-label { font-size: 14px; color: var(--text); line-height: 1.5; margin-bottom: 12px; }
+    .article-stat-bar { height: 8px; background: var(--bg); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; margin-bottom: 10px; }
+    .article-stat-fill { height: 100%; background: var(--accent); border-radius: 4px; }
+    .article-stat-source { font-size: 11.5px; color: var(--dim); }
     .article-end-cta { background: var(--accent); border-radius: 18px; padding: 36px 32px; text-align: center; margin: 32px 0 40px; }
     .article-end-cta-title { font-size: 19px; font-weight: 600; color: white; margin-bottom: 14px; letter-spacing: -0.3px; line-height: 1.4; }
     .btn-light { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; color: var(--accent); background: white; border-radius: 9px; padding: 11px 22px; text-decoration: none; transition: opacity 0.15s; }
@@ -117,6 +123,14 @@
       <p>Every business has them: the tasks nobody loves but everybody tolerates. Re-typing the same customer information into two different systems. Manually pulling together the same report every Monday morning. Copying numbers from one program into a spreadsheet, then into an email, then into another spreadsheet. None of these tasks are hard. They're just slow, repetitive, and so familiar that most business owners stop noticing them at all, which is exactly what makes them expensive.</p>
       <p>These tasks feel "free" because nobody is writing a separate check for them. There's no line item on a budget that says "time spent re-entering data." But the cost is very real, it's just hidden inside your team's hours instead of your expense report. Consider a simple example: if a task takes someone just 30 minutes a day, that adds up to over 125 hours a year, more than three full work weeks, spent on something a computer could often do in seconds. Multiply that across a few tasks, and a few employees, and you start to see an entire part-time position's worth of hours quietly disappearing into busywork.</p>
       <p>This is sometimes called "death by a thousand cuts." No single repetitive task feels worth the trouble of fixing. Re-entering one customer's information twice takes a minute, not worth complaining about. But when you add up every minute like that, across every employee, every day, for a year, it becomes one of the largest invisible costs in the business. Worse, repetitive manual work is where mistakes creep in: a transposed number, a missed field, a customer record that doesn't match between two systems. Those small errors cost even more time to track down and fix later.</p>
+
+      <div class="article-stat">
+        <div class="article-stat-value">57%</div>
+        <div class="article-stat-label">of HR professionals' time goes to administrative, routine tasks, according to Deloitte research, leaving little room for the strategic work that actually grows a business. It's one of the clearest examples of how repetitive work quietly eats an entire role.</div>
+        <div class="article-stat-bar"><div class="article-stat-fill" style="width: 57%;"></div></div>
+        <div class="article-stat-source">Source: Deloitte, "Modernizing HR: Design Thinking and New Technologies to Help Enhance Employee Experience"</div>
+      </div>
+
       <p>The good news is that this kind of work is exactly what's easiest to fix, often without replacing anything you already use. Think of it like setting up a row of dominoes once: with a little setup work up front, a task that used to require someone's full attention now happens on its own, the same way every time, without anyone needing to remember to do it. That's really all "automation" means at its core. Not some complex AI system, just a reliable, repeatable process that no longer needs a person standing over it.</p>
       <p>This is usually one of the very first things Beacon Solutions looks at with a new client. Before talking about anything fancy, we ask a simple question: what are the tasks your team does over and over, the ones that feel routine but eat up real time every week? From there, we identify which of those can be set on autopilot, sometimes using an existing tool that already does this well, and sometimes by building something custom around the exact way your business already works. Either way, the goal is the same: give your team their time back so they can spend it on the work that actually grows the business, not the work that just keeps it running in place.</p>
     </div>
@@ -129,10 +143,11 @@
     <div class="article-sources">
       <div class="article-sources-title">Sources & Further Reading</div>
       <ul>
+        <li>Deloitte: "Modernizing HR: Design Thinking and New Technologies to Help Enhance Employee Experience"</li>
         <li>Asana: "Anatomy of Work Index," on time spent on repetitive and administrative tasks versus skilled work</li>
         <li>Gallup: workplace research on employee engagement, productivity, and time allocation</li>
       </ul>
-      <div class="article-sources-note">Named as credible starting points for further reading; no specific statistics or links have been included here, as those should be verified directly before publishing. The 125-hours figure above is simple arithmetic (30 minutes/day x 5 days/week x 50 weeks), not a quoted external statistic.</div>
+      <div class="article-sources-note">The Deloitte figure above is cited directly from that report. The 125-hours figure earlier in this article is simple arithmetic (30 minutes/day x 5 days/week x 50 weeks), not a quoted external statistic. Asana and Gallup are named as credible starting points for further reading, not directly quoted.</div>
     </div>
   </main>
 
