@@ -91,7 +91,8 @@
     .section-link:hover { opacity: 0.7; }
 
     /* ENGAGEMENT MODELS */
-    .engagement { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 28px 24px; }
+    .engagement { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 28px 24px; transition: border-color 0.2s, box-shadow 0.2s; }
+    .engagement:hover { border-color: var(--border-b); box-shadow: var(--shadow); }
     .eng-name { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; color: var(--text); margin-bottom: 4px; }
     .eng-duration { font-size: 12px; font-weight: 500; color: var(--dim); margin-bottom: 12px; }
     .eng-desc { font-size: 13px; color: var(--mid); line-height: 1.65; }
