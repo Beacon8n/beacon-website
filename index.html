@@ -83,10 +83,9 @@
     main { flex: 1; display: flex; flex-direction: column; align-items: center; }
 
     /* ── HERO / CHAT ── */
-    .hero { width: 100%; display: flex; flex-direction: column; align-items: center; padding: 32px 5% 28px; scroll-margin-top: 100px; position: relative; overflow: hidden; }
-    .hero-motif { position: absolute; top: -140px; right: -140px; width: 420px; height: 420px; opacity: 0.07; pointer-events: none; z-index: 0; }
+    .hero { width: 100%; display: flex; flex-direction: column; align-items: center; padding: 32px 5% 28px; scroll-margin-top: 100px; background: radial-gradient(circle at 78% 15%, rgba(27,43,107,0.07), transparent 55%), radial-gradient(circle at 12% 90%, rgba(229,168,35,0.06), transparent 50%); }
 
-    .hero-top { text-align: center; margin-bottom: 24px; max-width: 600px; position: relative; z-index: 1; }
+    .hero-top { text-align: center; margin-bottom: 24px; max-width: 600px; }
     .hero-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(26px, 3.2vw, 42px); font-weight: 600; letter-spacing: -1.2px; line-height: 1.15; color: var(--accent); margin-bottom: 12px; }
     .hero-title-light { font-weight: 400; color: rgba(27, 43, 107, 0.55); }
     .hero-sub { font-size: 15px; color: var(--mid); line-height: 1.65; }
@@ -417,32 +416,6 @@
 
   <main>
     <section class="hero" id="chat">
-      <svg class="hero-motif" viewBox="0 0 600 600" aria-hidden="true">
-        <g stroke="var(--accent)" stroke-width="1.2" fill="none">
-          <line x1="300" y1="300" x2="560.0" y2="300.0"/>
-          <line x1="300" y1="300" x2="443.9" y2="342.3"/>
-          <line x1="300" y1="300" x2="468.3" y2="408.1"/>
-          <line x1="300" y1="300" x2="470.3" y2="496.5"/>
-          <line x1="300" y1="300" x2="383.1" y2="481.9"/>
-          <line x1="300" y1="300" x2="321.3" y2="448.5"/>
-          <line x1="300" y1="300" x2="263.0" y2="557.4"/>
-          <line x1="300" y1="300" x2="237.7" y2="436.4"/>
-          <line x1="300" y1="300" x2="169.0" y2="451.1"/>
-          <line x1="300" y1="300" x2="81.3" y2="440.6"/>
-          <line x1="300" y1="300" x2="108.1" y2="356.3"/>
-          <line x1="300" y1="300" x2="150.0" y2="300.0"/>
-          <line x1="300" y1="300" x2="50.5" y2="226.7"/>
-          <line x1="300" y1="300" x2="173.8" y2="218.9"/>
-          <line x1="300" y1="300" x2="169.0" y2="148.9"/>
-          <line x1="300" y1="300" x2="192.0" y2="63.5"/>
-          <line x1="300" y1="300" x2="271.5" y2="102.0"/>
-          <line x1="300" y1="300" x2="321.3" y2="151.5"/>
-          <line x1="300" y1="300" x2="408.0" y2="63.5"/>
-          <line x1="300" y1="300" x2="398.2" y2="186.6"/>
-          <line x1="300" y1="300" x2="468.3" y2="191.9"/>
-          <line x1="300" y1="300" x2="549.5" y2="226.7"/>
-        </g>
-      </svg>
       <div class="hero-top">
         <h1 class="hero-title">We want to help, <span class="hero-title-light">let us know how we can.</span></h1>
         <p class="hero-sub">Get answers with Beacon Assistant. Ask us how we can benefit your business.</p>
