@@ -89,7 +89,14 @@
     .news-meta { font-size: 11px; color: var(--dim); }
 
     /* GUIDES SECTION */
-    .section-title { font-size: 18px; font-weight: 600; letter-spacing: -0.4px; color: var(--text); margin-bottom: 20px; }
+    .section-title { font-size: 18px; font-weight: 600; letter-spacing: -0.4px; color: var(--text); margin-bottom: 20px; scroll-margin-top: 132px; }
+    .learning-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 56px; }
+    .learning-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; transition: border-color 0.2s, box-shadow 0.2s; cursor: pointer; text-decoration: none; color: inherit; }
+    .learning-card:hover { border-color: var(--border-b); box-shadow: var(--shadow); }
+    .learning-cat { font-size: 10.5px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+    .learning-title { font-size: 16px; font-weight: 600; letter-spacing: -0.3px; line-height: 1.35; color: var(--text); margin-bottom: 10px; }
+    .learning-excerpt { font-size: 13px; color: var(--mid); line-height: 1.6; margin-bottom: 14px; }
+    .learning-meta { font-size: 11.5px; color: var(--dim); }
     .guides-list { display: flex; flex-direction: column; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
     .guide-row { background: var(--surface); padding: 20px 24px; display: flex; align-items: center; gap: 16px; cursor: pointer; transition: background 0.15s; text-decoration: none; color: inherit; }
     .guide-row:hover { background: var(--bg); }
@@ -130,6 +137,7 @@
     }
     @media (max-width: 600px) {
       .news-grid { grid-template-columns: 1fr; }
+      .learning-grid { grid-template-columns: 1fr; }
       .nl-input { width: 100%; }
     }
 
@@ -166,6 +174,7 @@
             <li><a href="index.html#diagnostics">Business Diagnostic Tools</a></li>
             <li><a href="index.html#chat">Beacon Intelligent Chat</a></li>
             <li><a href="resources.html#news">Tech News and Developments</a></li>
+            <li><a href="resources.html#learning">Learning Guides</a></li>
           </ul>
         </li>
         <li>
@@ -243,6 +252,34 @@
         <div class="news-title">AI Without the Hype: What It Can Actually Do for a Small Business Today</div>
         <div class="news-excerpt">Cutting through the noise on what AI tools genuinely help a small or mid-size business right now, and what's still mostly marketing.</div>
         <div class="news-meta">6 min read · March 2026</div>
+      </a>
+    </div>
+
+    <div class="section-title" id="learning">Learning Guides</div>
+    <div class="learning-grid reveal-group">
+      <a href="articles/hidden-cost-of-repetitive-work.html" class="learning-card">
+        <div class="learning-cat">Automation & Efficiency</div>
+        <div class="learning-title">The Hidden Cost of Repetitive Work</div>
+        <div class="learning-excerpt">Why the "small stuff" your team retypes and re-checks every day is one of the largest invisible costs in the business, and usually the easiest thing to fix.</div>
+        <div class="learning-meta">5 min read · June 2026</div>
+      </a>
+      <a href="articles/why-your-software-doesnt-talk-to-itself.html" class="learning-card">
+        <div class="learning-cat">Automation & Efficiency</div>
+        <div class="learning-title">Why Your Software Doesn't Talk to Itself (and How to Fix It)</div>
+        <div class="learning-excerpt">A plain-English look at what "integration" actually means, and why fixing it almost never means replacing the tools you already use.</div>
+        <div class="learning-meta">5 min read · June 2026</div>
+      </a>
+      <a href="articles/numbers-you-can-trust.html" class="learning-card">
+        <div class="learning-cat">Strategy</div>
+        <div class="learning-title">Numbers You Can Trust: How Better Reporting Helps You Make Smarter Decisions</div>
+        <div class="learning-excerpt">Every business decision is really a bet. Here's how good reporting lets you make that bet with your eyes open instead of on gut feeling alone.</div>
+        <div class="learning-meta">5 min read · June 2026</div>
+      </a>
+      <a href="articles/off-the-shelf-or-custom-built.html" class="learning-card">
+        <div class="learning-cat">Strategy</div>
+        <div class="learning-title">Off-the-Shelf or Custom-Built? Choosing the Right Fit for Your Business</div>
+        <div class="learning-excerpt">A practical framework for deciding when a proven, ready-made tool is the right call, and when your business genuinely needs something custom.</div>
+        <div class="learning-meta">6 min read · June 2026</div>
       </a>
     </div>
 

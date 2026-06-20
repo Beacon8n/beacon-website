@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Hidden Cost of Repetitive Work — Beacon Solutions</title>
+  <link rel="icon" type="image/png" href="../logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #F7F7F5; --surface: #FFFFFF; --border: #E4E4E0; --border-b: #D0D0CB;
+      --text: #18213B; --mid: #6B7499; --dim: #A1A8C4; --accent: #1B2B6B;
+      --accent-r: rgba(27,43,107,0.06); --gold: #E5A823; --gold-r: rgba(229,168,35,0.12);
+      --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+      --shadow-b: 0 2px 8px rgba(0,0,0,0.08), 0 8px 32px rgba(0,0,0,0.06);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: radial-gradient(circle at 80% 0%, rgba(27,43,107,0.06), transparent 45%), radial-gradient(circle at 5% 100%, rgba(229,168,35,0.05), transparent 40%), var(--bg); background-attachment: fixed; color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; display: flex; flex-direction: column; }
+    nav { position: sticky; top: 0; z-index: 100; background: rgba(247,247,245,0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); height: 112px; display: flex; align-items: center; padding: 0 5%; }
+    .nav-inner { max-width: 1100px; width: 100%; margin: 0 auto; display: flex; align-items: center; }
+    .nav-logo { font-size: 15px; font-weight: 600; color: var(--text); text-decoration: none; letter-spacing: -0.3px; display: flex; align-items: center; gap: 8px; margin-right: auto; }
+    .nav-logo-mark { width: 108px; height: 108px; border-radius: 6px; overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .nav-logo-mark img { width: 100%; height: 100%; object-fit: contain; }
+    .nav-tabs { display: flex; align-items: center; gap: 2px; list-style: none; }
+    .nav-tabs a { display: block; padding: 7px 14px; font-size: 13px; font-weight: 500; color: var(--mid); text-decoration: none; border-radius: 8px; transition: color 0.15s, background 0.15s; }
+    .nav-tabs a:hover { color: var(--text); background: var(--accent-r); }
+    .nav-tabs a.active { color: var(--text); background: var(--accent-r); font-weight: 600; }
+    .nav-cta { margin-left: 20px; font-size: 13px; font-weight: 500; color: white; background: var(--accent); border-radius: 8px; padding: 7px 16px; text-decoration: none; transition: opacity 0.15s; }
+    .nav-cta:hover { opacity: 0.8; }
+    .nav-tabs li { position: relative; }
+    .nav-tabs li > a.has-dropdown::after { content: ' ▾'; font-size: 9px; opacity: 0.5; }
+    .nav-dropdown { position: absolute; top: calc(100% + 8px); left: 0; background: rgba(255,255,255,0.96); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-b); min-width: 200px; padding: 6px; list-style: none; opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity 0.15s, transform 0.15s, visibility 0.15s; z-index: 200; }
+    .nav-tabs li:hover .nav-dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+    .nav-dropdown li a { display: block; padding: 8px 12px; font-size: 13px; font-weight: 500; color: var(--mid); text-decoration: none; border-radius: 7px; transition: color 0.12s, background 0.12s; white-space: nowrap; }
+    .nav-dropdown li a:hover { color: var(--accent); background: var(--accent-r); }
+
+    main { flex: 1; max-width: 720px; width: 100%; margin: 0 auto; padding: 64px 5% 100px; }
+    .article-back { font-size: 13px; font-weight: 500; color: var(--mid); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 32px; }
+    .article-back:hover { color: var(--accent); }
+    .article-back svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2; }
+    .article-cat { font-size: 11px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+    .article-title { font-size: clamp(28px, 4vw, 40px); font-weight: 600; letter-spacing: -1px; line-height: 1.18; color: var(--text); margin-bottom: 16px; }
+    .article-meta { font-size: 13px; color: var(--dim); margin-bottom: 40px; padding-bottom: 32px; border-bottom: 1px solid var(--border); }
+    .article-body p { font-size: 16px; line-height: 1.75; color: var(--text); margin-bottom: 22px; }
+    .article-body strong { font-weight: 600; }
+    .article-end-cta { background: var(--accent); border-radius: 18px; padding: 36px 32px; text-align: center; margin: 32px 0 40px; }
+    .article-end-cta-title { font-size: 19px; font-weight: 600; color: white; margin-bottom: 14px; letter-spacing: -0.3px; line-height: 1.4; }
+    .btn-light { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; color: var(--accent); background: white; border-radius: 9px; padding: 11px 22px; text-decoration: none; transition: opacity 0.15s; }
+    .btn-light:hover { opacity: 0.85; }
+    .article-sources { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px 28px; margin-bottom: 16px; }
+    .article-sources-title { font-size: 12px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--dim); margin-bottom: 12px; }
+    .article-sources ul { margin: 0; padding-left: 18px; }
+    .article-sources li { font-size: 13px; color: var(--mid); line-height: 1.6; margin-bottom: 6px; }
+    .article-sources-note { font-size: 11.5px; color: var(--dim); font-style: italic; margin-top: 10px; }
+
+    footer { border-top: 1px solid var(--border); padding: 20px 5%; }
+    .footer-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .footer-copy { font-size: 12px; color: var(--dim); }
+    .footer-links { display: flex; gap: 20px; list-style: none; }
+    .footer-links a { font-size: 12px; color: var(--dim); text-decoration: none; transition: color 0.15s; }
+    .footer-links a:hover { color: var(--mid); }
+    @media (max-width: 768px) { .nav-cta { display: none; } }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">
+        <div class="nav-logo-mark"><img src="../logo.png" alt="Beacon Solutions" /></div>
+      </a>
+      <ul class="nav-tabs">
+        <li><a href="../index.html">Home</a></li>
+        <li>
+          <a href="../offerings.html" class="has-dropdown">Offerings</a>
+          <ul class="nav-dropdown">
+            <li><a href="../offerings.html#tools">Production Ready Tools</a></li>
+            <li><a href="../offerings.html#custom">Custom Client Solutions</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="../resources.html" class="active has-dropdown">Resources</a>
+          <ul class="nav-dropdown">
+            <li><a href="../index.html#diagnostics">Business Diagnostic Tools</a></li>
+            <li><a href="../index.html#chat">Beacon Intelligent Chat</a></li>
+            <li><a href="../resources.html#news">Tech News and Developments</a></li>
+            <li><a href="../resources.html#learning">Learning Guides</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="../about.html" class="has-dropdown">About</a>
+          <ul class="nav-dropdown">
+            <li><a href="../about.html#about-beacon">About Beacon</a></li>
+            <li><a href="../about.html#founders">About Founders</a></li>
+          </ul>
+        </li>
+      </ul>
+      <a href="../about.html#contact" class="nav-cta">Get in touch</a>
+    </div>
+  </nav>
+
+  <main>
+    <a href="../resources.html#learning" class="article-back"><svg viewBox="0 0 12 12"><path d="M10 6H2M5 2 1 6l4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to Learning Guides</a>
+    <div class="article-cat">Automation & Efficiency</div>
+    <h1 class="article-title">The Hidden Cost of Repetitive Work</h1>
+    <div class="article-meta">5 min read · June 2026</div>
+    <div class="article-body">
+      <p>Every business has them: the tasks nobody loves but everybody tolerates. Re-typing the same customer information into two different systems. Manually pulling together the same report every Monday morning. Copying numbers from one program into a spreadsheet, then into an email, then into another spreadsheet. None of these tasks are hard. They're just slow, repetitive, and so familiar that most business owners stop noticing them at all, which is exactly what makes them expensive.</p>
+      <p>These tasks feel "free" because nobody is writing a separate check for them. There's no line item on a budget that says "time spent re-entering data." But the cost is very real, it's just hidden inside your team's hours instead of your expense report. Consider a simple example: if a task takes someone just 30 minutes a day, that adds up to over 125 hours a year, more than three full work weeks, spent on something a computer could often do in seconds. Multiply that across a few tasks, and a few employees, and you start to see an entire part-time position's worth of hours quietly disappearing into busywork.</p>
+      <p>This is sometimes called "death by a thousand cuts." No single repetitive task feels worth the trouble of fixing. Re-entering one customer's information twice takes a minute, not worth complaining about. But when you add up every minute like that, across every employee, every day, for a year, it becomes one of the largest invisible costs in the business. Worse, repetitive manual work is where mistakes creep in: a transposed number, a missed field, a customer record that doesn't match between two systems. Those small errors cost even more time to track down and fix later.</p>
+      <p>The good news is that this kind of work is exactly what's easiest to fix, often without replacing anything you already use. Think of it like setting up a row of dominoes once: with a little setup work up front, a task that used to require someone's full attention now happens on its own, the same way every time, without anyone needing to remember to do it. That's really all "automation" means at its core. Not some complex AI system, just a reliable, repeatable process that no longer needs a person standing over it.</p>
+      <p>This is usually one of the very first things Beacon Solutions looks at with a new client. Before talking about anything fancy, we ask a simple question: what are the tasks your team does over and over, the ones that feel routine but eat up real time every week? From there, we identify which of those can be set on autopilot, sometimes using an existing tool that already does this well, and sometimes by building something custom around the exact way your business already works. Either way, the goal is the same: give your team their time back so they can spend it on the work that actually grows the business, not the work that just keeps it running in place.</p>
+    </div>
+
+    <div class="article-end-cta">
+      <div class="article-end-cta-title">Curious how much time might be hiding in your own day-to-day? Let's have a conversation. No jargon required.</div>
+      <a href="../about.html#contact" class="btn-light">Get in touch <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.5h8M6.5 2.5l4 4-4 4" stroke-linecap="round"/></svg></a>
+    </div>
+
+    <div class="article-sources">
+      <div class="article-sources-title">Sources & Further Reading</div>
+      <ul>
+        <li>Asana: "Anatomy of Work Index," on time spent on repetitive and administrative tasks versus skilled work</li>
+        <li>Gallup: workplace research on employee engagement, productivity, and time allocation</li>
+      </ul>
+      <div class="article-sources-note">Named as credible starting points for further reading; no specific statistics or links have been included here, as those should be verified directly before publishing. The 125-hours figure above is simple arithmetic (30 minutes/day x 5 days/week x 50 weeks), not a quoted external statistic.</div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-copy">© 2026 Beacon Solutions</span>
+      <ul class="footer-links">
+        <li><a href="../offerings.html">Offerings</a></li>
+        <li><a href="../resources.html">Resources</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../about.html#contact">Contact</a></li>
+      </ul>
+      <ul class="footer-links">
+        <li><a href="https://www.instagram.com/beacon_business_solutions/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        <li><a href="https://x.com/BeaconSolution5" target="_blank" rel="noopener noreferrer">X</a></li>
+        <li><a href="https://www.tiktok.com/@beacon_solutions" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
