@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Tech Stack Audit Every Growing Business Needs — Beacon Solutions</title>
+  <link rel="icon" type="image/png" href="../logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #F7F7F5; --surface: #FFFFFF; --border: #E4E4E0; --border-b: #D0D0CB;
+      --text: #18213B; --mid: #6B7499; --dim: #A1A8C4; --accent: #1B2B6B;
+      --accent-r: rgba(27,43,107,0.06); --gold: #E5A823; --gold-r: rgba(229,168,35,0.12);
+      --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+      --shadow-b: 0 2px 8px rgba(0,0,0,0.08), 0 8px 32px rgba(0,0,0,0.06);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: radial-gradient(circle at 80% 0%, rgba(27,43,107,0.06), transparent 45%), radial-gradient(circle at 5% 100%, rgba(229,168,35,0.05), transparent 40%), var(--bg); background-attachment: fixed; color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; display: flex; flex-direction: column; }
+    nav { position: sticky; top: 0; z-index: 100; background: rgba(247,247,245,0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); height: 112px; display: flex; align-items: center; padding: 0 5%; }
+    .nav-inner { max-width: 1100px; width: 100%; margin: 0 auto; display: flex; align-items: center; }
+    .nav-logo { font-size: 15px; font-weight: 600; color: var(--text); text-decoration: none; letter-spacing: -0.3px; display: flex; align-items: center; gap: 8px; margin-right: auto; }
+    .nav-logo-mark { width: 108px; height: 108px; border-radius: 6px; overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .nav-logo-mark img { width: 100%; height: 100%; object-fit: contain; }
+    .nav-tabs { display: flex; align-items: center; gap: 2px; list-style: none; }
+    .nav-tabs a { display: block; padding: 7px 14px; font-size: 13px; font-weight: 500; color: var(--mid); text-decoration: none; border-radius: 8px; transition: color 0.15s, background 0.15s; }
+    .nav-tabs a:hover { color: var(--text); background: var(--accent-r); }
+    .nav-tabs a.active { color: var(--text); background: var(--accent-r); font-weight: 600; }
+    .nav-cta { margin-left: 20px; font-size: 13px; font-weight: 500; color: white; background: var(--accent); border-radius: 8px; padding: 7px 16px; text-decoration: none; transition: opacity 0.15s; }
+    .nav-cta:hover { opacity: 0.8; }
+    .nav-tabs li { position: relative; }
+    .nav-tabs li > a.has-dropdown::after { content: ' ▾'; font-size: 9px; opacity: 0.5; }
+    .nav-dropdown { position: absolute; top: calc(100% + 8px); left: 0; background: rgba(255,255,255,0.96); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid var(--border); border-radius: 10px; box-shadow: var(--shadow-b); min-width: 200px; padding: 6px; list-style: none; opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity 0.15s, transform 0.15s, visibility 0.15s; z-index: 200; }
+    .nav-tabs li:hover .nav-dropdown { opacity: 1; visibility: visible; transform: translateY(0); }
+    .nav-dropdown li a { display: block; padding: 8px 12px; font-size: 13px; font-weight: 500; color: var(--mid); text-decoration: none; border-radius: 7px; transition: color 0.12s, background 0.12s; white-space: nowrap; }
+    .nav-dropdown li a:hover { color: var(--accent); background: var(--accent-r); }
+
+    main { flex: 1; max-width: 720px; width: 100%; margin: 0 auto; padding: 64px 5% 100px; }
+    .article-back { font-size: 13px; font-weight: 500; color: var(--mid); text-decoration: none; display: inline-flex; align-items: center; gap: 6px; margin-bottom: 32px; }
+    .article-back:hover { color: var(--accent); }
+    .article-back svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2; }
+    .article-cat { font-size: 11px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+    .article-title { font-size: clamp(28px, 4vw, 40px); font-weight: 600; letter-spacing: -1px; line-height: 1.18; color: var(--text); margin-bottom: 16px; }
+    .article-meta { font-size: 13px; color: var(--dim); margin-bottom: 28px; padding-bottom: 28px; border-bottom: 1px solid var(--border); }
+    .audio-btn { display: inline-flex; align-items: center; gap: 8px; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; color: var(--accent); background: var(--accent-r); border: 1px solid var(--border); border-radius: 9px; padding: 9px 16px; cursor: pointer; transition: background 0.15s; margin-bottom: 32px; }
+    .audio-btn:hover { background: var(--gold-r); }
+    .audio-btn svg { width: 13px; height: 13px; fill: currentColor; flex-shrink: 0; }
+    .article-body p { font-size: 16px; line-height: 1.75; color: var(--text); margin-bottom: 22px; }
+    .article-body ul { margin: 0 0 22px 0; padding-left: 22px; }
+    .article-body li { font-size: 16px; line-height: 1.7; color: var(--text); margin-bottom: 10px; }
+    .article-body strong { font-weight: 600; }
+    .article-stat-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 8px 0 12px; }
+    .article-stat { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
+    .article-stat-value { font-size: 32px; font-weight: 700; color: var(--accent); letter-spacing: -1.5px; line-height: 1; margin-bottom: 8px; }
+    .article-stat-label { font-size: 13.5px; color: var(--text); line-height: 1.5; }
+    .article-stat-source { font-size: 11.5px; color: var(--dim); margin-bottom: 28px; }
+    .article-end-cta { background: var(--accent); border-radius: 18px; padding: 36px 32px; text-align: center; margin: 32px 0 40px; }
+    .article-end-cta-title { font-size: 19px; font-weight: 600; color: white; margin-bottom: 14px; letter-spacing: -0.3px; line-height: 1.4; }
+    .btn-light { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; color: var(--accent); background: white; border-radius: 9px; padding: 11px 22px; text-decoration: none; transition: opacity 0.15s; }
+    .btn-light:hover { opacity: 0.85; }
+    .article-sources { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px 28px; margin-bottom: 16px; }
+    .article-sources-title { font-size: 12px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--dim); margin-bottom: 12px; }
+    .article-sources ul { margin: 0; padding-left: 18px; }
+    .article-sources li { font-size: 13px; color: var(--mid); line-height: 1.6; margin-bottom: 6px; }
+    .article-sources-note { font-size: 11.5px; color: var(--dim); font-style: italic; margin-top: 10px; }
+
+    footer { border-top: 1px solid var(--border); padding: 20px 5%; }
+    .footer-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .footer-copy { font-size: 12px; color: var(--dim); }
+    .footer-links { display: flex; gap: 20px; list-style: none; }
+    .footer-links a { font-size: 12px; color: var(--dim); text-decoration: none; transition: color 0.15s; }
+    .footer-links a:hover { color: var(--mid); }
+    @media (max-width: 768px) { .nav-cta { display: none; } }
+    @media (max-width: 600px) { .article-stat-pair { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="../index.html" class="nav-logo">
+        <div class="nav-logo-mark"><img src="../logo.png" alt="Beacon Solutions" /></div>
+      </a>
+      <ul class="nav-tabs">
+        <li><a href="../index.html">Home</a></li>
+        <li>
+          <a href="../offerings.html" class="has-dropdown">Offerings</a>
+          <ul class="nav-dropdown">
+            <li><a href="../offerings.html#tools">Production Ready Tools</a></li>
+            <li><a href="../offerings.html#custom">Custom Client Solutions</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="../resources.html" class="active has-dropdown">Resources</a>
+          <ul class="nav-dropdown">
+            <li><a href="../index.html#diagnostics">Business Diagnostic Tools</a></li>
+            <li><a href="../index.html#chat">Beacon Intelligent Chat</a></li>
+            <li><a href="../resources.html#news">Tech News and Developments</a></li>
+            <li><a href="../resources.html#learning">Learning Guides</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="../about.html" class="has-dropdown">About</a>
+          <ul class="nav-dropdown">
+            <li><a href="../about.html#about-beacon">About Beacon</a></li>
+            <li><a href="../about.html#founders">About Founders</a></li>
+          </ul>
+        </li>
+      </ul>
+      <a href="../about.html#contact" class="nav-cta">Get in touch</a>
+    </div>
+  </nav>
+
+  <main>
+    <a href="../resources.html#learning" class="article-back"><svg viewBox="0 0 12 12"><path d="M10 6H2M5 2 1 6l4 4" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to Learning Guides</a>
+    <div class="article-cat">Strategy</div>
+    <h1 class="article-title">The Tech Stack Audit Every Growing Business Needs</h1>
+    <div class="article-meta">5 min read · June 2026</div>
+    <button class="audio-btn" id="audioPlayBtn" onclick="toggleAudio()">
+      <svg id="audioPlayIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      <span id="audioBtnLabel">Listen to this article</span>
+    </button>
+    <div class="article-body">
+      <p>Most tech stacks don't get built, they accumulate. A project tool gets added because one team needed it. A finance app gets added during a search nobody else heard about. A trial subscription never gets cancelled. None of it happens all at once, and none of it feels like a real decision at the time. Then, a year or two later, nobody can actually say what the business is running on, or why.</p>
+      <p>That's not a guess, it's measurable. Cledara's 2025 Software Spend Report, built from transaction data across more than 5,000 vendors plus a primary survey of 200+ growing companies in the US, UK, and Europe, found that businesses consistently underestimate how much software they actually use, and that the gap is expensive.</p>
+
+      <div class="article-stat-pair">
+        <div class="article-stat">
+          <div class="article-stat-value">40%</div>
+          <div class="article-stat-label">average gap between the software a business thinks it's running and what's actually in use. For every 10 tools a company believes it has, about 14 are really active.</div>
+        </div>
+        <div class="article-stat">
+          <div class="article-stat-value">34%</div>
+          <div class="article-stat-label">of software budget wasted on unused or overlapping tools at companies with 100–200 employees, an average of $89,033 a year.</div>
+        </div>
+      </div>
+      <div class="article-stat-source">Source: Cledara, 2025 Software Spend Report (platform data across 5,000+ vendors and 1M+ transactions, plus a survey of 200+ companies under 200 employees across the US, UK, and Europe)</div>
+
+      <p>The fix isn't ripping everything out and starting over, it's a simple audit most businesses have just never made time for. Start with three questions:</p>
+      <ul>
+        <li><strong>What are we actually paying for?</strong> Pull the last 12 months of charges from your card or bank statement, not just what's in someone's head. Recurring software charges hide in plain sight.</li>
+        <li><strong>Is more than one tool doing the same job?</strong> Two project management tools, three places customer notes get stored, this is more common than most owners assume.</li>
+        <li><strong>Does it talk to your other systems, or create more manual work?</strong> A tool that doesn't connect to anything else just becomes one more place someone has to update by hand.</li>
+      </ul>
+      <p>Once you've got the honest list, sorting it gets easy: keep what's used and earning its place, cut what's redundant or dead weight, and flag what's missing a connection to the rest of your stack. That last category is usually where the real savings are, not in cutting tools, but in connecting the ones you're already paying for so they stop creating duplicate work.</p>
+      <p>This is the exact audit behind Beacon's Tech Strategy & Roadmapping work: a clear, honest look at what's actually running your business, followed by a prioritized roadmap of what to keep, cut, or connect. No guilt trip about the tools you bought and barely use, just a clear next step.</p>
+    </div>
+
+    <div class="article-end-cta">
+      <div class="article-end-cta-title">Curious what's actually in your stack? Let's have a conversation. No jargon required.</div>
+      <a href="../about.html#contact" class="btn-light">Get in touch <svg width="13" height="13" viewBox="0 0 13 13" fill="none" stroke="currentColor" stroke-width="2"><path d="M2.5 6.5h8M6.5 2.5l4 4-4 4" stroke-linecap="round"/></svg></a>
+    </div>
+
+    <div class="article-sources">
+      <div class="article-sources-title">Sources & Further Reading</div>
+      <ul>
+        <li>Cledara. "2025 Software Spend Report." Platform data across 5,000+ vendors and 1M+ transactions, plus a primary survey of 200+ companies under 200 employees across the US, UK, and Europe.</li>
+        <li>SCORE / U.S. Small Business Administration: resources on technology planning for growing businesses</li>
+      </ul>
+      <div class="article-sources-note">The first source above is the basis for the statistics cited in this article. The remaining is general further reading.</div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-copy">© 2026 Beacon Solutions</span>
+      <ul class="footer-links">
+        <li><a href="../offerings.html">Offerings</a></li>
+        <li><a href="../resources.html">Resources</a></li>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../about.html#contact">Contact</a></li>
+      </ul>
+      <ul class="footer-links">
+        <li><a href="https://www.instagram.com/beacon_business_solutions/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        <li><a href="https://x.com/BeaconSolution5" target="_blank" rel="noopener noreferrer">X</a></li>
+        <li><a href="https://www.tiktok.com/@beacon_solutions" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+    let utterance = null;
+    let isPlaying = false;
+    function toggleAudio() {
+      const label = document.getElementById('audioBtnLabel');
+      const icon = document.getElementById('audioPlayIcon');
+      if (isPlaying) {
+        speechSynthesis.pause();
+        isPlaying = false;
+        label.textContent = 'Resume listening';
+        icon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+        return;
+      }
+      if (utterance && speechSynthesis.paused) {
+        speechSynthesis.resume();
+        isPlaying = true;
+        label.textContent = 'Pause';
+        icon.innerHTML = '<rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/>';
+        return;
+      }
+      const text = document.querySelector('.article-body').innerText;
+      utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = 0.95;
+      utterance.onend = () => {
+        isPlaying = false;
+        label.textContent = 'Listen to this article';
+        icon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+      };
+      speechSynthesis.cancel();
+      speechSynthesis.speak(utterance);
+      isPlaying = true;
+      label.textContent = 'Pause';
+      icon.innerHTML = '<rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/>';
+    }
+  </script>
+</body>
+</html>
