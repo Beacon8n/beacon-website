@@ -78,20 +78,19 @@
     .dual-col .section-sub { min-height: 72px; }
     .dual-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 40px; margin-bottom: 18px; align-items: stretch; }
     .dual-links { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 72px; }
-    .product-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; transition: border-color 0.2s, box-shadow 0.2s; }
+    .product-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; transition: border-color 0.2s, box-shadow 0.2s; display: block; text-decoration: none; color: inherit; cursor: pointer; }
     .product-card:hover { border-color: var(--border-b); box-shadow: var(--shadow); }
     .product-badge { display: inline-block; font-size: 10px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; background: var(--bg); border: 1px solid var(--border); border-radius: 5px; padding: 2px 8px; color: var(--dim); margin-bottom: 12px; }
     .product-name { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; color: var(--text); margin-bottom: 6px; }
     .product-desc { font-size: 13px; color: var(--mid); line-height: 1.6; margin-bottom: 14px; }
     .product-link { font-size: 12px; font-weight: 500; color: var(--text); text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
     .product-link svg { width: 11px; height: 11px; stroke: currentColor; fill: none; stroke-width: 2; }
-    .product-link:hover { opacity: 0.7; }
     .section-link { font-size: 13px; font-weight: 500; color: var(--text); text-decoration: none; display: inline-flex; align-items: center; gap: 5px; }
     .section-link svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2; }
     .section-link:hover { opacity: 0.7; }
 
     /* ENGAGEMENT MODELS */
-    .engagement { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 28px 24px; transition: border-color 0.2s, box-shadow 0.2s; }
+    .engagement { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 28px 24px; transition: border-color 0.2s, box-shadow 0.2s; display: block; text-decoration: none; color: inherit; cursor: pointer; }
     .engagement:hover { border-color: var(--border-b); box-shadow: var(--shadow); }
     .eng-name { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; color: var(--text); margin-bottom: 4px; }
     .eng-duration { font-size: 12px; font-weight: 500; color: var(--dim); margin-bottom: 12px; }
@@ -252,38 +251,39 @@
     </div>
 
     <div class="dual-cards reveal-group">
-      <div class="product-card">
+      <a href="speed-to-lead.html" class="product-card">
         <span class="product-badge">Available now</span>
         <div class="product-name">Workflow Automation Starter Kit</div>
         <div class="product-desc">A set of preconfigured automation templates for the most common business workflows — approvals, notifications, data syncing, and reporting.</div>
-        <a href="speed-to-lead.html" class="product-link">Learn more <svg viewBox="0 0 12 12"><path d="M2 6h8M6 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      </div>
-      <div class="engagement">
+        <span class="product-link">Learn more <svg viewBox="0 0 12 12"><path d="M2 6h8M6 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a href="about.html#contact" class="engagement">
         <div class="eng-name">Discovery Sprint</div>
         <div class="eng-duration">2 weeks · Fixed scope</div>
         <div class="eng-desc">We map your current stack, identify the highest-leverage automation opportunities, and deliver a working prototype alongside a clear action plan.</div>
-      </div>
-      <div class="product-card">
+      </a>
+      <a href="speed-to-lead.html" class="product-card">
         <span class="product-badge">Available now</span>
         <div class="product-name">Speed-to-Lead</div>
         <div class="product-desc">Automatically respond to new leads the moment they reach your inbox. Beacon spots the inquiry, sends a real reply, and keeps you from losing business to slow follow-up.</div>
-        <a href="speed-to-lead.html" class="product-link">Learn more <svg viewBox="0 0 12 12"><path d="M2 6h8M6 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      </div>
-      <div class="engagement">
+        <span class="product-link">Learn more <svg viewBox="0 0 12 12"><path d="M2 6h8M6 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a href="about.html#contact" class="engagement">
         <div class="eng-name">Project Build</div>
         <div class="eng-duration">4–12 weeks · Fixed price</div>
         <div class="eng-desc">A fully defined system or product, delivered on a fixed timeline. You own everything at handoff — fully documented and production-ready.</div>
-      </div>
-      <div class="product-card">
+      </a>
+      <a href="about.html#contact" class="product-card">
         <span class="product-badge">Available now</span>
         <div class="product-name">Business Intelligence Dashboard</div>
         <div class="product-desc">A prebuilt reporting dashboard that pulls from your existing tools and gives you a live view of operations, revenue, and team performance.</div>
-      </div>
-      <div class="engagement">
+        <span class="product-link">Learn more <svg viewBox="0 0 12 12"><path d="M2 6h8M6 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a href="about.html#contact" class="engagement">
         <div class="eng-name">Monthly Partnership</div>
         <div class="eng-duration">Ongoing · Retainer</div>
         <div class="eng-desc">Beacon acts as your embedded tech team — building, maintaining, and improving your systems continuously as your business grows.</div>
-      </div>
+      </a>
     </div>
 
     <div class="dual-links">
