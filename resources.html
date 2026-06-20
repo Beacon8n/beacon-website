@@ -54,34 +54,39 @@
     .page-title { font-size: clamp(32px, 4vw, 52px); font-weight: 600; letter-spacing: -1.5px; line-height: 1.1; color: var(--text); margin-bottom: 16px; }
     .page-sub { font-size: 16px; font-weight: 400; color: var(--mid); line-height: 1.65; max-width: 520px; }
 
-    /* FILTER TABS */
-    .filter-tabs { display: flex; gap: 6px; margin-bottom: 40px; flex-wrap: wrap; scroll-margin-top: 120px; }
-    .filter-tab { font-size: 12.5px; font-weight: 500; color: var(--mid); background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 6px 14px; cursor: pointer; transition: all 0.15s; user-select: none; }
-    .filter-tab:hover { color: var(--text); border-color: var(--border-b); }
-    .filter-tab.active { color: var(--text); background: var(--accent-r); border-color: var(--border-b); font-weight: 600; }
+    /* TOPIC TICKER (filter row) */
+    .filter-tabs { display: flex; gap: 0; margin-bottom: 32px; flex-wrap: wrap; align-items: center; scroll-margin-top: 120px; border-top: 1px solid var(--text); border-bottom: 1px solid var(--border); padding: 10px 0; }
+    .filter-tab { font-size: 12.5px; font-weight: 600; letter-spacing: 0.2px; color: var(--mid); padding: 0 14px; cursor: pointer; user-select: none; border-right: 1px solid var(--border); transition: color 0.15s; }
+    .filter-tab:first-child { padding-left: 0; }
+    .filter-tab:last-child { border-right: none; }
+    .filter-tab:hover { color: var(--text); }
+    .filter-tab.active { color: var(--accent); }
 
-    /* FEATURED ARTICLE */
-    .featured-article { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 48px; margin-bottom: 20px; display: grid; grid-template-columns: 1fr 280px; gap: 48px; align-items: center; transition: border-color 0.2s; cursor: pointer; text-decoration: none; color: inherit; }
-    .featured-article:hover { border-color: var(--border-b); box-shadow: var(--shadow); }
-    .featured-label { font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--dim); margin-bottom: 14px; }
-    .featured-title { font-size: 26px; font-weight: 600; letter-spacing: -0.6px; line-height: 1.3; color: var(--text); margin-bottom: 14px; }
-    .featured-excerpt { font-size: 14px; color: var(--mid); line-height: 1.7; margin-bottom: 20px; }
-    .featured-meta { display: flex; align-items: center; gap: 16px; font-size: 12px; color: var(--dim); }
-    .featured-meta span { display: flex; align-items: center; gap: 5px; }
-    .featured-img { background: var(--bg); border-radius: 12px; aspect-ratio: 4/3; display: flex; align-items: center; justify-content: center; }
-    .featured-img svg { width: 40px; height: 40px; stroke: var(--border-b); fill: none; stroke-width: 1; }
+    /* NEWS LEAD (lead story + secondary) */
+    .news-lead { display: grid; grid-template-columns: 1.6fr 1px 1fr; gap: 32px; margin-bottom: 40px; padding-bottom: 32px; border-bottom: 1px solid var(--border); }
+    .lead-divider { background: var(--border); }
+    .lead-main, .lead-secondary { text-decoration: none; color: inherit; cursor: pointer; }
+    .lead-img { background: var(--bg); border-radius: 4px; aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+    .lead-img svg { width: 36px; height: 36px; stroke: var(--border-b); fill: none; stroke-width: 1; }
+    .lead-label { font-size: 11px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+    .lead-title { font-size: 28px; font-weight: 700; letter-spacing: -0.6px; line-height: 1.2; color: var(--text); margin-bottom: 12px; transition: color 0.15s; }
+    .lead-main:hover .lead-title { color: var(--accent); }
+    .lead-excerpt { font-size: 14.5px; color: var(--mid); line-height: 1.65; margin-bottom: 14px; }
+    .lead-meta { font-size: 11.5px; color: var(--dim); }
+    .lead-sec-cat { font-size: 10.5px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+    .lead-sec-title { font-size: 17px; font-weight: 700; letter-spacing: -0.3px; line-height: 1.3; color: var(--text); margin-bottom: 8px; transition: color 0.15s; }
+    .lead-secondary:hover .lead-sec-title { color: var(--accent); }
+    .lead-sec-excerpt { font-size: 13px; color: var(--mid); line-height: 1.55; margin-bottom: 8px; }
+    .lead-sec-meta { font-size: 11px; color: var(--dim); }
 
-    /* ARTICLES GRID */
-    .articles-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 60px; }
-    .article-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; transition: border-color 0.2s, box-shadow 0.2s; cursor: pointer; text-decoration: none; color: inherit; display: flex; flex-direction: column; }
-    .article-card:hover { border-color: var(--border-b); box-shadow: var(--shadow); }
-    .article-thumb { background: var(--bg); aspect-ratio: 16/9; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--border); }
-    .article-thumb svg { width: 28px; height: 28px; stroke: var(--border-b); fill: none; stroke-width: 1; }
-    .article-body { padding: 20px 22px 22px; flex: 1; display: flex; flex-direction: column; }
-    .article-cat { font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--dim); margin-bottom: 8px; }
-    .article-title { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; line-height: 1.4; color: var(--text); margin-bottom: 8px; }
-    .article-excerpt { font-size: 13px; color: var(--mid); line-height: 1.6; flex: 1; margin-bottom: 16px; }
-    .article-meta { font-size: 11px; color: var(--dim); }
+    /* NEWS GRID (dense unboxed list) */
+    .news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 32px; margin-bottom: 48px; padding-top: 28px; border-top: 1px solid var(--text); }
+    .news-item { text-decoration: none; color: inherit; cursor: pointer; }
+    .news-cat { font-size: 10px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+    .news-title { font-size: 16px; font-weight: 700; letter-spacing: -0.3px; line-height: 1.3; color: var(--text); margin-bottom: 8px; transition: color 0.15s; }
+    .news-item:hover .news-title { color: var(--accent); }
+    .news-excerpt { font-size: 13px; color: var(--mid); line-height: 1.55; margin-bottom: 8px; }
+    .news-meta { font-size: 11px; color: var(--dim); }
 
     /* GUIDES SECTION */
     .section-title { font-size: 18px; font-weight: 600; letter-spacing: -0.4px; color: var(--text); margin-bottom: 20px; }
@@ -118,13 +123,13 @@
     .footer-links a:hover { color: var(--mid); }
 
     @media (max-width: 900px) {
-      .featured-article { grid-template-columns: 1fr; }
-      .featured-img { display: none; }
-      .articles-grid { grid-template-columns: repeat(2, 1fr); }
+      .news-lead { grid-template-columns: 1fr; }
+      .lead-divider { display: none; }
+      .news-grid { grid-template-columns: repeat(2, 1fr); }
       .nav-cta { display: none; }
     }
     @media (max-width: 600px) {
-      .articles-grid { grid-template-columns: 1fr; }
+      .news-grid { grid-template-columns: 1fr; }
       .nl-input { width: 100%; }
     }
 
@@ -189,90 +194,55 @@
       <span class="filter-tab">Case Studies</span>
     </div>
 
-    <a href="#" class="featured-article reveal">
-      <div>
-        <div class="featured-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" style="width:11px;height:11px;vertical-align:-1px;margin-right:4px;"><polygon points="12 2 14.9 8.6 22 9.3 16.5 14.1 18.2 21 12 17.3 5.8 21 7.5 14.1 2 9.3 9.1 8.6"/></svg>Featured · Strategy</div>
-        <div class="featured-title">The Hidden Cost of Repetitive Work (And What It's Actually Costing You)</div>
-        <div class="featured-excerpt">Every business has tasks nobody loves but everybody tolerates. Here's a clear-eyed look at what that "small stuff" really costs over a year, and why it's usually the easiest thing to fix once someone takes a look.</div>
-        <div class="featured-meta">
-          <span>Beacon Team</span>
-          <span>·</span>
-          <span>6 min read</span>
-          <span>·</span>
-          <span>June 2026</span>
+    <div class="news-lead reveal">
+      <a href="#" class="lead-main">
+        <div class="lead-img">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
         </div>
-      </div>
-      <div class="featured-img">
-        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-      </div>
-    </a>
+        <div class="lead-label">Featured · Strategy</div>
+        <div class="lead-title">The Hidden Cost of Repetitive Work (And What It's Actually Costing You)</div>
+        <div class="lead-excerpt">Every business has tasks nobody loves but everybody tolerates. Here's a clear-eyed look at what that "small stuff" really costs over a year, and why it's usually the easiest thing to fix once someone takes a look.</div>
+        <div class="lead-meta">Beacon Team · 6 min read · June 2026</div>
+      </a>
+      <div class="lead-divider"></div>
+      <a href="#" class="lead-secondary">
+        <div class="lead-sec-cat">Strategy</div>
+        <div class="lead-sec-title">5 Signs Your Business Has Outgrown Its Current Systems</div>
+        <div class="lead-sec-excerpt">The tools that worked fine when you were smaller start showing cracks as you grow. Here's how to spot the signs before they become real problems.</div>
+        <div class="lead-sec-meta">5 min read · May 2026</div>
+      </a>
+    </div>
 
-    <div class="articles-grid reveal-group">
-      <a href="#" class="article-card">
-        <div class="article-thumb">
-          <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
-        </div>
-        <div class="article-body">
-          <div class="article-cat">Strategy</div>
-          <div class="article-title">5 Signs Your Business Has Outgrown Its Current Systems</div>
-          <div class="article-excerpt">The tools that worked fine when you were smaller start showing cracks as you grow. Here's how to spot the signs before they become real problems.</div>
-          <div class="article-meta">5 min read · May 2026</div>
-        </div>
+    <div class="news-grid reveal-group">
+      <a href="#" class="news-item">
+        <div class="news-cat">Strategy</div>
+        <div class="news-title">Where Smart Businesses Actually Spend Their Tech Budget (And Where They Don't)</div>
+        <div class="news-excerpt">After working with dozens of businesses, we've learned which investments generate real returns and which are costly distractions, AI included.</div>
+        <div class="news-meta">6 min read · May 2026</div>
       </a>
-      <a href="#" class="article-card">
-        <div class="article-thumb">
-          <svg viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
-        </div>
-        <div class="article-body">
-          <div class="article-cat">Strategy</div>
-          <div class="article-title">Where Smart Businesses Actually Spend Their Tech Budget (And Where They Don't)</div>
-          <div class="article-excerpt">After working with dozens of businesses, we've learned which investments generate real returns and which are costly distractions, AI included.</div>
-          <div class="article-meta">6 min read · May 2026</div>
-        </div>
+      <a href="#" class="news-item">
+        <div class="news-cat">Case Study</div>
+        <div class="news-title">How We Cut a Client's Reporting Time by 80% With One Automation</div>
+        <div class="news-excerpt">A real look at the before, the solution, and the results, including what we'd do differently next time.</div>
+        <div class="news-meta">4 min read · April 2026</div>
       </a>
-      <a href="#" class="article-card">
-        <div class="article-thumb">
-          <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-        </div>
-        <div class="article-body">
-          <div class="article-cat">Case Study</div>
-          <div class="article-title">How We Cut a Client's Reporting Time by 80% With One Automation</div>
-          <div class="article-excerpt">A real look at the before, the solution, and the results, including what we'd do differently next time.</div>
-          <div class="article-meta">4 min read · April 2026</div>
-        </div>
+      <a href="#" class="news-item">
+        <div class="news-cat">Automation & Efficiency</div>
+        <div class="news-title">How to Know When It's Time to Automate Versus Hire</div>
+        <div class="news-excerpt">Not every growing pain needs a new hire. Here's a practical framework for deciding when automation solves the problem, and when it doesn't.</div>
+        <div class="news-meta">7 min read · April 2026</div>
       </a>
-      <a href="#" class="article-card">
-        <div class="article-thumb">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
-        </div>
-        <div class="article-body">
-          <div class="article-cat">Automation & Efficiency</div>
-          <div class="article-title">How to Know When It's Time to Automate Versus Hire</div>
-          <div class="article-excerpt">Not every growing pain needs a new hire. Here's a practical framework for deciding when automation solves the problem, and when it doesn't.</div>
-          <div class="article-meta">7 min read · April 2026</div>
-        </div>
+      <a href="#" class="news-item">
+        <div class="news-cat">Strategy</div>
+        <div class="news-title">What to Ask Before Hiring a Tech Consultant</div>
+        <div class="news-excerpt">The questions most businesses forget to ask, and the red flags that tell you more than any portfolio.</div>
+        <div class="news-meta">5 min read · March 2026</div>
       </a>
-      <a href="#" class="article-card">
-        <div class="article-thumb">
-          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        </div>
-        <div class="article-body">
-          <div class="article-cat">Strategy</div>
-          <div class="article-title">What to Ask Before Hiring a Tech Consultant</div>
-          <div class="article-excerpt">The questions most businesses forget to ask, and the red flags that tell you more than any portfolio.</div>
-          <div class="article-meta">5 min read · March 2026</div>
-        </div>
-      </a>
-      <a href="#" class="article-card">
-        <div class="article-thumb">
-          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-        </div>
-        <div class="article-body">
-          <div class="article-cat">Automation & Efficiency</div>
-          <div class="article-title">AI Without the Hype: What It Can Actually Do for a Small Business Today</div>
-          <div class="article-excerpt">Cutting through the noise on what AI tools genuinely help a small or mid-size business right now, and what's still mostly marketing.</div>
-          <div class="article-meta">6 min read · March 2026</div>
-        </div>
+      <a href="#" class="news-item">
+        <div class="news-cat">Automation & Efficiency</div>
+        <div class="news-title">AI Without the Hype: What It Can Actually Do for a Small Business Today</div>
+        <div class="news-excerpt">Cutting through the noise on what AI tools genuinely help a small or mid-size business right now, and what's still mostly marketing.</div>
+        <div class="news-meta">6 min read · March 2026</div>
       </a>
     </div>
 
