@@ -31,7 +31,8 @@
     html { scroll-behavior: smooth; }
     body {
       font-family: 'Inter', system-ui, sans-serif;
-      background: var(--bg);
+      background: radial-gradient(circle at 80% 0%, rgba(27,43,107,0.06), transparent 45%), radial-gradient(circle at 5% 100%, rgba(229,168,35,0.05), transparent 40%), var(--bg);
+      background-attachment: fixed;
       color: var(--text);
       -webkit-font-smoothing: antialiased;
       min-height: 100vh;
@@ -83,7 +84,7 @@
     main { flex: 1; display: flex; flex-direction: column; align-items: center; }
 
     /* ── HERO / CHAT ── */
-    .hero { width: 100%; display: flex; flex-direction: column; align-items: center; padding: 32px 5% 28px; scroll-margin-top: 100px; background: radial-gradient(circle at 78% 15%, rgba(27,43,107,0.07), transparent 55%), radial-gradient(circle at 12% 90%, rgba(229,168,35,0.06), transparent 50%); }
+    .hero { width: 100%; display: flex; flex-direction: column; align-items: center; padding: 32px 5% 28px; scroll-margin-top: 100px; }
 
     .hero-top { text-align: center; margin-bottom: 24px; max-width: 600px; }
     .hero-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(26px, 3.2vw, 42px); font-weight: 600; letter-spacing: -1.2px; line-height: 1.15; color: var(--accent); margin-bottom: 12px; }
