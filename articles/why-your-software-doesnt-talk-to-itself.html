@@ -43,7 +43,10 @@
     .article-back svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2; }
     .article-cat { font-size: 11px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
     .article-title { font-size: clamp(28px, 4vw, 40px); font-weight: 600; letter-spacing: -1px; line-height: 1.18; color: var(--text); margin-bottom: 16px; }
-    .article-meta { font-size: 13px; color: var(--dim); margin-bottom: 40px; padding-bottom: 32px; border-bottom: 1px solid var(--border); }
+    .article-meta { font-size: 13px; color: var(--dim); margin-bottom: 28px; padding-bottom: 28px; border-bottom: 1px solid var(--border); }
+    .audio-btn { display: inline-flex; align-items: center; gap: 8px; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; color: var(--accent); background: var(--accent-r); border: 1px solid var(--border); border-radius: 9px; padding: 9px 16px; cursor: pointer; transition: background 0.15s; margin-bottom: 32px; }
+    .audio-btn:hover { background: var(--gold-r); }
+    .audio-btn svg { width: 13px; height: 13px; fill: currentColor; flex-shrink: 0; }
     .article-body p { font-size: 16px; line-height: 1.75; color: var(--text); margin-bottom: 22px; }
     .article-body strong { font-weight: 600; }
     .article-end-cta { background: var(--accent); border-radius: 18px; padding: 36px 32px; text-align: center; margin: 32px 0 40px; }
@@ -106,6 +109,10 @@
     <div class="article-cat">Automation & Efficiency</div>
     <h1 class="article-title">Why Your Software Doesn't Talk to Itself (and How to Fix It)</h1>
     <div class="article-meta">5 min read · June 2026</div>
+    <button class="audio-btn" id="audioPlayBtn" onclick="toggleAudio()">
+      <svg id="audioPlayIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      <span id="audioBtnLabel">Listen to this article</span>
+    </button>
     <div class="article-body">
       <p>Here's a familiar scene: a new customer calls in. Their information gets typed into the scheduling program. Later, it gets typed again into the invoicing software. At some point, it gets added a third time to an email list or a spreadsheet someone keeps "just to be safe." Nobody decided this was the best way to do things. It's simply what happens when a business picks up new software one tool at a time, as each new need comes up.</p>
       <p>This is one of the most common, and most frustrating, situations business owners run into, and it's not a sign that anyone did something wrong. Most businesses build their toolkit gradually: a scheduling app here, an invoicing program there, a customer spreadsheet that's been around since the early days. Each one usually does its specific job well. The problem is that they were never designed with each other in mind, like coworkers who are each excellent at their jobs but have never been introduced, and only speak different languages to boot.</p>
@@ -146,5 +153,41 @@
       </ul>
     </div>
   </footer>
+
+  <script>
+    let utterance = null;
+    let isPlaying = false;
+    function toggleAudio() {
+      const label = document.getElementById('audioBtnLabel');
+      const icon = document.getElementById('audioPlayIcon');
+      if (isPlaying) {
+        speechSynthesis.pause();
+        isPlaying = false;
+        label.textContent = 'Resume listening';
+        icon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+        return;
+      }
+      if (utterance && speechSynthesis.paused) {
+        speechSynthesis.resume();
+        isPlaying = true;
+        label.textContent = 'Pause';
+        icon.innerHTML = '<rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/>';
+        return;
+      }
+      const text = document.querySelector('.article-body').innerText;
+      utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = 0.95;
+      utterance.onend = () => {
+        isPlaying = false;
+        label.textContent = 'Listen to this article';
+        icon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+      };
+      speechSynthesis.cancel();
+      speechSynthesis.speak(utterance);
+      isPlaying = true;
+      label.textContent = 'Pause';
+      icon.innerHTML = '<rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/>';
+    }
+  </script>
 </body>
 </html>

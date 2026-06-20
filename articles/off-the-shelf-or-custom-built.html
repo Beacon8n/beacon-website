@@ -43,7 +43,10 @@
     .article-back svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2; }
     .article-cat { font-size: 11px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
     .article-title { font-size: clamp(28px, 4vw, 40px); font-weight: 600; letter-spacing: -1px; line-height: 1.18; color: var(--text); margin-bottom: 16px; }
-    .article-meta { font-size: 13px; color: var(--dim); margin-bottom: 40px; padding-bottom: 32px; border-bottom: 1px solid var(--border); }
+    .article-meta { font-size: 13px; color: var(--dim); margin-bottom: 28px; padding-bottom: 28px; border-bottom: 1px solid var(--border); }
+    .audio-btn { display: inline-flex; align-items: center; gap: 8px; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; color: var(--accent); background: var(--accent-r); border: 1px solid var(--border); border-radius: 9px; padding: 9px 16px; cursor: pointer; transition: background 0.15s; margin-bottom: 32px; }
+    .audio-btn:hover { background: var(--gold-r); }
+    .audio-btn svg { width: 13px; height: 13px; fill: currentColor; flex-shrink: 0; }
     .article-body p { font-size: 16px; line-height: 1.75; color: var(--text); margin-bottom: 22px; }
     .article-body strong { font-weight: 600; }
     .article-end-cta { background: var(--accent); border-radius: 18px; padding: 36px 32px; text-align: center; margin: 32px 0 40px; }
@@ -106,6 +109,10 @@
     <div class="article-cat">Strategy</div>
     <h1 class="article-title">Off-the-Shelf or Custom-Built? Choosing the Right Fit for Your Business</h1>
     <div class="article-meta">6 min read · June 2026</div>
+    <button class="audio-btn" id="audioPlayBtn" onclick="toggleAudio()">
+      <svg id="audioPlayIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      <span id="audioBtnLabel">Listen to this article</span>
+    </button>
     <div class="article-body">
       <p>By now, the idea behind this series probably feels a little less intimidating than it did at the start. AI isn't science fiction, it's a practical tool. Repetitive busywork isn't just an annoyance, it's real, recoverable time. Software that doesn't talk to itself isn't something you have to live with forever. And good reporting doesn't require becoming a numbers person. The natural next question is: how do you actually get any of this for your own business? In general, there are two paths, and understanding the difference makes the decision much less confusing.</p>
       <p><strong>The first path is a market-ready solution:</strong> software that already exists, already built, already used successfully by thousands of other businesses. Think of it like buying a well-made suit off the rack. It's already tailored reasonably well for a wide range of people, it's typically faster and less expensive to put into place, and it's been tested by everyone who used it before you. For needs that are fairly standard, scheduling appointments, basic bookkeeping, sending out email newsletters, an off-the-shelf solution is very often the right call. There's no reason to build something from scratch when a proven option already does the job well.</p>
@@ -146,5 +153,41 @@
       </ul>
     </div>
   </footer>
+
+  <script>
+    let utterance = null;
+    let isPlaying = false;
+    function toggleAudio() {
+      const label = document.getElementById('audioBtnLabel');
+      const icon = document.getElementById('audioPlayIcon');
+      if (isPlaying) {
+        speechSynthesis.pause();
+        isPlaying = false;
+        label.textContent = 'Resume listening';
+        icon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+        return;
+      }
+      if (utterance && speechSynthesis.paused) {
+        speechSynthesis.resume();
+        isPlaying = true;
+        label.textContent = 'Pause';
+        icon.innerHTML = '<rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/>';
+        return;
+      }
+      const text = document.querySelector('.article-body').innerText;
+      utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = 0.95;
+      utterance.onend = () => {
+        isPlaying = false;
+        label.textContent = 'Listen to this article';
+        icon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+      };
+      speechSynthesis.cancel();
+      speechSynthesis.speak(utterance);
+      isPlaying = true;
+      label.textContent = 'Pause';
+      icon.innerHTML = '<rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/>';
+    }
+  </script>
 </body>
 </html>

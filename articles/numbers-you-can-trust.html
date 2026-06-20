@@ -43,7 +43,10 @@
     .article-back svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2; }
     .article-cat { font-size: 11px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
     .article-title { font-size: clamp(28px, 4vw, 40px); font-weight: 600; letter-spacing: -1px; line-height: 1.18; color: var(--text); margin-bottom: 16px; }
-    .article-meta { font-size: 13px; color: var(--dim); margin-bottom: 40px; padding-bottom: 32px; border-bottom: 1px solid var(--border); }
+    .article-meta { font-size: 13px; color: var(--dim); margin-bottom: 28px; padding-bottom: 28px; border-bottom: 1px solid var(--border); }
+    .audio-btn { display: inline-flex; align-items: center; gap: 8px; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; color: var(--accent); background: var(--accent-r); border: 1px solid var(--border); border-radius: 9px; padding: 9px 16px; cursor: pointer; transition: background 0.15s; margin-bottom: 32px; }
+    .audio-btn:hover { background: var(--gold-r); }
+    .audio-btn svg { width: 13px; height: 13px; fill: currentColor; flex-shrink: 0; }
     .article-body p { font-size: 16px; line-height: 1.75; color: var(--text); margin-bottom: 22px; }
     .article-body ul { margin: 0 0 22px 0; padding-left: 22px; }
     .article-body li { font-size: 16px; line-height: 1.7; color: var(--text); margin-bottom: 10px; }
@@ -108,6 +111,10 @@
     <div class="article-cat">Strategy</div>
     <h1 class="article-title">Numbers You Can Trust: How Better Reporting Helps You Make Smarter Decisions</h1>
     <div class="article-meta">5 min read · June 2026</div>
+    <button class="audio-btn" id="audioPlayBtn" onclick="toggleAudio()">
+      <svg id="audioPlayIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      <span id="audioBtnLabel">Listen to this article</span>
+    </button>
     <div class="article-body">
       <p>Most business owners didn't get into business because they love spreadsheets. You got into it because you're good at the work itself: serving customers, building something, solving a problem better than the next person. But every real decision you make, what to stock more of, when to hire, whether to expand into something new, is really a bet. Good numbers are what let you make that bet with your eyes open, instead of going on gut feeling alone.</p>
       <p>The trouble is, for a lot of businesses, the numbers don't live in one place. A little bit lives in a notebook by the register. A little more lives in three different pieces of software that don't talk to each other. And a fair amount lives only in someone's memory, "I think Tuesdays are usually slower." By the time anyone gathers all of that into one picture, it's often already a week old, or a typo crept in somewhere along the way. That's not a failure of effort. It's just what happens when information is scattered across too many places and pulled together by hand.</p>
@@ -154,5 +161,41 @@
       </ul>
     </div>
   </footer>
+
+  <script>
+    let utterance = null;
+    let isPlaying = false;
+    function toggleAudio() {
+      const label = document.getElementById('audioBtnLabel');
+      const icon = document.getElementById('audioPlayIcon');
+      if (isPlaying) {
+        speechSynthesis.pause();
+        isPlaying = false;
+        label.textContent = 'Resume listening';
+        icon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+        return;
+      }
+      if (utterance && speechSynthesis.paused) {
+        speechSynthesis.resume();
+        isPlaying = true;
+        label.textContent = 'Pause';
+        icon.innerHTML = '<rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/>';
+        return;
+      }
+      const text = document.querySelector('.article-body').innerText;
+      utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = 0.95;
+      utterance.onend = () => {
+        isPlaying = false;
+        label.textContent = 'Listen to this article';
+        icon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+      };
+      speechSynthesis.cancel();
+      speechSynthesis.speak(utterance);
+      isPlaying = true;
+      label.textContent = 'Pause';
+      icon.innerHTML = '<rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/>';
+    }
+  </script>
 </body>
 </html>
