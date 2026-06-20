@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Speed to Lead — Beacon Solutions</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #F7F7F5; --surface: #FFFFFF; --border: #E4E4E0; --border-b: #D0D0CB;
+      --text: #18213B; --mid: #6B7499; --dim: #A1A8C4; --accent: #1B2B6B;
+      --accent-r: rgba(27,43,107,0.06); --gold: #E5A823; --gold-r: rgba(229,168,35,0.12);
+      --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; display: flex; flex-direction: column; }
+    nav { position: sticky; top: 0; z-index: 100; background: rgba(247,247,245,0.88); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); height: 100px; display: flex; align-items: center; padding: 0 5%; }
+    .nav-inner { max-width: 1100px; width: 100%; margin: 0 auto; display: flex; align-items: center; }
+    .nav-logo { font-size: 15px; font-weight: 600; color: var(--text); text-decoration: none; letter-spacing: -0.3px; display: flex; align-items: center; gap: 8px; margin-right: auto; }
+    .nav-logo-mark { width: 96px; height: 96px; border-radius: 6px; overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .nav-logo-mark img { width: 100%; height: 100%; object-fit: contain; }
+    .nav-tabs { display: flex; align-items: center; gap: 2px; list-style: none; }
+    .nav-tabs a { display: block; padding: 7px 14px; font-size: 13px; font-weight: 500; color: var(--mid); text-decoration: none; border-radius: 8px; transition: color 0.15s, background 0.15s; }
+    .nav-tabs a:hover { color: var(--text); background: var(--accent-r); }
+    .nav-tabs a.active { color: var(--text); background: var(--accent-r); font-weight: 600; }
+    .nav-cta { margin-left: 20px; font-size: 13px; font-weight: 500; color: white; background: var(--accent); border-radius: 8px; padding: 7px 16px; text-decoration: none; transition: opacity 0.15s; }
+    .nav-cta:hover { opacity: 0.8; }
+    main { flex: 1; max-width: 1100px; width: 100%; margin: 0 auto; padding: 64px 5% 100px; }
+
+    .page-tag { font-size: 11px; font-weight: 500; letter-spacing: 0.8px; text-transform: uppercase; color: var(--dim); margin-bottom: 16px; }
+    .page-title { font-size: clamp(32px, 4vw, 52px); font-weight: 600; letter-spacing: -1.5px; line-height: 1.1; color: var(--text); margin-bottom: 16px; }
+    .page-sub { font-size: 16px; color: var(--mid); line-height: 1.65; max-width: 600px; margin-bottom: 48px; }
+
+    /* HOW IT WORKS */
+    .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 56px; }
+    .how-step { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; }
+    .how-num { width: 26px; height: 26px; border-radius: 7px; background: var(--accent); color: #fff; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+    .how-title { font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 6px; letter-spacing: -0.2px; }
+    .how-desc { font-size: 13px; color: var(--mid); line-height: 1.55; }
+
+    .section-divider { height: 1px; background: var(--border); margin-bottom: 48px; }
+
+    /* WIZARD */
+    .wizard { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: start; }
+    .wizard-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 32px; box-shadow: var(--shadow); }
+
+    .steps-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 28px; }
+    .step-dot { flex: 1; height: 4px; border-radius: 3px; background: var(--border); transition: background 0.3s; }
+    .step-dot.active, .step-dot.done { background: var(--accent); }
+    .step-label { font-size: 11px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: var(--dim); margin-bottom: 6px; }
+    .step-heading { font-size: 20px; font-weight: 600; letter-spacing: -0.5px; color: var(--text); margin-bottom: 6px; }
+    .step-intro { font-size: 13.5px; color: var(--mid); line-height: 1.55; margin-bottom: 22px; }
+
+    .step { display: none; }
+    .step.active { display: block; animation: fade 0.35s ease; }
+    @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* USE-CASE TILES */
+    .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .tile { text-align: left; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px; cursor: pointer; transition: border-color 0.15s, background 0.15s; font-family: inherit; }
+    .tile:hover { border-color: var(--border-b); }
+    .tile.selected { border-color: var(--accent); background: var(--accent-r); }
+    .tile-title { font-size: 13.5px; font-weight: 600; color: var(--text); margin-bottom: 4px; letter-spacing: -0.2px; }
+    .tile-desc { font-size: 12px; color: var(--mid); line-height: 1.45; }
+
+    /* FIELDS */
+    .field { margin-bottom: 18px; }
+    .field label { display: block; font-size: 12.5px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+    .field .hint { font-size: 11.5px; font-weight: 400; color: var(--dim); margin-left: 6px; }
+    .field input, .field textarea, .field select {
+      width: 100%; font-family: inherit; font-size: 13.5px; color: var(--text);
+      background: var(--bg); border: 1px solid var(--border); border-radius: 9px; padding: 10px 12px; transition: border-color 0.15s;
+    }
+    .field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: var(--accent); }
+    .field textarea { resize: vertical; min-height: 120px; line-height: 1.5; }
+    .field-err input, .field-err textarea { border-color: #C0392B; }
+    .err-msg { font-size: 11.5px; color: #C0392B; margin-top: 5px; display: none; }
+    .field-err .err-msg { display: block; }
+
+    /* RESPONSE BLOCKS (step 3) */
+    .resp-block { border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 14px; background: var(--bg); }
+    .resp-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .resp-head-title { font-size: 13px; font-weight: 600; color: var(--text); }
+    .resp-remove { font-size: 11.5px; color: var(--dim); background: none; border: none; cursor: pointer; font-family: inherit; }
+    .resp-remove:hover { color: #C0392B; }
+    .resp-block .field:last-child { margin-bottom: 0; }
+    .add-resp { font-size: 12.5px; font-weight: 500; color: var(--accent); background: none; border: 1px dashed var(--border-b); border-radius: 9px; padding: 10px; width: 100%; cursor: pointer; font-family: inherit; transition: background 0.15s; }
+    .add-resp:hover { background: var(--accent-r); }
+    .vars-note { font-size: 11.5px; color: var(--mid); background: var(--gold-r); border-radius: 8px; padding: 9px 11px; margin-bottom: 16px; line-height: 1.5; }
+    .vars-note code { background: rgba(0,0,0,0.05); border-radius: 4px; padding: 1px 5px; font-size: 11px; }
+
+    /* NAV BUTTONS */
+    .wizard-nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 26px; }
+    .btn { font-family: inherit; font-size: 13px; font-weight: 500; border-radius: 9px; padding: 11px 22px; cursor: pointer; border: 1px solid var(--border); background: var(--surface); color: var(--text); transition: opacity 0.15s, background 0.15s; }
+    .btn:hover { background: var(--bg); }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); margin-left: auto; }
+    .btn-primary:hover { opacity: 0.85; background: var(--accent); }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* PREVIEW PANE */
+    .preview { position: sticky; top: 124px; }
+    .preview-label { font-size: 11px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: var(--dim); margin-bottom: 12px; }
+    .mail { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); }
+    .mail-bar { background: var(--bg); border-bottom: 1px solid var(--border); padding: 12px 18px; display: flex; align-items: center; gap: 7px; }
+    .mail-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--border-b); }
+    .mail-head { padding: 16px 18px; border-bottom: 1px solid var(--border); }
+    .mail-from { font-size: 13px; font-weight: 600; color: var(--text); }
+    .mail-to { font-size: 11.5px; color: var(--dim); margin-top: 2px; }
+    .mail-subj { font-size: 13.5px; font-weight: 600; color: var(--text); padding: 14px 18px 6px; }
+    .mail-body { font-size: 13px; color: var(--mid); line-height: 1.6; padding: 6px 18px 20px; white-space: pre-wrap; }
+    .mail-body a { color: var(--accent); }
+
+    /* SUCCESS */
+    .success { display: none; text-align: center; padding: 20px 10px; }
+    .success.show { display: block; animation: fade 0.4s ease; }
+    .success-check { width: 54px; height: 54px; border-radius: 50%; background: var(--gold-r); display: flex; align-items: center; justify-content: center; margin: 0 auto 18px; }
+    .success-check svg { width: 26px; height: 26px; stroke: var(--gold); fill: none; stroke-width: 2.5; }
+    .success h3 { font-size: 20px; font-weight: 600; letter-spacing: -0.4px; margin-bottom: 8px; }
+    .success p { font-size: 13.5px; color: var(--mid); line-height: 1.6; margin-bottom: 20px; max-width: 380px; margin-left: auto; margin-right: auto; }
+    .success-steps { text-align: left; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; max-width: 420px; margin: 0 auto 22px; }
+    .success-steps li { font-size: 13px; color: var(--text); line-height: 1.5; margin-bottom: 9px; margin-left: 18px; }
+    .success-steps li:last-child { margin-bottom: 0; }
+
+    footer { border-top: 1px solid var(--border); padding: 20px 5%; }
+    .footer-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .footer-copy { font-size: 12px; color: var(--dim); }
+    .footer-links { display: flex; gap: 20px; list-style: none; }
+    .footer-links a { font-size: 12px; color: var(--dim); text-decoration: none; transition: color 0.15s; }
+    .footer-links a:hover { color: var(--mid); }
+
+    @media (max-width: 900px) {
+      .wizard { grid-template-columns: 1fr; }
+      .preview { position: static; }
+      .how { grid-template-columns: 1fr; }
+      .nav-cta { display: none; }
+    }
+    @media (max-width: 560px) {
+      .tiles { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-mark"><img src="logo.png" alt="Beacon Solutions" /></div>
+      </a>
+      <ul class="nav-tabs">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="offerings.html" class="active">Offerings</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+      <a href="about.html#contact" class="nav-cta">Get in touch</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="page-tag">Prebuilt Tool</div>
+    <h1 class="page-title">Speed to Lead</h1>
+    <p class="page-sub">When someone reaches out, the first business to reply usually wins. Speed to Lead watches your inbox and sends an instant, on-brand response to every new inquiry — automatically, around the clock. Set it up in three minutes below. It runs inside your own Google Workspace, free.</p>
+
+    <!-- HOW IT WORKS -->
+    <div class="how">
+      <div class="how-step">
+        <div class="how-num">1</div>
+        <div class="how-title">Someone emails you</div>
+        <div class="how-desc">A new lead fills out your contact form, applies, subscribes, or sends a referral. It lands in your Gmail like always.</div>
+      </div>
+      <div class="how-step">
+        <div class="how-num">2</div>
+        <div class="how-title">Beacon spots it instantly</div>
+        <div class="how-desc">A Gmail filter tags the message, and the tool recognizes it within minutes — no app to open, nothing to remember.</div>
+      </div>
+      <div class="how-step">
+        <div class="how-num">3</div>
+        <div class="how-title">They get a real reply</div>
+        <div class="how-desc">Your lead receives a warm, personalized response in their name — sent from your address, in your voice. You never lose another one to a slow reply.</div>
+      </div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <!-- WIZARD -->
+    <div class="wizard">
+      <div class="wizard-panel">
+
+        <!-- progress -->
+        <div class="steps-bar" id="stepsBar">
+          <div class="step-dot active"></div>
+          <div class="step-dot"></div>
+          <div class="step-dot"></div>
+          <div class="step-dot"></div>
+        </div>
+
+        <!-- STEP 1: USE CASE -->
+        <div class="step active" data-step="1">
+          <div class="step-label">Step 1 of 4</div>
+          <div class="step-heading">What should it respond to?</div>
+          <div class="step-intro">Pick the kind of inquiry you want to answer automatically. You can fine-tune everything next.</div>
+          <div class="tiles" id="tiles"></div>
+        </div>
+
+        <!-- STEP 2: BUSINESS DETAILS -->
+        <div class="step" data-step="2">
+          <div class="step-label">Step 2 of 4</div>
+          <div class="step-heading">Your business details</div>
+          <div class="step-intro">This is how your replies are signed and where responses come from.</div>
+          <div class="field" id="f-business">
+            <label>Business name <span class="hint">shown in your customer's inbox</span></label>
+            <input type="text" id="businessName" placeholder="e.g. Coastal Design Studio" />
+            <div class="err-msg">Please enter your business name.</div>
+          </div>
+          <div class="field" id="f-email">
+            <label>Reply-to email <span class="hint">replies and alerts come here</span></label>
+            <input type="email" id="staffEmail" placeholder="e.g. hello@yourbusiness.com" />
+            <div class="err-msg">Please enter a valid email address.</div>
+          </div>
+          <div class="field" id="f-sender">
+            <label>Sender display name <span class="hint">the "from" name on replies</span></label>
+            <input type="text" id="senderName" placeholder="e.g. The Coastal Team" />
+            <div class="err-msg">Please enter a sender name.</div>
+          </div>
+        </div>
+
+        <!-- STEP 3: WRITE COPY -->
+        <div class="step" data-step="3">
+          <div class="step-label">Step 3 of 4</div>
+          <div class="step-heading">Write your responses</div>
+          <div class="step-intro">We've drafted these for you — edit them to sound like you. The preview on the right updates as you type.</div>
+          <div class="vars-note">
+            Personalize with <code>{{FIRST_NAME}}</code> (your lead's first name) and
+            <code>[Link text](https://your-url.com)</code> for clickable buttons.
+          </div>
+          <div id="respList"></div>
+          <button class="add-resp" id="addResp" type="button">+ Add another response</button>
+        </div>
+
+        <!-- STEP 4: REVIEW -->
+        <div class="step" data-step="4">
+          <div class="step-label">Step 4 of 4</div>
+          <div class="step-heading">Review &amp; activate</div>
+          <div class="step-intro">Here's what will go live in your Google Workspace. You can go back and adjust anything.</div>
+          <div class="success-steps" id="reviewSummary" style="max-width:none; margin-bottom: 4px;"></div>
+        </div>
+
+        <!-- SUCCESS -->
+        <div class="success" id="success">
+          <div class="success-check"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          <h3>Your responder is ready to go live</h3>
+          <p id="successMsg">Two quick steps and Speed to Lead runs inside your own Google Workspace — sending from your address, free.</p>
+          <ul class="success-steps" id="successSteps">
+            <li><strong>Step 1.</strong> Open your copy of the Speed to Lead sheet (button below) and save it to your Google Drive.</li>
+            <li><strong>Step 2.</strong> In that sheet, click <em>Auto Responder → ⚡ Activate from Setup Code</em>, paste the code below, and approve once.</li>
+          </ul>
+          <div class="field" style="max-width:460px;margin:0 auto 18px;">
+            <label>Your Setup Code <span class="hint">paste this into the sheet</span></label>
+            <textarea id="setupCode" readonly style="min-height:70px;font-size:11.5px;"></textarea>
+            <button class="btn" id="copyCode" type="button" style="margin-top:8px;">Copy code</button>
+          </div>
+          <a class="btn btn-primary" id="sheetLink" href="#" target="_blank" style="margin-left:0; display:inline-block; text-decoration:none;">Open your Speed to Lead sheet →</a>
+        </div>
+
+        <!-- WIZARD NAV -->
+        <div class="wizard-nav" id="wizardNav">
+          <button class="btn" id="backBtn" type="button" style="visibility:hidden;">Back</button>
+          <button class="btn btn-primary" id="nextBtn" type="button" disabled>Continue</button>
+        </div>
+      </div>
+
+      <!-- LIVE PREVIEW -->
+      <div class="preview">
+        <div class="preview-label">Live preview — what your lead receives</div>
+        <div class="mail">
+          <div class="mail-bar"><span class="mail-dot"></span><span class="mail-dot"></span><span class="mail-dot"></span></div>
+          <div class="mail-head">
+            <div class="mail-from" id="pvFrom">Your Business</div>
+            <div class="mail-to" id="pvTo">to your lead</div>
+          </div>
+          <div class="mail-subj" id="pvSubj">Your subject line appears here</div>
+          <div class="mail-body" id="pvBody">Your response copy appears here as you write it.</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-copy">© 2026 Beacon Solutions</span>
+      <ul class="footer-links">
+        <li><a href="offerings.html">Offerings</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="about.html#contact">Contact</a></li>
+      </ul>
+      <ul class="footer-links">
+        <li><a href="https://www.instagram.com/beacon_business_solutions/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        <li><a href="https://x.com/BeaconSolution5" target="_blank" rel="noopener noreferrer">X</a></li>
+        <li><a href="https://www.tiktok.com/@beacon_solutions" target="_blank" rel="noopener noreferrer">TikTok</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    // ============================================================
+    // CONFIG — the Beacon master template sheet's "make a copy" URL,
+    // e.g. 'https://docs.google.com/spreadsheets/d/FILE_ID/copy'.
+    // Until set, the page still generates the Setup Code (demo-safe).
+    // ============================================================
+    var TEMPLATE_SHEET_COPY_URL = '';
+
+    // ------------------------------------------------------------
+    // Template starter copy. Mirrors TEMPLATE_CONFIGS in the GAS.
+    // {{SENDER_NAME}} is swapped for the business's sender name.
+    // ------------------------------------------------------------
+    var TEMPLATES = {
+      'contact-form': {
+        title: 'Contact form / website inquiry',
+        desc: 'Someone fills out your site\'s contact form.',
+        triggers: [{
+          label: 'new-contact-form',
+          subject: 'Thanks for reaching out — we\'ll be in touch within one business day',
+          body: 'Hi {{FIRST_NAME}},\n\nWe received your message and will follow up within one business day.\n\nIn the meantime, feel free to learn more:\n[Visit Our Website](https://your-website.com)\n\nThanks,\n{{SENDER_NAME}}'
+        }]
+      },
+      'platform-notification': {
+        title: 'Platform notification',
+        desc: 'AppFolio, Calendly, Jobber, QuickBooks, and similar.',
+        triggers: [{
+          label: 'platform-notification',
+          subject: 'We received your request — we\'ll follow up within 24 hours',
+          body: 'Hi {{FIRST_NAME}},\n\nYour request has been received. Our team will follow up within 24 hours.\n\nFor urgent matters:\n[Contact Us](https://your-website.com/contact)\n\nThank you,\n{{SENDER_NAME}}'
+        }]
+      },
+      'job-application': {
+        title: 'Job application',
+        desc: 'A candidate applies through a job board.',
+        triggers: [{
+          label: 'job-application',
+          subject: 'We received your application',
+          body: 'Hi {{FIRST_NAME}},\n\nThank you for applying. We review every application carefully.\n\nIf we\'d like to move forward, we\'ll be in touch within five business days.\n\nBest regards,\n{{SENDER_NAME}}'
+        }]
+      },
+      'subscriber-welcome': {
+        title: 'New subscriber',
+        desc: 'Someone joins your newsletter or list.',
+        triggers: [{
+          label: 'new-subscriber',
+          subject: 'Welcome — here\'s where to start',
+          body: 'Hi {{FIRST_NAME}},\n\nReally glad you\'re here.\n\nMost people start with this:\n[Read the first issue](https://your-welcome-link.com)\n\nReply anytime — I read every message.\n\n— {{SENDER_NAME}}'
+        }]
+      },
+      'referral-thankyou': {
+        title: 'Referral thank-you',
+        desc: 'A partner or client sends you a referral.',
+        triggers: [{
+          label: 'referral-received',
+          subject: 'Thank you for the referral',
+          body: 'Hi {{FIRST_NAME}},\n\nThank you so much for the referral — we truly appreciate your trust.\n\nWe\'ll reach out to your contact within 24 hours and keep you posted on next steps.\n\nWarm regards,\n{{SENDER_NAME}}'
+        }]
+      }
+    };
+
+    // ------------------------------------------------------------
+    // State
+    // ------------------------------------------------------------
+    var state = { step: 1, templateType: null, responses: [] };
+    var TOTAL_STEPS = 4;
+
+    var $ = function (id) { return document.getElementById(id); };
+    var dots = document.querySelectorAll('.step-dot');
+    var steps = document.querySelectorAll('.step');
+
+    // ------------------------------------------------------------
+    // Step 1 — render tiles
+    // ------------------------------------------------------------
+    var tilesEl = $('tiles');
+    Object.keys(TEMPLATES).forEach(function (key) {
+      var t = TEMPLATES[key];
+      var b = document.createElement('button');
+      b.className = 'tile';
+      b.type = 'button';
+      b.dataset.key = key;
+      b.innerHTML = '<div class="tile-title">' + t.title + '</div><div class="tile-desc">' + t.desc + '</div>';
+      b.addEventListener('click', function () {
+        state.templateType = key;
+        document.querySelectorAll('.tile').forEach(function (x) { x.classList.remove('selected'); });
+        b.classList.add('selected');
+        // Seed responses from the chosen template (deep copy)
+        state.responses = TEMPLATES[key].triggers.map(function (tr) {
+          return { label: tr.label, subject: tr.subject, body: tr.body };
+        });
+        $('nextBtn').disabled = false;
+      });
+      tilesEl.appendChild(b);
+    });
+
+    // ------------------------------------------------------------
+    // Helpers
+    // ------------------------------------------------------------
+    function senderName() { return ($('senderName').value || $('businessName').value || 'Your Business').trim(); }
+    function fill(str) { return (str || '').replace(/\{\{SENDER_NAME\}\}/g, senderName()); }
+    function isEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+
+    // Render a tiny HTML preview of markdown-ish body (links + line breaks)
+    function bodyToHtml(text) {
+      var esc = (text || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      esc = esc.replace(/\[([^\]]+)\]\((https?:\/\/[^\)\s]+)\)/g, '<a href="$2">$1</a>');
+      return esc.replace(/\{\{FIRST_NAME\}\}/g, 'Jordan');
+    }
+
+    // ------------------------------------------------------------
+    // Step 3 — render editable response blocks
+    // ------------------------------------------------------------
+    function renderResponses() {
+      var list = $('respList');
+      list.innerHTML = '';
+      state.responses.forEach(function (r, i) {
+        var block = document.createElement('div');
+        block.className = 'resp-block';
+        block.innerHTML =
+          '<div class="resp-head"><span class="resp-head-title">Response ' + (i + 1) + '</span>' +
+          (state.responses.length > 1 ? '<button class="resp-remove" type="button" data-i="' + i + '">Remove</button>' : '') +
+          '</div>' +
+          '<div class="field"><label>Gmail label <span class="hint">tag that triggers this reply</span></label>' +
+          '<input type="text" data-f="label" data-i="' + i + '" value="' + r.label.replace(/"/g, '&quot;') + '" /></div>' +
+          '<div class="field"><label>Subject line</label>' +
+          '<input type="text" data-f="subject" data-i="' + i + '" value="' + fill(r.subject).replace(/"/g, '&quot;') + '" /></div>' +
+          '<div class="field"><label>Message</label>' +
+          '<textarea data-f="body" data-i="' + i + '">' + fill(r.body) + '</textarea></div>';
+        list.appendChild(block);
+      });
+
+      list.querySelectorAll('[data-f]').forEach(function (el) {
+        el.addEventListener('input', function () {
+          var i = +el.dataset.i, f = el.dataset.f;
+          state.responses[i][f] = el.value;
+          updatePreview();
+        });
+      });
+      list.querySelectorAll('.resp-remove').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.responses.splice(+btn.dataset.i, 1);
+          renderResponses(); updatePreview();
+        });
+      });
+    }
+
+    $('addResp').addEventListener('click', function () {
+      state.responses.push({ label: '', subject: '', body: 'Hi {{FIRST_NAME}},\n\n\n\n' + senderName() });
+      renderResponses();
+    });
+
+    // ------------------------------------------------------------
+    // Live preview
+    // ------------------------------------------------------------
+    function updatePreview() {
+      var r = state.responses[0] || { subject: '', body: '' };
+      $('pvFrom').textContent = senderName();
+      $('pvTo').textContent = 'to ' + ($('staffEmail').value ? 'your lead' : 'your lead');
+      $('pvSubj').textContent = fill(r.subject) || 'Your subject line appears here';
+      $('pvBody').innerHTML = bodyToHtml(fill(r.body)) || 'Your response copy appears here as you write it.';
+    }
+
+    ['businessName', 'staffEmail', 'senderName'].forEach(function (id) {
+      $(id).addEventListener('input', updatePreview);
+    });
+
+    // ------------------------------------------------------------
+    // Step 4 — review summary
+    // ------------------------------------------------------------
+    function renderReview() {
+      var t = TEMPLATES[state.templateType];
+      var html =
+        '<li style="margin-bottom:12px;list-style:none;margin-left:0;"><strong>Responding to:</strong> ' + t.title + '</li>' +
+        '<li style="margin-bottom:12px;list-style:none;margin-left:0;"><strong>From:</strong> ' + senderName() + ' &lt;' + ($('staffEmail').value || '—') + '&gt;</li>' +
+        '<li style="list-style:none;margin-left:0;"><strong>' + state.responses.length + ' response' + (state.responses.length > 1 ? 's' : '') + ':</strong> ' +
+        state.responses.map(function (r) { return r.label || '(unnamed)'; }).join(', ') + '</li>';
+      $('reviewSummary').innerHTML = html;
+    }
+
+    // ------------------------------------------------------------
+    // Validation per step
+    // ------------------------------------------------------------
+    function validateStep(n) {
+      if (n === 1) return !!state.templateType;
+      if (n === 2) {
+        var ok = true;
+        function check(wrapId, valid) {
+          var w = $(wrapId); if (valid) w.classList.remove('field-err'); else { w.classList.add('field-err'); ok = false; }
+        }
+        check('f-business', $('businessName').value.trim().length > 0);
+        check('f-email', isEmail($('staffEmail').value.trim()));
+        check('f-sender', $('senderName').value.trim().length > 0);
+        return ok;
+      }
+      if (n === 3) {
+        return state.responses.length > 0 && state.responses.every(function (r) {
+          return r.label.trim() && r.subject.trim() && r.body.trim();
+        });
+      }
+      return true;
+    }
+
+    // ------------------------------------------------------------
+    // Step navigation
+    // ------------------------------------------------------------
+    function showStep(n) {
+      state.step = n;
+      steps.forEach(function (s) { s.classList.toggle('active', +s.dataset.step === n); });
+      dots.forEach(function (d, i) {
+        d.classList.toggle('active', i === n - 1);
+        d.classList.toggle('done', i < n - 1);
+      });
+      $('backBtn').style.visibility = n === 1 ? 'hidden' : 'visible';
+      $('nextBtn').textContent = n === TOTAL_STEPS ? 'Activate' : 'Continue';
+      $('nextBtn').disabled = !validateStep(n);
+
+      if (n === 3) renderResponses();
+      if (n === 4) renderReview();
+      updatePreview();
+    }
+
+    $('backBtn').addEventListener('click', function () { if (state.step > 1) showStep(state.step - 1); });
+
+    $('nextBtn').addEventListener('click', function () {
+      if (!validateStep(state.step)) { showStep(state.step); return; }
+      if (state.step < TOTAL_STEPS) { showStep(state.step + 1); return; }
+      submit();
+    });
+
+    // Re-check validation live on step 2 & 3 inputs
+    document.addEventListener('input', function () {
+      if (state.step === 2 || state.step === 3) $('nextBtn').disabled = !validateStep(state.step);
+    });
+
+    // ------------------------------------------------------------
+    // Submit — package the user's answers into a Setup Code (base64
+    // JSON). They paste it into their own copy of the template sheet,
+    // so the responder runs inside their account, sending from their
+    // address. No server, no CORS, nothing to keep online.
+    // ------------------------------------------------------------
+    function submit() {
+      var payload = {
+        templateType: state.templateType,
+        staffEmail: $('staffEmail').value.trim(),
+        senderName: senderName(),
+        businessName: $('businessName').value.trim(),
+        cooldown: 15,
+        frequency: 5,
+        triggers: state.responses.map(function (r) {
+          return { label: r.label.trim(), subject: r.subject.trim(), body: r.body.trim() };
+        })
+      };
+      var code = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+      showSuccess(code);
+    }
+
+    function showSuccess(code) {
+      steps.forEach(function (s) { s.classList.remove('active'); });
+      $('wizardNav').style.display = 'none';
+      $('stepsBar').style.display = 'none';
+      $('success').classList.add('show');
+
+      $('setupCode').value = code;
+      $('sheetLink').href = TEMPLATE_SHEET_COPY_URL || '#';
+      if (!TEMPLATE_SHEET_COPY_URL) {
+        $('sheetLink').textContent = 'Template link coming soon';
+      }
+    }
+
+    $('copyCode').addEventListener('click', function () {
+      var ta = $('setupCode');
+      ta.select(); ta.setSelectionRange(0, 99999);
+      if (navigator.clipboard) { navigator.clipboard.writeText(ta.value); }
+      else { document.execCommand('copy'); }
+      var btn = this; btn.textContent = 'Copied ✓';
+      setTimeout(function () { btn.textContent = 'Copy code'; }, 1800);
+    });
+
+    // init
+    showStep(1);
+  })();
+  </script>
+</body>
+</html>
