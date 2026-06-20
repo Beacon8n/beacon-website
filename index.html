@@ -88,9 +88,6 @@
     .hero-top { text-align: center; margin-bottom: 24px; max-width: 600px; }
     .hero-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(26px, 3.2vw, 42px); font-weight: 600; letter-spacing: -1.2px; line-height: 1.15; color: var(--accent); margin-bottom: 12px; }
     .hero-title-light { font-weight: 400; color: rgba(27, 43, 107, 0.55); }
-    .hero-cursor { display: inline-block; margin-left: 2px; color: var(--accent); animation: heroBlink 1.15s step-end infinite; transition: opacity 0.4s ease; }
-    .hero-cursor.done { animation: none; opacity: 0; }
-    @keyframes heroBlink { from, to { opacity: 1; } 50% { opacity: 0; } }
     .hero-sub { font-size: 15px; color: var(--mid); line-height: 1.65; }
 
     /* ── CHAT WINDOW ── */
@@ -420,7 +417,7 @@
   <main>
     <section class="hero" id="chat">
       <div class="hero-top">
-        <h1 class="hero-title" id="heroTitle"><span id="heroTitlePart1"></span><span id="heroTitlePart2" class="hero-title-light"></span><span class="hero-cursor" id="heroCursor">|</span></h1>
+        <h1 class="hero-title">We want to help, <span class="hero-title-light">let us know how we can.</span></h1>
         <p class="hero-sub">Get answers with Beacon Assistant. Ask us how we can benefit your business.</p>
       </div>
 
@@ -791,42 +788,6 @@
       targets.forEach(t => io.observe(t));
     })();
 
-    // ── HERO TYPING EFFECT ──
-    (function() {
-      const part1El = document.getElementById('heroTitlePart1');
-      const part2El = document.getElementById('heroTitlePart2');
-      const cursorEl = document.getElementById('heroCursor');
-      const part1 = 'We want to help, ';
-      const part2 = 'let us know how we can.';
-
-      function typeInto(target, text, onDone) {
-        let i = 0;
-        function step() {
-          if (i < text.length) {
-            const ch = text.charAt(i);
-            target.textContent += ch;
-            i++;
-            let delay = 26 + Math.random() * Math.random() * 95;
-            if (ch === ' ') delay += 35 + Math.random() * 45;
-            if (',.!?'.includes(ch)) delay += 260 + Math.random() * 120;
-            if (Math.random() < 0.06) delay += 180 + Math.random() * 220;
-            setTimeout(step, delay);
-          } else if (onDone) {
-            onDone();
-          }
-        }
-        step();
-      }
-
-      typeInto(part1El, part1, () => {
-        setTimeout(() => {
-          typeInto(part2El, part2, () => {
-            setTimeout(() => cursorEl.classList.add('done'), 3200);
-          });
-        }, 400);
-      });
-    })();
-
     // ── CHAT ──
     const input = document.getElementById('chatInput');
     const sendBtn = document.getElementById('sendBtn');
@@ -834,69 +795,6 @@
     let chatHistory = [];
     let chatStarted = false;
     let captureShown = false;
-
-    // ── CYCLING CHAT PLACEHOLDER ──
-    (function() {
-      const examples = [
-        'Ask a question about Beacon…',
-        'What does Beacon do?',
-        'Can you automate my workflows?',
-        'How do I get started?',
-        "What's the cost?"
-      ];
-      let exIndex = 0;
-      let paused = false;
-      input.addEventListener('focus', () => { paused = true; });
-      input.addEventListener('blur', () => { if (!input.value) paused = false; });
-
-      function waitIfPaused(next) {
-        if (paused || input.value) { setTimeout(() => waitIfPaused(next), 500); return; }
-        next();
-      }
-
-      function typeOut(text, done) {
-        let i = 0;
-        function step() {
-          waitIfPaused(() => {
-            if (i <= text.length) {
-              input.placeholder = text.slice(0, i);
-              i++;
-              setTimeout(step, 35 + Math.random() * 35);
-            } else {
-              setTimeout(done, 1900);
-            }
-          });
-        }
-        step();
-      }
-
-      function eraseIn(text, done) {
-        let i = text.length;
-        function step() {
-          waitIfPaused(() => {
-            if (i >= 0) {
-              input.placeholder = text.slice(0, i);
-              i--;
-              setTimeout(step, 18);
-            } else {
-              setTimeout(done, 350);
-            }
-          });
-        }
-        step();
-      }
-
-      function cycle() {
-        const text = examples[exIndex];
-        typeOut(text, () => {
-          eraseIn(text, () => {
-            exIndex = (exIndex + 1) % examples.length;
-            cycle();
-          });
-        });
-      }
-      cycle();
-    })();
 
     input.addEventListener('input', () => {
       input.style.height = 'auto';
