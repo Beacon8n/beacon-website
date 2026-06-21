@@ -47,8 +47,8 @@
     .audio-btn { display: inline-flex; align-items: center; gap: 8px; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; color: var(--accent); background: var(--accent-r); border: 1px solid var(--border); border-radius: 9px; padding: 9px 16px; cursor: pointer; transition: background 0.15s; margin-bottom: 32px; }
     .audio-btn:hover { background: var(--gold-r); }
     .audio-btn svg { width: 13px; height: 13px; fill: currentColor; flex-shrink: 0; }
-    .article-body p { font-size: 16px; line-height: 1.75; color: var(--text); margin-bottom: 22px; }
-    .article-body strong { font-weight: 600; }
+    .article-body p { font-size: 16px; line-height: 1.75; color: var(--mid); margin-bottom: 22px; }
+    .article-body strong { font-weight: 600; color: var(--text); }
     .article-end-cta { background: var(--accent); border-radius: 18px; padding: 36px 32px; text-align: center; margin: 32px 0 40px; }
     .article-end-cta-title { font-size: 19px; font-weight: 600; color: white; margin-bottom: 14px; letter-spacing: -0.3px; line-height: 1.4; }
     .btn-light { display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 500; color: var(--accent); background: white; border-radius: 9px; padding: 11px 22px; text-decoration: none; transition: opacity 0.15s; }
@@ -157,6 +157,34 @@
   <script>
     let utterance = null;
     let isPlaying = false;
+    const PREFERRED_VOICES = ['Samantha', 'Ava (Premium)', 'Ava', 'Allison (Enhanced)', 'Allison', 'Zoe (Premium)', 'Susan (Enhanced)', 'Susan', 'Nicky (Premium)', 'Google US English', 'Microsoft Aria Online (Natural) - English (United States)', 'Microsoft Jenny Online (Natural) - English (United States)'];
+    function pickWarmVoice() {
+      const voices = speechSynthesis.getVoices();
+      for (const name of PREFERRED_VOICES) {
+        const match = voices.find(v => v.name === name);
+        if (match) return match;
+      }
+      return voices.find(v => v.lang === 'en-US') || voices.find(v => v.lang && v.lang.startsWith('en')) || null;
+    }
+    function speakArticle() {
+      const label = document.getElementById('audioBtnLabel');
+      const icon = document.getElementById('audioPlayIcon');
+      const text = document.querySelector('.article-body').innerText;
+      utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = 1.15;
+      const voice = pickWarmVoice();
+      if (voice) utterance.voice = voice;
+      utterance.onend = () => {
+        isPlaying = false;
+        label.textContent = 'Listen to this article';
+        icon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+      };
+      speechSynthesis.cancel();
+      speechSynthesis.speak(utterance);
+      isPlaying = true;
+      label.textContent = 'Pause';
+      icon.innerHTML = '<rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/>';
+    }
     function toggleAudio() {
       const label = document.getElementById('audioBtnLabel');
       const icon = document.getElementById('audioPlayIcon');
@@ -174,19 +202,11 @@
         icon.innerHTML = '<rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/>';
         return;
       }
-      const text = document.querySelector('.article-body').innerText;
-      utterance = new SpeechSynthesisUtterance(text);
-      utterance.rate = 0.95;
-      utterance.onend = () => {
-        isPlaying = false;
-        label.textContent = 'Listen to this article';
-        icon.innerHTML = '<path d="M8 5v14l11-7z"/>';
-      };
-      speechSynthesis.cancel();
-      speechSynthesis.speak(utterance);
-      isPlaying = true;
-      label.textContent = 'Pause';
-      icon.innerHTML = '<rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/>';
+      if (speechSynthesis.getVoices().length === 0) {
+        speechSynthesis.onvoiceschanged = () => { speechSynthesis.onvoiceschanged = null; speakArticle(); };
+      } else {
+        speakArticle();
+      }
     }
   </script>
 </body>
