@@ -60,7 +60,7 @@
     .about-lead { font-size: 16px; font-weight: 400; color: var(--mid); line-height: 1.75; }
     .about-stats { display: flex; flex-direction: column; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
     .stat-row { background: var(--surface); padding: 24px 28px; }
-    .stat-value { font-size: 36px; font-weight: 600; letter-spacing: -1.5px; color: var(--text); line-height: 1; margin-bottom: 4px; }
+    .stat-value { font-size: 19px; font-weight: 600; letter-spacing: -0.3px; color: var(--text); line-height: 1.3; margin-bottom: 6px; }
     .stat-label { font-size: 13px; font-weight: 400; color: var(--mid); }
 
     /* DIVIDER */
@@ -182,18 +182,18 @@
         <h1 class="about-title">We build the tech that moves your business forward.</h1>
         <p class="about-lead">Beacon is a business consultancy focused on efficiency and growth. We help small and mid-size businesses untangle disconnected systems, streamline how they operate, and build the automation and software, AI included where it genuinely helps, that actually moves the needle. Technology is the toolkit, not the pitch.</p>
       </div>
-      <div class="about-stats">
+      <div class="about-stats reveal-group">
         <div class="stat-row">
-          <div class="stat-value" data-count="10" data-suffix="×">0×</div>
-          <div class="stat-label">Faster delivery than traditional development</div>
+          <div class="stat-value">Built to move fast</div>
+          <div class="stat-label">Engagements are scoped so you see real progress in weeks, not quarters.</div>
         </div>
         <div class="stat-row">
-          <div class="stat-value" data-count="80" data-suffix="%">0%</div>
-          <div class="stat-label">Average reduction in manual workflow time</div>
+          <div class="stat-value">Less manual work</div>
+          <div class="stat-label">Every workflow we build aims to meaningfully cut the repetitive busywork eating your team's time.</div>
         </div>
         <div class="stat-row">
-          <div class="stat-value" data-count="48" data-suffix="h">0h</div>
-          <div class="stat-label">From brief to working prototype</div>
+          <div class="stat-value">Tangible, fast</div>
+          <div class="stat-label">From a first conversation to something you can actually click through, not just a slide deck.</div>
         </div>
       </div>
     </div>
@@ -342,34 +342,6 @@
         });
       }, { threshold: 0.12 });
       targets.forEach(t => io.observe(t));
-    })();
-
-    // ── ANIMATED STAT COUNTERS ──
-    (function() {
-      function animateCount(el) {
-        const target = parseInt(el.dataset.count, 10);
-        const suffix = el.dataset.suffix || '';
-        const duration = 1200;
-        const start = performance.now();
-        function frame(now) {
-          const progress = Math.min((now - start) / duration, 1);
-          const eased = 1 - Math.pow(1 - progress, 3);
-          el.textContent = Math.round(target * eased) + suffix;
-          if (progress < 1) requestAnimationFrame(frame);
-        }
-        requestAnimationFrame(frame);
-      }
-      const statEls = document.querySelectorAll('.stat-value');
-      if (!statEls.length) return;
-      const statIO = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            animateCount(entry.target);
-            statIO.unobserve(entry.target);
-          }
-        });
-      }, { threshold: 0.4 });
-      statEls.forEach(el => statIO.observe(el));
     })();
 
     (function() {
