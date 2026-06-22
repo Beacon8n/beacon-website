@@ -47,33 +47,21 @@
     @media (max-width: 800px) { .page-header-row { grid-template-columns: 1fr; } .page-header-img { display: none; } }
 
     /* OFFERINGS */
-    .offering-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; transition: border-color 0.2s, box-shadow 0.2s; }
-    .offering-card:hover { border-color: var(--border-b); box-shadow: var(--shadow); }
-    .offering-card.featured { background: var(--accent); border-color: var(--accent); }
-    .offering-card.featured .offering-title,
-    .offering-card.featured .offering-num { color: white; }
-    .offering-card.featured .offering-desc { color: rgba(255,255,255,0.6); }
-    .offering-card.featured .offering-tag { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.15); color: rgba(255,255,255,0.7); }
-    .offering-card.featured .offering-icon { background: rgba(255,255,255,0.1); }
-    .offering-card.featured .offering-icon svg { stroke: white; }
-    .offering-icon { width: 30px; height: 30px; background: var(--bg); border-radius: 8px; display: flex; align-items: center; justify-content: center; margin-bottom: 12px; }
-    .offering-icon svg { width: 15px; height: 15px; fill: none; stroke: var(--mid); stroke-width: 1.75; }
-    .offering-num { font-size: 10px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: var(--dim); margin-bottom: 5px; }
-    .offering-title { font-size: 17px; font-weight: 600; letter-spacing: -0.4px; color: var(--text); margin-bottom: 6px; }
-    .offering-desc { font-size: 13.5px; color: var(--mid); line-height: 1.55; margin-bottom: 14px; }
-    .offering-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-    .offering-tag { font-size: 11px; font-weight: 500; color: var(--dim); background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 3px 9px; }
-
-    /* OFFERINGS LIST (compact rows for items 2-6) */
-    .offerings-list { display: flex; flex-direction: column; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin-bottom: 56px; }
-    .offering-row { background: var(--surface); padding: 14px 20px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-    .offering-row-icon { width: 28px; height: 28px; background: var(--bg); border-radius: 7px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .offering-row-icon svg { width: 13px; height: 13px; fill: none; stroke: var(--mid); stroke-width: 1.75; }
-    .offering-row-body { flex: 1; min-width: 220px; }
-    .offering-row-title { font-size: 14px; font-weight: 600; color: var(--text); letter-spacing: -0.2px; margin-bottom: 2px; }
-    .offering-row-desc { font-size: 12.5px; color: var(--mid); line-height: 1.45; }
-    .offering-row-tags { display: flex; gap: 5px; flex-shrink: 0; }
-    .offering-row-tag { font-size: 10.5px; font-weight: 500; color: var(--dim); background: var(--bg); border: 1px solid var(--border); border-radius: 5px; padding: 2px 7px; white-space: nowrap; }
+    /* OFFERINGS LIST (unified navy accordion, all items) */
+    .offerings-list { display: flex; flex-direction: column; gap: 1px; background: rgba(255,255,255,0.12); border: 1px solid var(--accent); border-radius: 14px; overflow: hidden; margin-bottom: 56px; }
+    .offering-row { background: var(--accent); }
+    .offering-row-header { width: 100%; background: none; border: none; padding: 13px 20px; display: flex; align-items: center; gap: 14px; cursor: pointer; font-family: inherit; text-align: left; transition: background 0.15s; }
+    .offering-row-header:hover { background: rgba(255,255,255,0.05); }
+    .offering-row-icon { width: 28px; height: 28px; background: rgba(255,255,255,0.1); border-radius: 7px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .offering-row-icon svg { width: 13px; height: 13px; fill: none; stroke: white; stroke-width: 1.75; }
+    .offering-row-title { font-size: 14px; font-weight: 600; color: white; letter-spacing: -0.2px; flex: 1; }
+    .offering-row-chevron { width: 11px; height: 11px; stroke: rgba(255,255,255,0.6); fill: none; stroke-width: 2; flex-shrink: 0; transition: transform 0.25s ease; }
+    .offering-row.open .offering-row-chevron { transform: rotate(180deg); }
+    .offering-row-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; padding: 0 20px; }
+    .offering-row.open .offering-row-content { max-height: 280px; }
+    .offering-row-desc { font-size: 12.5px; color: rgba(255,255,255,0.65); line-height: 1.45; padding-bottom: 14px; padding-left: 42px; }
+    .offering-row-tags { display: flex; gap: 5px; flex-wrap: wrap; padding-bottom: 14px; padding-left: 42px; }
+    .offering-row-tag { font-size: 10.5px; font-weight: 500; color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.15); border-radius: 5px; padding: 2px 7px; white-space: nowrap; }
 
     /* PRODUCTS SECTION */
     .section-divider { height: 1px; background: var(--border); margin-bottom: 56px; }
@@ -126,7 +114,6 @@
     .footer-links a:hover { color: var(--mid); }
     @media (max-width: 768px) {
       .dual-section { grid-template-columns: 1fr; gap: 56px; }
-      .offering-row-tags { display: none; }
       .nav-cta { display: none; }
     }
   </style>
@@ -177,73 +164,91 @@
       <img src="workflow-diagram.png" alt="Example workflow automation diagram" class="page-header-img" />
     </div>
 
-    <div class="offering-card featured reveal" style="margin-bottom: 12px;">
-      <div class="offering-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
-      <div class="offering-num">Core offering</div>
-      <div class="offering-title">Workflow Automation & Custom Systems</div>
-      <div class="offering-desc">We build automated workflows that take over your most time-consuming, repetitive processes. Some of that is AI-powered, a lot of it is just well-built automation that doesn't need to be fancy to work. From data extraction and document handling to customer communication and performance reporting, if your team does it manually and on a schedule, we can automate it.</div>
-      <div class="offering-tags">
-        <span class="offering-tag">Workflow Automation</span>
-        <span class="offering-tag">Process Design</span>
-        <span class="offering-tag">System Integration</span>
-        <span class="offering-tag">AI Agents</span>
-      </div>
-    </div>
-
     <div class="offerings-list reveal-group">
       <div class="offering-row">
-        <div class="offering-row-icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
-        <div class="offering-row-body">
+        <button class="offering-row-header" onclick="toggleOffering(this)">
+          <div class="offering-row-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+          <div class="offering-row-title">Workflow Automation & Custom Systems</div>
+          <svg class="offering-row-chevron" viewBox="0 0 12 12"><path d="M3 4.5l3 3 3-3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="offering-row-content">
+          <div class="offering-row-desc">We build automated workflows that take over your most time-consuming, repetitive processes. Some of that is AI-powered, a lot of it is just well-built automation that doesn't need to be fancy to work. From data extraction and document handling to customer communication and performance reporting, if your team does it manually and on a schedule, we can automate it.</div>
+          <div class="offering-row-tags">
+            <span class="offering-row-tag">Workflow Automation</span>
+            <span class="offering-row-tag">Process Design</span>
+            <span class="offering-row-tag">System Integration</span>
+            <span class="offering-row-tag">AI Agents</span>
+          </div>
+        </div>
+      </div>
+      <div class="offering-row">
+        <button class="offering-row-header" onclick="toggleOffering(this)">
+          <div class="offering-row-icon"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
           <div class="offering-row-title">Custom Software Development</div>
+          <svg class="offering-row-chevron" viewBox="0 0 12 12"><path d="M3 4.5l3 3 3-3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="offering-row-content">
           <div class="offering-row-desc">Production-quality applications built to your exact specs, web apps, internal tools, client portals, APIs, that integrate cleanly with what you already use.</div>
-        </div>
-        <div class="offering-row-tags">
-          <span class="offering-row-tag">Web Apps</span>
-          <span class="offering-row-tag">APIs</span>
+          <div class="offering-row-tags">
+            <span class="offering-row-tag">Web Apps</span>
+            <span class="offering-row-tag">APIs</span>
+          </div>
         </div>
       </div>
       <div class="offering-row">
-        <div class="offering-row-icon"><svg viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></div>
-        <div class="offering-row-body">
+        <button class="offering-row-header" onclick="toggleOffering(this)">
+          <div class="offering-row-icon"><svg viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></div>
           <div class="offering-row-title">System Integrations</div>
+          <svg class="offering-row-chevron" viewBox="0 0 12 12"><path d="M3 4.5l3 3 3-3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="offering-row-content">
           <div class="offering-row-desc">We connect your CRM, finance software, communication platforms, and operational systems so data flows cleanly, no more manual syncing.</div>
-        </div>
-        <div class="offering-row-tags">
-          <span class="offering-row-tag">API Connections</span>
-          <span class="offering-row-tag">Data Sync</span>
+          <div class="offering-row-tags">
+            <span class="offering-row-tag">API Connections</span>
+            <span class="offering-row-tag">Data Sync</span>
+          </div>
         </div>
       </div>
       <div class="offering-row">
-        <div class="offering-row-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
-        <div class="offering-row-body">
+        <button class="offering-row-header" onclick="toggleOffering(this)">
+          <div class="offering-row-icon"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
           <div class="offering-row-title">Tech Strategy & Roadmapping</div>
+          <svg class="offering-row-chevron" viewBox="0 0 12 12"><path d="M3 4.5l3 3 3-3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="offering-row-content">
           <div class="offering-row-desc">We audit your current stack and hand you a clear, prioritized roadmap, with honest guidance on what's worth building and what isn't.</div>
-        </div>
-        <div class="offering-row-tags">
-          <span class="offering-row-tag">Stack Audit</span>
-          <span class="offering-row-tag">Roadmap</span>
+          <div class="offering-row-tags">
+            <span class="offering-row-tag">Stack Audit</span>
+            <span class="offering-row-tag">Roadmap</span>
+          </div>
         </div>
       </div>
       <div class="offering-row">
-        <div class="offering-row-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
-        <div class="offering-row-body">
+        <button class="offering-row-header" onclick="toggleOffering(this)">
+          <div class="offering-row-icon"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></div>
           <div class="offering-row-title">Markdown & Documentation Systems</div>
+          <svg class="offering-row-chevron" viewBox="0 0 12 12"><path d="M3 4.5l3 3 3-3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="offering-row-content">
           <div class="offering-row-desc">Structured documentation systems that keep your team aligned and your processes captured, with smart linking and search.</div>
-        </div>
-        <div class="offering-row-tags">
-          <span class="offering-row-tag">Knowledge Bases</span>
-          <span class="offering-row-tag">Process Docs</span>
+          <div class="offering-row-tags">
+            <span class="offering-row-tag">Knowledge Bases</span>
+            <span class="offering-row-tag">Process Docs</span>
+          </div>
         </div>
       </div>
       <div class="offering-row">
-        <div class="offering-row-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg></div>
-        <div class="offering-row-body">
+        <button class="offering-row-header" onclick="toggleOffering(this)">
+          <div class="offering-row-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg></div>
           <div class="offering-row-title">Ongoing Support & Retainers</div>
+          <svg class="offering-row-chevron" viewBox="0 0 12 12"><path d="M3 4.5l3 3 3-3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="offering-row-content">
           <div class="offering-row-desc">Monthly retainers give you a dedicated Beacon team for new features, performance monitoring, and continuous improvement.</div>
-        </div>
-        <div class="offering-row-tags">
-          <span class="offering-row-tag">Monthly Retainer</span>
-          <span class="offering-row-tag">Monitoring</span>
+          <div class="offering-row-tags">
+            <span class="offering-row-tag">Monthly Retainer</span>
+            <span class="offering-row-tag">Monitoring</span>
+          </div>
         </div>
       </div>
     </div>
@@ -332,6 +337,10 @@
   </footer>
 
   <script>
+    function toggleOffering(btn) {
+      btn.closest('.offering-row').classList.toggle('open');
+    }
+
     (function() {
       const targets = document.querySelectorAll('.reveal, .reveal-group');
       if (!targets.length) return;
