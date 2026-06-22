@@ -43,7 +43,7 @@
     .page-title { font-size: clamp(32px, 4vw, 52px); font-weight: 600; letter-spacing: -1.5px; line-height: 1.1; color: var(--heading); margin-bottom: 16px; }
     .page-sub { font-size: 16px; color: var(--mid); line-height: 1.65; max-width: 560px; }
     .page-header-row { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center; margin-bottom: 64px; }
-    .page-header-img { width: 100%; height: auto; display: block; margin-top: 40px; }
+    .page-header-img { width: 100%; height: auto; display: block; }
     @media (max-width: 800px) { .page-header-row { grid-template-columns: 1fr; } .page-header-img { display: none; } }
 
     /* OFFERINGS */
@@ -170,12 +170,10 @@
   </nav>
 
   <main>
+    <div class="page-tag">Offerings</div>
+    <h1 class="page-title">What Beacon builds.</h1>
     <div class="page-header-row">
-      <div>
-        <div class="page-tag">Offerings</div>
-        <h1 class="page-title">What Beacon builds.</h1>
-        <p class="page-sub">Picture the report that builds itself, the customer data that syncs without anyone touching it, the bottleneck that just disappears. That's what we build: smart automation and custom software, AI where it genuinely helps, shaped around exactly how your business runs. Ready-made tools you can deploy this week, or something built from scratch just for you, either way, you'll walk away seeing what's actually possible next.</p>
-      </div>
+      <p class="page-sub">Picture the report that builds itself, the customer data that syncs without anyone touching it, the bottleneck that just disappears. That's what we build: smart automation and custom software, AI where it genuinely helps, shaped around exactly how your business runs. Ready-made tools you can deploy this week, or something built from scratch just for you, either way, you'll walk away seeing what's actually possible next.</p>
       <img src="workflow-diagram.png" alt="Example workflow automation diagram" class="page-header-img" />
     </div>
 
