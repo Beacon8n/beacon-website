@@ -42,8 +42,8 @@
     .page-tag { font-size: 11px; font-weight: 500; letter-spacing: 0.8px; text-transform: uppercase; color: var(--dim); margin-bottom: 16px; }
     .page-title { font-size: clamp(32px, 4vw, 52px); font-weight: 600; letter-spacing: -1.5px; line-height: 1.1; color: var(--heading); margin-bottom: 16px; }
     .page-sub { font-size: 16px; color: var(--mid); line-height: 1.65; max-width: 560px; }
-    .page-header-row { display: grid; grid-template-columns: 1.5fr 0.8fr; gap: 32px; align-items: center; margin-bottom: 28px; }
-    .page-header-img { width: 100%; height: auto; display: block; }
+    .page-header-row { display: grid; grid-template-columns: 1.5fr 0.8fr; gap: 32px; align-items: stretch; margin-bottom: 28px; }
+    .page-header-img { width: 100%; height: 100%; object-fit: contain; display: block; }
     @media (max-width: 800px) { .page-header-row { grid-template-columns: 1fr; } .page-header-img { display: none; } }
 
     /* OFFERINGS */
@@ -158,9 +158,11 @@
 
   <main>
     <div class="page-tag">Offerings</div>
-    <h1 class="page-title">What Beacon builds.</h1>
     <div class="page-header-row">
-      <p class="page-sub">Picture the report that builds itself, the customer data that syncs without anyone touching it, the bottleneck that just disappears. That's what we build: smart automation and custom software, AI where it genuinely helps, shaped around exactly how your business runs. Ready-made tools you can deploy this week, or something built from scratch just for you, either way, you'll walk away seeing what's actually possible next.</p>
+      <div>
+        <h1 class="page-title">What Beacon builds.</h1>
+        <p class="page-sub">Picture the report that builds itself, the customer data that syncs without anyone touching it, the bottleneck that just disappears. That's what we build: smart automation and custom software, AI where it genuinely helps, shaped around exactly how your business runs. Ready-made tools you can deploy this week, or something built from scratch just for you, either way, you'll walk away seeing what's actually possible next.</p>
+      </div>
       <img src="workflow-diagram.png" alt="Example workflow automation diagram" class="page-header-img" />
     </div>
 
