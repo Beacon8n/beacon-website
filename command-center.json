@@ -1,0 +1,43 @@
+{
+  "tools": [
+    {
+      "id": "speedtolead",
+      "type": "production",
+      "stage": "shipped",
+      "title": "Speed to Lead",
+      "who": "service businesses",
+      "problem": "Leads go cold because nobody replies fast enough. First responder usually wins the job.",
+      "workaround": "Owner manually checks inbox between jobs; replies hours later, often forgets.",
+      "success": "Auto-reply within 5 minutes, zero missed leads.",
+      "notes": "GAS autoresponder + Setup Code delivery. Live via beacon-website. Template-copy model.",
+      "created": 1750000000000
+    }
+  ],
+  "inspo": [
+    {
+      "id": "calcom",
+      "name": "Cal.com",
+      "url": "https://github.com/calcom/cal.com",
+      "stars": "32k",
+      "language": "TypeScript",
+      "license": "AGPL-3.0",
+      "what": "Open-source scheduling & booking platform — a self-hostable Calendly alternative.",
+      "fit": "White-label booking for service businesses; self-host to dodge per-seat SaaS fees.",
+      "theme": "Scheduling",
+      "created": 1750000000000
+    }
+  ],
+  "issues": [
+    {
+      "id": "stl-doublesend",
+      "title": "Auto-reply occasionally double-sends on fast threaded replies",
+      "tool": "Speed to Lead",
+      "severity": "medium",
+      "status": "investigating",
+      "detail": "When a lead replies twice inside the dedup window, the SENT_LOG check sometimes lets a second auto-reply through. Watching frequency before tightening the LockService window.",
+      "reporter": "Internal monitoring",
+      "created": 1750000000000,
+      "updated": 1750000000000
+    }
+  ]
+}
