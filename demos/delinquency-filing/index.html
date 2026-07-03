@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delinquency Filing Automation — Beacon Solutions Demo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <img src="assets/beacon-logo.png" alt="Beacon Solutions" class="logo">
+  <span class="header-tag">Interactive Demo</span>
+</header>
+
+<main class="stage">
+
+  <!-- LEFT: sample data (display only, populated by the workflow) -->
+  <div class="col col-left" id="colLeft">
+    <div class="data-placeholder" id="dataPlaceholder">
+      <svg class="export-icon" viewBox="0 0 24 24" fill="none">
+        <rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M3 9h18M8 4v16" stroke="currentColor" stroke-width="1.6"/>
+      </svg>
+      <span class="placeholder-title">This month's delinquency export</span>
+      <span class="placeholder-sub">Sitting in the property manager's inbox, unfiled</span>
+    </div>
+  </div>
+
+  <!-- MIDDLE: play control + engine -->
+  <div class="col col-middle">
+    <button class="play-btn" id="playBtn">Show Me The Workflow</button>
+    <div class="caption-bubble" id="captionBubble"><span id="captionText"></span></div>
+
+    <div class="engine-wrap">
+      <div class="connector connector-left hidden" id="arrowLeft">
+        <svg class="connector-arrow" viewBox="0 0 90 60" fill="none">
+          <path d="M2 30 C 28 6, 62 6, 86 28" stroke="#1B2B6B" stroke-width="3" stroke-dasharray="7 9" stroke-linecap="round"/>
+          <path d="M86 28 L 76 21 M86 28 L 75 34" stroke="#1B2B6B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle r="3.5" fill="#E5A823"><animateMotion dur="1.3s" repeatCount="indefinite" path="M2 30 C 28 6, 62 6, 86 28"/></circle>
+          <circle r="3.5" fill="#E5A823"><animateMotion dur="1.3s" begin="0.65s" repeatCount="indefinite" path="M2 30 C 28 6, 62 6, 86 28"/></circle>
+        </svg>
+        <p class="connector-blurb">Matches every tenant to the right legal fields — automatically</p>
+      </div>
+
+      <div class="drop-zone" id="dropZone">
+        <div class="drop-idle" id="dropIdle">
+          <img src="assets/beacon-logo.png" alt="" class="drop-logo">
+          <div class="drop-label">Beacon Filing Engine</div>
+        </div>
+        <div class="drop-loading hidden" id="dropLoading">
+          <div class="loading-spinner"></div>
+          <div class="loading-title">Mapping fields onto DC 100a…</div>
+          <ul class="field-feed" id="fieldFeed"></ul>
+        </div>
+      </div>
+
+      <div class="connector connector-right hidden" id="arrowRight">
+        <svg class="connector-arrow" viewBox="0 0 90 60" fill="none">
+          <path d="M2 28 C 26 6, 60 6, 86 30" stroke="#1B2B6B" stroke-width="3" stroke-dasharray="7 9" stroke-linecap="round"/>
+          <path d="M86 30 L 78 22 M86 30 L 74 27" stroke="#1B2B6B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle r="3.5" fill="#E5A823"><animateMotion dur="1.3s" repeatCount="indefinite" path="M2 28 C 26 6, 60 6, 86 30"/></circle>
+          <circle r="3.5" fill="#E5A823"><animateMotion dur="1.3s" begin="0.65s" repeatCount="indefinite" path="M2 28 C 26 6, 60 6, 86 30"/></circle>
+        </svg>
+        <p class="connector-blurb">Hands back a signature-ready notice for every tenant</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: fanned output -->
+  <div class="col col-right" id="colRight">
+    <div class="output-placeholder" id="outputPlaceholder">Filed notices will appear here</div>
+    <div class="thumb-fan hidden" id="thumbFan"></div>
+  </div>
+
+</main>
+
+<div class="customize-cta hidden" id="customizeCta">
+  <a class="btn-customize" href="mailto:hello@beaconsolutions.io?subject=Customize%20this%20for%20my%20business">
+    Customize This to My Business →
+  </a>
+</div>
+
+<div class="lightbox hidden" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+  <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous">‹</button>
+  <img id="lightboxImg" src="" alt="">
+  <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next">›</button>
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+
+<footer class="site-footer">
+  <span>Beacon Solutions — custom automation built for how you already work.</span>
+  <span class="disclaimer">Fictional sample data · Meridian Property Group is not a real company</span>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

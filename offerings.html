@@ -67,12 +67,9 @@
     .section-divider { height: 1px; background: var(--border); margin-bottom: 24px; }
     .section-heading { font-size: 20px; font-weight: 600; letter-spacing: -0.5px; color: var(--text); margin-bottom: 8px; scroll-margin-top: 132px; }
     .section-sub { font-size: 14px; color: var(--mid); margin-bottom: 28px; line-height: 1.6; }
-    .dual-section { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 32px; }
-    .dual-col { scroll-margin-top: 132px; }
-    .dual-col .section-sub { min-height: 72px; }
-    .dual-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 18px; align-items: start; }
-    .dual-cards-col { display: flex; flex-direction: column; gap: 14px; }
-    .dual-links { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-bottom: 72px; }
+    .engagement-header { margin-bottom: 28px; max-width: 560px; scroll-margin-top: 132px; }
+    .engagement-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-bottom: 72px; }
+    .section-link-row { margin-bottom: 72px; }
     .product-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 24px; transition: border-color 0.2s, box-shadow 0.2s; display: block; text-decoration: none; color: inherit; cursor: pointer; }
     .product-card:hover { border-color: var(--border-b); box-shadow: var(--shadow); }
     .product-badge { display: inline-block; font-size: 10px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; background: var(--bg); border: 1px solid var(--border); border-radius: 5px; padding: 2px 8px; color: var(--dim); margin-bottom: 12px; }
@@ -114,7 +111,7 @@
     .footer-links a { font-size: 12px; color: var(--dim); text-decoration: none; transition: color 0.15s; }
     .footer-links a:hover { color: var(--mid); }
     @media (max-width: 768px) {
-      .dual-section { grid-template-columns: 1fr; gap: 56px; }
+      .engagement-row { grid-template-columns: 1fr; }
       .nav-cta { display: none; }
     }
   </style>
@@ -133,7 +130,7 @@
           <a href="offerings.html" class="active has-dropdown">Offerings</a>
           <ul class="nav-dropdown">
             <li><a href="offerings.html#tools">Production Ready Tools</a></li>
-            <li><a href="offerings.html#custom">Client Demos</a></li>
+            <li><a href="offerings.html#demos">Demos</a></li>
           </ul>
         </li>
         <li>
@@ -258,51 +255,85 @@
 
     <div class="section-divider"></div>
 
-    <div class="dual-section">
-      <div class="dual-col" id="tools">
-        <div class="section-heading">Production Ready Tools</div>
-        <p class="section-sub">Production-ready solutions you can purchase and start using immediately. Configured, documented, and built to plug into your existing stack.</p>
-      </div>
-      <div class="dual-col" id="custom">
-        <div class="section-heading">Client Demos</div>
-        <p class="section-sub">A closer look at custom builds we've delivered for clients — interactive walkthroughs you can explore before committing to a project.</p>
-      </div>
+    <div class="engagement-header" id="tools">
+      <div class="section-heading">Production Ready Tools</div>
+      <p class="section-sub">Production-ready solutions you can purchase and start using immediately. Configured, documented, and built to plug into your existing stack.</p>
     </div>
 
-    <div class="dual-cards reveal-group">
-      <div class="dual-cards-col">
-        <a href="speed-to-lead.html" class="product-card">
-          <span class="product-badge">Available now</span>
-          <div class="product-name">Workflow Automation Starter Kit</div>
-          <div class="product-desc">A set of preconfigured automation templates for the most common business workflows — approvals, notifications, data syncing, and reporting.</div>
-          <span class="product-link">Learn more <svg viewBox="0 0 12 12"><path d="M2 6h8M6 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </a>
-        <a href="speed-to-lead.html" class="product-card">
-          <span class="product-badge">Available now</span>
-          <div class="product-name">Speed-to-Lead</div>
-          <div class="product-desc">Automatically respond to new leads the moment they reach your inbox. Beacon spots the inquiry, sends a real reply, and keeps you from losing business to slow follow-up.</div>
-          <span class="product-link">Learn more <svg viewBox="0 0 12 12"><path d="M2 6h8M6 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </a>
-        <a href="about.html#contact" class="product-card">
-          <span class="product-badge">Available now</span>
-          <div class="product-name">Business Intelligence Dashboard</div>
-          <div class="product-desc">A prebuilt reporting dashboard that pulls from your existing tools and gives you a live view of operations, revenue, and team performance.</div>
-          <span class="product-link">Learn more <svg viewBox="0 0 12 12"><path d="M2 6h8M6 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </a>
-      </div>
-      <div class="dual-cards-col">
-        <a href="about.html#contact" class="product-card">
-          <span class="product-badge">Interactive demo</span>
-          <div class="product-name">Delinquency Filing Automation</div>
-          <div class="product-desc">Reads a property manager's monthly delinquency export and instantly fills the state-required legal filing. Walk through the exact workflow we built, running on sample data.</div>
-          <span class="product-link">Ask to see it live <svg viewBox="0 0 12 12"><path d="M2 6h8M6 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-        </a>
-      </div>
+    <div class="engagement-row reveal-group">
+      <a href="speed-to-lead.html" class="product-card">
+        <span class="product-badge">Available now</span>
+        <div class="product-name">Workflow Automation Starter Kit</div>
+        <div class="product-desc">A set of preconfigured automation templates for the most common business workflows — approvals, notifications, data syncing, and reporting.</div>
+        <span class="product-link">Learn more <svg viewBox="0 0 12 12"><path d="M2 6h8M6 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a href="speed-to-lead.html" class="product-card">
+        <span class="product-badge">Available now</span>
+        <div class="product-name">Speed-to-Lead</div>
+        <div class="product-desc">Automatically respond to new leads the moment they reach your inbox. Beacon spots the inquiry, sends a real reply, and keeps you from losing business to slow follow-up.</div>
+        <span class="product-link">Learn more <svg viewBox="0 0 12 12"><path d="M2 6h8M6 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a href="about.html#contact" class="product-card">
+        <span class="product-badge">Available now</span>
+        <div class="product-name">Business Intelligence Dashboard</div>
+        <div class="product-desc">A prebuilt reporting dashboard that pulls from your existing tools and gives you a live view of operations, revenue, and team performance.</div>
+        <span class="product-link">Learn more <svg viewBox="0 0 12 12"><path d="M2 6h8M6 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
     </div>
 
-    <div class="dual-links">
+    <div class="section-link-row">
       <a href="about.html#contact" class="section-link">More tools <svg viewBox="0 0 12 12"><path d="M2 6h8M6 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      <a href="about.html#contact" class="section-link">Learn more <svg viewBox="0 0 12 12"><path d="M2 6h8M6 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <div class="engagement-header" id="demos">
+      <div class="section-heading">Demos</div>
+      <p class="section-sub">A closer look at custom builds we've delivered for clients — interactive walkthroughs you can explore before committing to a project.</p>
+    </div>
+
+    <div class="engagement-row reveal-group">
+      <a href="demos/delinquency-filing/index.html" target="_blank" rel="noopener" class="product-card">
+        <span class="product-badge">Interactive demo</span>
+        <div class="product-name">Delinquency Filing Automation</div>
+        <div class="product-desc">Reads a property manager's monthly delinquency export and instantly fills the state-required legal filing. Walk through the exact workflow we built, running on sample data.</div>
+        <span class="product-link">Try the demo <svg viewBox="0 0 12 12"><path d="M2 6h8M6 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a href="demos/cc-billback/index.html" target="_blank" rel="noopener" class="product-card">
+        <span class="product-badge">Interactive demo</span>
+        <div class="product-name">CC Receipt Billing Automation</div>
+        <div class="product-desc">Turns a stack of employee credit-card receipts into ready-to-send QuickBooks invoices, matched to the right property owner. Walk through the exact workflow we built, running on sample data.</div>
+        <span class="product-link">Try the demo <svg viewBox="0 0 12 12"><path d="M2 6h8M6 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </div>
+
+    <div class="section-link-row">
+      <a href="about.html#contact" class="section-link">More demos <svg viewBox="0 0 12 12"><path d="M2 6h8M6 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <div class="engagement-header">
+      <div class="section-heading">How We Work</div>
+      <p class="section-sub">Every engagement starts with a clear conversation, not a proposal. Here are the formats we typically use.</p>
+    </div>
+
+    <div class="engagement-row reveal-group">
+      <a href="about.html#contact" class="engagement">
+        <div class="eng-name">Discovery Sprint</div>
+        <div class="eng-duration">2 weeks · Fixed scope</div>
+        <div class="eng-desc">We map your current stack, identify the highest-leverage automation opportunities, and deliver a working prototype alongside a clear action plan.</div>
+      </a>
+      <a href="about.html#contact" class="engagement">
+        <div class="eng-name">Project Build</div>
+        <div class="eng-duration">4–12 weeks · Fixed price</div>
+        <div class="eng-desc">A fully defined system or product, delivered on a fixed timeline. You own everything at handoff — fully documented and production-ready.</div>
+      </a>
+      <a href="about.html#contact" class="engagement">
+        <div class="eng-name">Monthly Partnership</div>
+        <div class="eng-duration">Ongoing · Retainer</div>
+        <div class="eng-desc">Beacon acts as your embedded tech team — building, maintaining, and improving your systems continuously as your business grows.</div>
+      </a>
     </div>
 
     <div class="cta-strip reveal">

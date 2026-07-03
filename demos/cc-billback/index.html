@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CC BillBack Automation — Beacon Solutions Demo</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <img src="assets/beacon-logo.png" alt="Beacon Solutions" class="logo">
+  <span class="header-tag">Interactive Demo</span>
+</header>
+
+<main class="stage">
+
+  <!-- LEFT: receipt intake form, clickable + editable popup -->
+  <div class="col col-left" id="colLeft">
+    <div class="data-placeholder" id="dataPlaceholder">
+      <svg class="export-icon" viewBox="0 0 24 24" fill="none">
+        <rect x="2.5" y="5" width="19" height="14" rx="2.2" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M2.5 9.3h19" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M6 14.2h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+      <span class="placeholder-title">This week's CC receipt queue</span>
+      <span class="placeholder-sub">Submitted by techs, sitting unbilled</span>
+    </div>
+  </div>
+
+  <!-- MIDDLE: play control + engine -->
+  <div class="col col-middle">
+    <button class="play-btn" id="playBtn">Show Me The Workflow</button>
+    <div class="caption-bubble" id="captionBubble"><span id="captionText"></span></div>
+
+    <div class="engine-wrap">
+      <div class="connector connector-left hidden" id="arrowLeft">
+        <svg class="connector-arrow" viewBox="0 0 90 60" fill="none">
+          <path d="M2 30 C 28 6, 62 6, 86 28" stroke="#1B2B6B" stroke-width="3" stroke-dasharray="7 9" stroke-linecap="round"/>
+          <path d="M86 28 L 76 21 M86 28 L 75 34" stroke="#1B2B6B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle r="3.5" fill="#E5A823"><animateMotion dur="1.3s" repeatCount="indefinite" path="M2 30 C 28 6, 62 6, 86 28"/></circle>
+          <circle r="3.5" fill="#E5A823"><animateMotion dur="1.3s" begin="0.65s" repeatCount="indefinite" path="M2 30 C 28 6, 62 6, 86 28"/></circle>
+        </svg>
+        <p class="connector-blurb">Matches every receipt to the right owner &amp; GL code — automatically</p>
+      </div>
+
+      <div class="drop-zone" id="dropZone">
+        <div class="drop-idle" id="dropIdle">
+          <img src="assets/beacon-logo.png" alt="" class="drop-logo">
+          <div class="drop-label">Beacon Billing Engine</div>
+        </div>
+        <div class="drop-loading hidden" id="dropLoading">
+          <div class="loading-spinner"></div>
+          <div class="loading-title">Turning receipts into invoices…</div>
+          <ul class="field-feed" id="fieldFeed"></ul>
+        </div>
+      </div>
+
+      <div class="connector connector-right hidden" id="arrowRight">
+        <svg class="connector-arrow" viewBox="0 0 90 60" fill="none">
+          <path d="M2 28 C 26 6, 60 6, 86 30" stroke="#1B2B6B" stroke-width="3" stroke-dasharray="7 9" stroke-linecap="round"/>
+          <path d="M86 30 L 78 22 M86 30 L 74 27" stroke="#1B2B6B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle r="3.5" fill="#E5A823"><animateMotion dur="1.3s" repeatCount="indefinite" path="M2 28 C 26 6, 60 6, 86 30"/></circle>
+          <circle r="3.5" fill="#E5A823"><animateMotion dur="1.3s" begin="0.65s" repeatCount="indefinite" path="M2 28 C 26 6, 60 6, 86 30"/></circle>
+        </svg>
+        <p class="connector-blurb">Hands back a ready-to-send QuickBooks invoice for every receipt</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: fanned invoice output -->
+  <div class="col col-right" id="colRight">
+    <div class="output-placeholder" id="outputPlaceholder">Invoices will appear here</div>
+    <div class="thumb-fan hidden" id="thumbFan"></div>
+  </div>
+
+</main>
+
+<div class="customize-cta hidden" id="customizeCta">
+  <a class="btn-customize" href="mailto:hello@beaconsolutions.io?subject=Customize%20this%20for%20my%20business">
+    Customize This to My Business →
+  </a>
+</div>
+
+<!-- Editable intake-form popup -->
+<div class="form-modal hidden" id="formModal">
+  <div class="form-modal-card">
+    <button class="form-modal-close" id="formModalClose" aria-label="Close">×</button>
+    <div class="form-modal-head">
+      <span class="form-modal-title">BillBack Receipt Intake</span>
+      <span class="form-modal-count" id="formModalCount">1 of 5</span>
+    </div>
+    <p class="form-modal-hint">Sample data — try editing any field.</p>
+
+    <div class="form-field">
+      <label for="fEmployee">Employee</label>
+      <input type="text" id="fEmployee">
+    </div>
+    <div class="form-row">
+      <div class="form-field">
+        <label for="fDate">Date</label>
+        <input type="text" id="fDate">
+      </div>
+      <div class="form-field">
+        <label for="fAmount">Amount</label>
+        <input type="text" id="fAmount">
+      </div>
+    </div>
+    <div class="form-field">
+      <label for="fMerchant">Merchant / Vendor</label>
+      <input type="text" id="fMerchant">
+    </div>
+    <div class="form-field">
+      <label for="fProperty">Property</label>
+      <input type="text" id="fProperty">
+    </div>
+    <div class="form-field">
+      <label for="fMemo">What was this for?</label>
+      <textarea id="fMemo" rows="2"></textarea>
+    </div>
+
+    <div class="form-modal-nav">
+      <button class="form-nav-btn" id="formPrev">‹ Previous</button>
+      <button class="form-nav-btn" id="formNext">Next ›</button>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox hidden" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close">×</button>
+  <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous">‹</button>
+  <img id="lightboxImg" src="" alt="">
+  <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next">›</button>
+  <div class="lightbox-caption" id="lightboxCaption"></div>
+</div>
+
+<footer class="site-footer">
+  <span>Beacon Solutions — custom automation built for how you already work.</span>
+  <span class="disclaimer">Fictional sample data · Meridian Property Group and Crestline Property Management are not real companies</span>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
