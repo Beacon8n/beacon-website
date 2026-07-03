@@ -68,11 +68,37 @@
     @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
     .tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .tile { text-align: left; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px; cursor: pointer; transition: border-color 0.15s, background 0.15s; font-family: inherit; }
+    .tile { position: relative; text-align: left; background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px; cursor: pointer; transition: border-color 0.15s, background 0.15s; font-family: inherit; }
     .tile:hover { border-color: var(--border-b); }
     .tile.selected { border-color: var(--accent); background: var(--accent-r); }
+    .tile-title, .tile-desc { padding-right: 22px; }
     .tile-title { font-size: 13.5px; font-weight: 600; color: var(--text); margin-bottom: 4px; letter-spacing: -0.2px; }
     .tile-desc { font-size: 12px; color: var(--mid); line-height: 1.45; }
+    .tile-check { position: absolute; top: 14px; right: 14px; width: 16px; height: 16px; border-radius: 5px; border: 1.5px solid var(--border-b); background: var(--surface); transition: background 0.15s, border-color 0.15s; }
+    .tile.selected .tile-check { background: var(--accent); border-color: var(--accent); }
+    .tile.selected .tile-check::after { content: ''; position: absolute; left: 4px; top: 1px; width: 4px; height: 8px; border: solid #fff; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+
+    /* STEP 1 — trigger match configs */
+    .match-block { border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-top: 12px; background: var(--bg); }
+    .match-head { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; flex-wrap: wrap; }
+    .match-title { font-size: 13.5px; font-weight: 600; color: var(--text); }
+    .rec-badge { font-size: 10.5px; font-weight: 600; color: var(--accent); background: var(--accent-r); border-radius: 6px; padding: 3px 8px; white-space: nowrap; }
+    .rec-badge-smart { color: #A8790F; background: var(--gold-r); }
+    .match-note { font-size: 12px; color: var(--mid); line-height: 1.5; margin-bottom: 12px; }
+    .match-checks { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 4px; }
+    .match-check { display: flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--text); font-weight: 500; cursor: pointer; }
+    .match-check input { accent-color: var(--accent); width: 15px; height: 15px; }
+    .match-fields { margin-top: 12px; }
+    .match-fields .field { margin-bottom: 12px; }
+    .match-fields .field:last-child { margin-bottom: 0; }
+    .detect-toggle { font-size: 11.5px; font-weight: 500; color: var(--accent); background: none; border: none; cursor: pointer; font-family: inherit; padding: 4px 0; text-decoration: underline; }
+    .detect-panel { margin-top: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 12px; }
+    .detect-panel textarea { width: 100%; font-family: inherit; font-size: 12.5px; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; resize: vertical; }
+    .detect-result { font-size: 11.5px; color: var(--mid); margin-top: 6px; line-height: 1.5; }
+    .smart-toggle { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--text); font-weight: 500; cursor: pointer; margin-top: 10px; }
+    .smart-toggle input { accent-color: #A8790F; width: 15px; height: 15px; }
+    .beta-tag { font-size: 9.5px; font-weight: 700; letter-spacing: 0.4px; text-transform: uppercase; color: #A8790F; background: var(--gold-r); border-radius: 5px; padding: 1px 6px; }
+    .smart-note { font-size: 11.5px; color: var(--mid); background: var(--gold-r); border-radius: 8px; padding: 9px 11px; margin-top: 8px; line-height: 1.5; }
 
     .field { margin-bottom: 18px; }
     .field label { display: block; font-size: 12.5px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
@@ -82,19 +108,15 @@
       background: var(--bg); border: 1px solid var(--border); border-radius: 9px; padding: 10px 12px; transition: border-color 0.15s;
     }
     .field input:focus, .field textarea:focus, .field select:focus { outline: none; border-color: var(--accent); }
-    .field textarea { resize: vertical; min-height: 120px; line-height: 1.5; }
+    .field textarea { resize: vertical; min-height: 120px; line-height: 1.5; overflow: hidden; }
     .field-err input, .field-err textarea { border-color: #C0392B; }
     .err-msg { font-size: 11.5px; color: #C0392B; margin-top: 5px; display: none; }
     .field-err .err-msg { display: block; }
 
     .resp-block { border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 14px; background: var(--bg); }
-    .resp-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .resp-head { margin-bottom: 14px; }
     .resp-head-title { font-size: 13px; font-weight: 600; color: var(--text); }
-    .resp-remove { font-size: 11.5px; color: var(--dim); background: none; border: none; cursor: pointer; font-family: inherit; }
-    .resp-remove:hover { color: #C0392B; }
     .resp-block .field:last-child { margin-bottom: 0; }
-    .add-resp { font-size: 12.5px; font-weight: 500; color: var(--accent); background: none; border: 1px dashed var(--border-b); border-radius: 9px; padding: 10px; width: 100%; cursor: pointer; font-family: inherit; transition: background 0.15s; }
-    .add-resp:hover { background: var(--accent-r); }
     .vars-note { font-size: 11.5px; color: var(--mid); background: var(--gold-r); border-radius: 8px; padding: 9px 11px; margin-bottom: 16px; line-height: 1.5; }
     .vars-note code { background: rgba(0,0,0,0.05); border-radius: 4px; padding: 1px 5px; font-size: 11px; }
 
@@ -275,12 +297,13 @@
           <div class="step-dot"></div>
         </div>
 
-        <!-- STEP 1: USE CASE -->
+        <!-- STEP 1: USE CASE + TRIGGER MATCHING -->
         <div class="step active" data-step="1">
           <div class="step-label">Step 1 of 5</div>
-          <div class="step-heading">What should it respond to?</div>
-          <div class="step-intro">Pick the kind of inquiry you want to answer automatically. You can fine-tune everything next.</div>
+          <div class="step-heading">What should it respond to — and how do we recognize it?</div>
+          <div class="step-intro">Check every kind of inquiry you want handled. For each one, tell us what's consistent about the emails you get — the sender, part of the subject line, or a keyword in the message — so we can catch it without you building a Gmail filter by hand.</div>
           <div class="tiles" id="tiles"></div>
+          <div id="matchConfigs"></div>
         </div>
 
         <!-- STEP 2: CALL TO ACTION -->
@@ -335,7 +358,6 @@
             <code>[Link text](https://your-url.com)</code> for clickable buttons.
           </div>
           <div id="respList"></div>
-          <button class="add-resp" id="addResp" type="button">+ Add another response</button>
         </div>
 
         <!-- STEP 5: REVIEW -->
@@ -370,28 +392,7 @@
 
             <div id="filterVideoContainer"></div>
 
-            <div class="filter-instructions">
-              <div class="filter-section">
-                <div class="filter-section-title">Part A — Create your Gmail label</div>
-                <ol class="filter-steps">
-                  <li>In Gmail, click the <strong>gear icon</strong> (top right) → <strong>See all settings</strong> → open the <strong>Labels</strong> tab</li>
-                  <li>Scroll to the bottom and click <strong>Create new label</strong></li>
-                  <li>Name it exactly as it appears in your Setup Code (e.g. <code id="labelNameHint">new-contact-form</code>) — names are case-sensitive</li>
-                  <li>Click <strong>Create</strong></li>
-                </ol>
-              </div>
-              <div class="filter-section">
-                <div class="filter-section-title">Part B — Create your Gmail filter</div>
-                <ol class="filter-steps" start="5">
-                  <li>Still in Settings, go to <strong>Filters and Blocked Addresses</strong> → <strong>Create a new filter</strong></li>
-                  <li>In the <strong>From</strong> field, enter the address that delivers your lead emails (e.g. <code>noreply@your-form-tool.com</code>)</li>
-                  <li>Click <strong>Create filter</strong></li>
-                  <li>Check <strong>Apply the label</strong> and select the label you just created</li>
-                  <li>Check <strong>Also apply filter to matching conversations</strong> to catch any existing emails</li>
-                  <li>Click <strong>Create filter</strong> — you're done</li>
-                </ol>
-              </div>
-            </div>
+            <div id="filterWalkthrough"></div>
 
             <a class="filter-script-link" href="https://script.google.com/" target="_blank" rel="noopener noreferrer">View your Apps Script at script.google.com →</a>
           </div>
@@ -514,6 +515,8 @@
       'contact-form': {
         title: 'Contact form / website inquiry',
         desc: 'Someone fills out your site\'s contact form.',
+        recommend: ['sender', 'subject'],
+        matchNote: 'Most form tools always send from one fixed address — check a recent submission for the sender. If the subject has a fixed phrase (e.g. "New submission"), add that too for extra precision.',
         triggers: [{
           label: 'new-contact-form',
           subject: 'Thanks for reaching out — we\'ll be in touch within one business day',
@@ -523,6 +526,8 @@
       'platform-notification': {
         title: 'Platform notification',
         desc: 'AppFolio, Calendly, Jobber, QuickBooks, and similar.',
+        recommend: ['sender', 'subject'],
+        matchNote: 'Notifications almost always come from one fixed address per platform. Part of the subject (e.g. "New Event:") is usually fixed too, even if the rest changes.',
         triggers: [{
           label: 'platform-notification',
           subject: 'We received your request — we\'ll follow up within 24 hours',
@@ -532,6 +537,8 @@
       'job-application': {
         title: 'Job application',
         desc: 'A candidate applies through a job board.',
+        recommend: ['sender'],
+        matchNote: 'This works cleanly if applications arrive through a job board\'s own notification address. If candidates email you directly, there\'s no fixed sender — flag this one for Smart Match instead.',
         triggers: [{
           label: 'job-application',
           subject: 'We received your application',
@@ -541,6 +548,8 @@
       'subscriber-welcome': {
         title: 'New subscriber',
         desc: 'Someone joins your newsletter or list.',
+        recommend: ['sender', 'subject'],
+        matchNote: 'Newsletter platforms and form tools typically send from one fixed address.',
         triggers: [{
           label: 'new-subscriber',
           subject: 'Welcome — here\'s where to start',
@@ -550,6 +559,9 @@
       'referral-thankyou': {
         title: 'Referral thank-you',
         desc: 'A partner or client sends you a referral.',
+        recommend: [],
+        recommendSmart: true,
+        matchNote: 'Referrals rarely have a consistent sender or subject — this is usually the best candidate for Smart Match rather than a fixed rule.',
         triggers: [{
           label: 'referral-received',
           subject: 'Thank you for the referral',
@@ -561,7 +573,7 @@
     // ------------------------------------------------------------
     // State
     // ------------------------------------------------------------
-    var state = { step: 1, templateType: null, ctaType: null, requiresPayment: false, responses: [] };
+    var state = { step: 1, templateTypes: [], ctaType: null, requiresPayment: false, responses: [] };
     var TOTAL_STEPS = 5;
 
     var $ = function (id) { return document.getElementById(id); };
@@ -569,7 +581,26 @@
     var steps = document.querySelectorAll('.step');
 
     // ------------------------------------------------------------
-    // Step 1 — use case tiles
+    // Longest common substring across pasted example subject lines
+    // ------------------------------------------------------------
+    function longestCommonSubstring(strs) {
+      var norm = strs.map(function (s) { return s.trim(); }).filter(Boolean);
+      if (norm.length === 0) return '';
+      if (norm.length === 1) return norm[0];
+      var first = norm[0];
+      var longest = '';
+      for (var i = 0; i < first.length; i++) {
+        for (var j = i + longest.length + 1; j <= first.length; j++) {
+          var sub = first.slice(i, j);
+          var inAll = norm.every(function (s) { return s.toLowerCase().indexOf(sub.toLowerCase()) !== -1; });
+          if (inAll) longest = sub;
+        }
+      }
+      return longest.trim();
+    }
+
+    // ------------------------------------------------------------
+    // Step 1 — use case checklist + per-response trigger matching
     // ------------------------------------------------------------
     var tilesEl = $('tiles');
     Object.keys(TEMPLATES).forEach(function (key) {
@@ -578,18 +609,128 @@
       b.className = 'tile';
       b.type = 'button';
       b.dataset.key = key;
-      b.innerHTML = '<div class="tile-title">' + t.title + '</div><div class="tile-desc">' + t.desc + '</div>';
-      b.addEventListener('click', function () {
-        state.templateType = key;
-        document.querySelectorAll('#tiles .tile').forEach(function (x) { x.classList.remove('selected'); });
-        b.classList.add('selected');
-        state.responses = TEMPLATES[key].triggers.map(function (tr) {
-          return { label: tr.label, subject: tr.subject, body: tr.body };
-        });
-        $('nextBtn').disabled = false;
-      });
+      b.innerHTML = '<div class="tile-check"></div><div class="tile-title">' + t.title + '</div><div class="tile-desc">' + t.desc + '</div>';
+      b.addEventListener('click', function () { toggleTemplate(key, b); });
       tilesEl.appendChild(b);
     });
+
+    function toggleTemplate(key, btnEl) {
+      var idx = state.templateTypes.indexOf(key);
+      if (idx === -1) {
+        var t = TEMPLATES[key];
+        var tr = t.triggers[0];
+        state.templateTypes.push(key);
+        state.responses.push({
+          key: key,
+          label: tr.label,
+          subject: tr.subject,
+          body: tr.body,
+          match: {
+            senderOn: t.recommend.indexOf('sender') !== -1,
+            subjectOn: t.recommend.indexOf('subject') !== -1,
+            bodyOn: false,
+            sender: '',
+            subject: '',
+            bodyKeyword: '',
+            smart: false
+          }
+        });
+        btnEl.classList.add('selected');
+      } else {
+        state.templateTypes.splice(idx, 1);
+        state.responses.splice(idx, 1);
+        btnEl.classList.remove('selected');
+      }
+      renderMatchConfigs();
+      $('nextBtn').disabled = !validateStep(1);
+      updatePreview();
+    }
+
+    function renderMatchConfigs() {
+      var wrap = $('matchConfigs');
+      wrap.innerHTML = '';
+      state.responses.forEach(function (r, i) {
+        var t = TEMPLATES[r.key];
+        var m = r.match;
+        var recBadge = t.recommendSmart
+          ? '<span class="rec-badge rec-badge-smart">Recommended: Smart Match</span>'
+          : (t.recommend.length ? '<span class="rec-badge">Recommended: ' + t.recommend.map(function (x) { return x === 'sender' ? 'Sender' : 'Subject'; }).join(' + ') + '</span>' : '');
+
+        var block = document.createElement('div');
+        block.className = 'match-block';
+        block.innerHTML =
+          '<div class="match-head"><span class="match-title">' + t.title + '</span>' + recBadge + '</div>' +
+          '<div class="match-note">' + t.matchNote + '</div>' +
+          '<div class="match-checks">' +
+            '<label class="match-check"><input type="checkbox" data-mi="' + i + '" data-mf="senderOn" ' + (m.senderOn ? 'checked' : '') + ' /> Sender address</label>' +
+            '<label class="match-check"><input type="checkbox" data-mi="' + i + '" data-mf="subjectOn" ' + (m.subjectOn ? 'checked' : '') + ' /> Subject contains</label>' +
+            '<label class="match-check"><input type="checkbox" data-mi="' + i + '" data-mf="bodyOn" ' + (m.bodyOn ? 'checked' : '') + ' /> Keyword in message</label>' +
+          '</div>' +
+          '<div class="match-fields">' +
+            (m.senderOn ? '<div class="field"><label>Sender address <span class="hint">or @yourdomain.com to match the whole domain</span></label>' +
+              '<input type="text" data-mi="' + i + '" data-mf="sender" value="' + (m.sender || '').replace(/"/g, '&quot;') + '" placeholder="noreply@yourformtool.com" /></div>' : '') +
+            (m.subjectOn ? '<div class="field"><label>Subject contains <span class="hint">just the fixed part — the whole line doesn\'t need to match</span></label>' +
+              '<input type="text" data-mi="' + i + '" data-mf="subject" value="' + (m.subject || '').replace(/"/g, '&quot;') + '" placeholder="e.g. New submission" />' +
+              '<button type="button" class="detect-toggle" data-mi="' + i + '">Not sure? Paste a couple example subject lines →</button>' +
+              '<div class="detect-panel" data-mi="' + i + '" style="display:none;">' +
+                '<textarea data-detect="' + i + '" placeholder="Paste 2–3 real subject lines you\'ve actually received, one per line" rows="3"></textarea>' +
+                '<button type="button" class="btn detect-btn" data-mi="' + i + '" style="margin-top:6px;">Detect common phrase</button>' +
+                '<div class="detect-result" data-mi="' + i + '"></div>' +
+              '</div>' +
+            '</div>' : '') +
+            (m.bodyOn ? '<div class="field"><label>Keyword in message body</label>' +
+              '<input type="text" data-mi="' + i + '" data-mf="bodyKeyword" value="' + (m.bodyKeyword || '').replace(/"/g, '&quot;') + '" placeholder="e.g. investor, urgent" /></div>' : '') +
+          '</div>' +
+          '<label class="smart-toggle"><input type="checkbox" data-mi="' + i + '" data-mf="smart" ' + (m.smart ? 'checked' : '') + ' /> This one doesn\'t have a consistent pattern — flag for Smart Match <span class="beta-tag">beta</span></label>' +
+          (m.smart ? '<div class="smart-note">Smart Match reads the email itself instead of matching a fixed rule — it\'s in testing now, and it\'s a Beacon add-on beyond the free tool. We\'ll follow up separately about turning it on for this response.</div>' : '');
+        wrap.appendChild(block);
+      });
+
+      wrap.querySelectorAll('input[type=checkbox][data-mf]').forEach(function (cb) {
+        cb.addEventListener('change', function () {
+          var i = +cb.dataset.mi, f = cb.dataset.mf;
+          state.responses[i].match[f] = cb.checked;
+          if (f === 'smart' && cb.checked) {
+            state.responses[i].match.senderOn = false;
+            state.responses[i].match.subjectOn = false;
+            state.responses[i].match.bodyOn = false;
+          }
+          renderMatchConfigs();
+          $('nextBtn').disabled = !validateStep(1);
+        });
+      });
+      wrap.querySelectorAll('input[type=text][data-mf]').forEach(function (inp) {
+        inp.addEventListener('input', function () {
+          var i = +inp.dataset.mi, f = inp.dataset.mf;
+          state.responses[i].match[f] = inp.value;
+          $('nextBtn').disabled = !validateStep(1);
+        });
+      });
+      wrap.querySelectorAll('.detect-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var panel = wrap.querySelector('.detect-panel[data-mi="' + btn.dataset.mi + '"]');
+          panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+        });
+      });
+      wrap.querySelectorAll('.detect-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var i = btn.dataset.mi;
+          var ta = wrap.querySelector('textarea[data-detect="' + i + '"]');
+          var lines = ta.value.split('\n');
+          var common = longestCommonSubstring(lines);
+          var resultEl = wrap.querySelector('.detect-result[data-mi="' + i + '"]');
+          var subjInput = wrap.querySelector('input[data-mi="' + i + '"][data-mf="subject"]');
+          if (common && common.length >= 3) {
+            state.responses[+i].match.subject = common;
+            if (subjInput) subjInput.value = common;
+            resultEl.textContent = 'Found: "' + common + '" — filled into the field above.';
+            $('nextBtn').disabled = !validateStep(1);
+          } else {
+            resultEl.textContent = 'No consistent phrase found across those — try sender matching instead, or flag this one for Smart Match.';
+          }
+        });
+      });
+    }
 
     // ------------------------------------------------------------
     // Step 2 — CTA tiles + URL input
@@ -673,6 +814,11 @@
       return s;
     }
 
+    function autosize(el) {
+      el.style.height = 'auto';
+      el.style.height = el.scrollHeight + 'px';
+    }
+
     function bodyToHtml(text) {
       var esc = (text || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
       esc = esc.replace(/\[([^\]]+)\]\((https?:\/\/[^\)\s]+)\)/g, '<a href="$2">$1</a>');
@@ -689,11 +835,7 @@
         var block = document.createElement('div');
         block.className = 'resp-block';
         block.innerHTML =
-          '<div class="resp-head"><span class="resp-head-title">Response ' + (i + 1) + '</span>' +
-          (state.responses.length > 1 ? '<button class="resp-remove" type="button" data-i="' + i + '">Remove</button>' : '') +
-          '</div>' +
-          '<div class="field"><label>Gmail label <span class="hint">tag that triggers this reply</span></label>' +
-          '<input type="text" data-f="label" data-i="' + i + '" value="' + r.label.replace(/"/g, '&quot;') + '" /></div>' +
+          '<div class="resp-head"><span class="resp-head-title">Response ' + (i + 1) + ' — ' + TEMPLATES[r.key].title + '</span></div>' +
           '<div class="field"><label>Subject line</label>' +
           '<input type="text" data-f="subject" data-i="' + i + '" value="' + fill(r.subject).replace(/"/g, '&quot;') + '" /></div>' +
           '<div class="field"><label>Message</label>' +
@@ -701,25 +843,17 @@
         list.appendChild(block);
       });
 
+      list.querySelectorAll('textarea[data-f]').forEach(autosize);
+
       list.querySelectorAll('[data-f]').forEach(function (el) {
         el.addEventListener('input', function () {
           var i = +el.dataset.i, f = el.dataset.f;
           state.responses[i][f] = el.value;
+          if (el.tagName === 'TEXTAREA') autosize(el);
           updatePreview();
         });
       });
-      list.querySelectorAll('.resp-remove').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          state.responses.splice(+btn.dataset.i, 1);
-          renderResponses(); updatePreview();
-        });
-      });
     }
-
-    $('addResp').addEventListener('click', function () {
-      state.responses.push({ label: '', subject: '', body: 'Hi {{FIRST_NAME}},\n\n\n\n' + senderName() });
-      renderResponses();
-    });
 
     // ------------------------------------------------------------
     // Live preview
@@ -739,22 +873,39 @@
     // Step 5 — review summary
     // ------------------------------------------------------------
     function renderReview() {
-      var t = TEMPLATES[state.templateType];
       var cta = CTA_OPTIONS[state.ctaType];
+      var respLines = state.responses.map(function (r) {
+        var t = TEMPLATES[r.key];
+        var m = r.match;
+        var how = m.smart ? 'Smart Match (beta)' : ([
+          m.senderOn && m.sender.trim() ? 'sender' : null,
+          m.subjectOn && m.subject.trim() ? 'subject' : null,
+          m.bodyOn && m.bodyKeyword.trim() ? 'keyword' : null
+        ].filter(Boolean).join(' + ') || 'not set');
+        return '<li style="margin-bottom:8px;list-style:none;margin-left:0;"><strong>' + t.title + '</strong> — matched by ' + how + '</li>';
+      }).join('');
       var html =
-        '<li style="margin-bottom:12px;list-style:none;margin-left:0;"><strong>Responding to:</strong> ' + t.title + '</li>' +
-        '<li style="margin-bottom:12px;list-style:none;margin-left:0;"><strong>Call to action:</strong> ' + (cta ? cta.title : '—') + ' → ' + ctaLink() + '</li>' +
-        '<li style="margin-bottom:12px;list-style:none;margin-left:0;"><strong>From:</strong> ' + senderName() + ' &lt;' + ($('staffEmail').value || '—') + '&gt;</li>' +
-        '<li style="list-style:none;margin-left:0;"><strong>' + state.responses.length + ' response' + (state.responses.length > 1 ? 's' : '') + ':</strong> ' +
-        state.responses.map(function (r) { return r.label || '(unnamed)'; }).join(', ') + '</li>';
+        '<li style="margin-bottom:10px;list-style:none;margin-left:0;"><strong>Responding to ' + state.responses.length + ' inquiry type' + (state.responses.length > 1 ? 's' : '') + ':</strong></li>' +
+        respLines +
+        '<li style="margin:12px 0;list-style:none;margin-left:0;"><strong>Call to action:</strong> ' + (cta ? cta.title : '—') + ' → ' + ctaLink() + '</li>' +
+        '<li style="list-style:none;margin-left:0;"><strong>From:</strong> ' + senderName() + ' &lt;' + ($('staffEmail').value || '—') + '&gt;</li>';
       $('reviewSummary').innerHTML = html;
     }
 
     // ------------------------------------------------------------
     // Validation per step
     // ------------------------------------------------------------
+    function validateStep1() {
+      if (state.templateTypes.length === 0) return false;
+      return state.responses.every(function (r) {
+        var m = r.match;
+        if (m.smart) return true;
+        return (m.senderOn && m.sender.trim()) || (m.subjectOn && m.subject.trim()) || (m.bodyOn && m.bodyKeyword.trim());
+      });
+    }
+
     function validateStep(n) {
-      if (n === 1) return !!state.templateType;
+      if (n === 1) return validateStep1();
       if (n === 2) return !!state.ctaType && (state.requiresPayment || state.ctaType === 'no-link' || isUrl($('ctaUrl').value || ''));
       if (n === 3) {
         var ok = true;
@@ -770,7 +921,7 @@
       }
       if (n === 4) {
         return state.responses.length > 0 && state.responses.every(function (r) {
-          return r.label.trim() && r.subject.trim() && r.body.trim();
+          return r.subject.trim() && r.body.trim();
         });
       }
       return true;
@@ -813,7 +964,7 @@
     function submit() {
       if (state.requiresPayment) { showUpgrade(); return; }
       var payload = {
-        templateType: state.templateType,
+        templateTypes: state.templateTypes,
         staffEmail: $('staffEmail').value.trim(),
         senderName: senderName(),
         businessName: $('businessName').value.trim(),
@@ -822,7 +973,17 @@
         cooldown: 15,
         frequency: 1,
         triggers: state.responses.map(function (r) {
-          return { label: r.label.trim(), subject: r.subject.trim(), body: r.body.trim() };
+          return {
+            label: r.label.trim(),
+            subject: r.subject.trim(),
+            body: r.body.trim(),
+            match: {
+              sender: r.match.senderOn ? r.match.sender.trim() : '',
+              subjectContains: r.match.subjectOn ? r.match.subject.trim() : '',
+              bodyKeyword: r.match.bodyOn ? r.match.bodyKeyword.trim() : '',
+              smart: !!r.match.smart
+            }
+          };
         })
       };
       var code = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
@@ -838,11 +999,7 @@
       $('setupCode').value = code;
       $('sheetLink').href = TEMPLATE_SHEET_COPY_URL || '#';
 
-      // Show the label name from the first trigger as a hint
-      if (state.responses.length > 0) {
-        var hint = $('labelNameHint');
-        if (hint) hint.textContent = state.responses[0].label || 'your-label-name';
-      }
+      renderFilterWalkthrough();
 
       // Render video or placeholder
       var container = $('filterVideoContainer');
@@ -854,6 +1011,76 @@
         container.innerHTML = '<div class="video-placeholder-box">Video walkthrough — coming soon</div>';
       }
       renderUpsell('successUpsell');
+    }
+
+    // ------------------------------------------------------------
+    // Per-response Gmail filter walkthrough — uses each response's
+    // actual match choice (sender / subject / keyword / smart) from
+    // Step 1, instead of one generic "use the From field" recipe.
+    // ------------------------------------------------------------
+    function escapeHtml(s) {
+      return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderFilterWalkthrough() {
+      var wrap = $('filterWalkthrough');
+      wrap.innerHTML = '';
+      state.responses.forEach(function (r, i) {
+        var t = TEMPLATES[r.key];
+        var m = r.match;
+        var label = r.label.trim() || 'your-label-name';
+
+        var partA =
+          '<div class="filter-section">' +
+            '<div class="filter-section-title">Response ' + (i + 1) + ' — ' + t.title + ' · Part A — Create your Gmail label</div>' +
+            '<ol class="filter-steps">' +
+              '<li>In Gmail, click the <strong>gear icon</strong> (top right) → <strong>See all settings</strong> → open the <strong>Labels</strong> tab</li>' +
+              '<li>Scroll to the bottom and click <strong>Create new label</strong></li>' +
+              '<li>Name it exactly <code>' + escapeHtml(label) + '</code> — names are case-sensitive</li>' +
+              '<li>Click <strong>Create</strong></li>' +
+            '</ol>' +
+          '</div>';
+
+        var partB;
+        if (m.smart) {
+          partB =
+            '<div class="filter-section">' +
+              '<div class="filter-section-title">Part B — Smart Match (beta)</div>' +
+              '<p style="font-size:13px;color:var(--mid);line-height:1.6;">This response is flagged for Smart Match instead of a fixed filter — no Gmail filter to build here. Beacon will follow up separately about turning it on for the <code>' + escapeHtml(label) + '</code> label.</p>' +
+            '</div>';
+        } else {
+          var fieldSteps = [];
+          if (m.senderOn && m.sender.trim()) {
+            fieldSteps.push('In the <strong>From</strong> field, enter <code>' + escapeHtml(m.sender.trim()) + '</code>');
+          }
+          if (m.subjectOn && m.subject.trim()) {
+            fieldSteps.push('In the <strong>Subject</strong> field, enter <code>' + escapeHtml(m.subject.trim()) + '</code>');
+          }
+          if (m.bodyOn && m.bodyKeyword.trim()) {
+            fieldSteps.push('In the <strong>Has the words</strong> field, enter <code>' + escapeHtml(m.bodyKeyword.trim()) + '</code>');
+          }
+          if (!fieldSteps.length) {
+            fieldSteps.push('Fill in whichever field matches how these emails consistently arrive (From, Subject, or Has the words)');
+          }
+          partB =
+            '<div class="filter-section">' +
+              '<div class="filter-section-title">Part B — Create your Gmail filter</div>' +
+              '<ol class="filter-steps" start="5">' +
+                '<li>Still in Settings, go to <strong>Filters and Blocked Addresses</strong> → <strong>Create a new filter</strong></li>' +
+                fieldSteps.map(function (s) { return '<li>' + s + '</li>'; }).join('') +
+                '<li>Click <strong>Create filter</strong></li>' +
+                '<li>Check <strong>Apply the label</strong> and select <code>' + escapeHtml(label) + '</code></li>' +
+                '<li>Check <strong>Also apply filter to matching conversations</strong> to catch any existing emails</li>' +
+                '<li>Click <strong>Create filter</strong> — you\'re done</li>' +
+              '</ol>' +
+            '</div>';
+        }
+
+        var section = document.createElement('div');
+        section.className = 'filter-instructions';
+        section.innerHTML = partA + partB;
+        wrap.appendChild(section);
+      });
     }
 
     // ------------------------------------------------------------
