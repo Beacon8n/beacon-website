@@ -151,23 +151,6 @@
     .success-steps li:last-child { margin-bottom: 0; }
 
     /* FINAL STEP */
-    .final-step { text-align: left; border-top: 1px solid var(--border); margin-top: 36px; padding-top: 28px; max-width: 520px; margin-left: auto; margin-right: auto; }
-    .final-tag { font-size: 11px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: var(--gold); margin-bottom: 8px; }
-    .final-step h4 { font-size: 16px; font-weight: 600; letter-spacing: -0.3px; color: var(--text); margin-bottom: 6px; line-height: 1.35; }
-    .final-step .final-desc { font-size: 13.5px; color: var(--mid); line-height: 1.6; margin-bottom: 18px; }
-    .video-placeholder-box { background: var(--bg); border: 1px dashed var(--border-b); border-radius: 10px; padding: 36px 20px; text-align: center; font-size: 13px; color: var(--dim); margin-bottom: 22px; }
-    .video-embed { margin-bottom: 22px; }
-    .video-embed iframe { width: 100%; aspect-ratio: 16/9; border-radius: 10px; border: none; display: block; }
-    .filter-instructions { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; margin-bottom: 18px; }
-    .filter-section { margin-bottom: 20px; }
-    .filter-section:last-child { margin-bottom: 0; }
-    .filter-section-title { font-size: 11.5px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: var(--dim); margin-bottom: 10px; }
-    .filter-steps { margin-left: 18px; }
-    .filter-steps li { font-size: 13px; color: var(--text); line-height: 1.6; margin-bottom: 8px; }
-    .filter-steps li:last-child { margin-bottom: 0; }
-    .filter-steps code { background: rgba(0,0,0,0.06); border-radius: 4px; padding: 1px 5px; font-size: 11.5px; font-family: monospace; }
-    .filter-script-link { display: inline-block; margin-top: 4px; font-size: 13px; color: var(--accent); text-decoration: none; font-weight: 500; }
-    .filter-script-link:hover { text-decoration: underline; }
 
     /* PAYMENT VERIFICATION CHECKBOX */
     .payment-gate { display: none; margin-top: 18px; background: var(--gold-r); border: 1px solid rgba(229,168,35,0.3); border-radius: 12px; padding: 14px 16px; }
@@ -275,7 +258,7 @@
       <div class="how-step">
         <div class="how-num">2</div>
         <div class="how-title">Beacon spots it instantly</div>
-        <div class="how-desc">A Gmail filter tags the message, and the tool recognizes it within minutes — no app to open, nothing to remember.</div>
+        <div class="how-desc">Beacon watches for the sender, subject, or keyword you set — no filter to build, nothing to remember.</div>
       </div>
       <div class="how-step">
         <div class="how-num">3</div>
@@ -384,19 +367,6 @@
           </div>
           <a class="btn btn-primary" id="sheetLink" href="#" target="_blank" style="margin-left:0; display:inline-block; text-decoration:none; margin-bottom:10px;">Open your Speed to Lead sheet →</a>
 
-          <!-- FINAL STEP: Gmail filter -->
-          <div class="final-step">
-            <div class="final-tag">Final Step</div>
-            <h4>Create a Gmail filter to tag the emails you want responded to</h4>
-            <p class="final-desc">Watch the video below for a step-by-step walkthrough, or follow the written instructions.</p>
-
-            <div id="filterVideoContainer"></div>
-
-            <div id="filterWalkthrough"></div>
-
-            <a class="filter-script-link" href="https://script.google.com/" target="_blank" rel="noopener noreferrer">View your Apps Script at script.google.com →</a>
-          </div>
-
           <!-- UPSELL LAYER -->
           <div class="upsell-layer" id="successUpsell"></div>
         </div>
@@ -463,9 +433,6 @@
 
   <script>
   (function () {
-    // Set this URL when the Gmail filter walkthrough video is ready
-    var GMAIL_FILTER_VIDEO_URL = '';
-
     // Set this to your Beacon booking link (Calendly, etc.)
     var BEACON_BOOKING_URL = '';
 
@@ -999,88 +966,7 @@
       $('setupCode').value = code;
       $('sheetLink').href = TEMPLATE_SHEET_COPY_URL || '#';
 
-      renderFilterWalkthrough();
-
-      // Render video or placeholder
-      var container = $('filterVideoContainer');
-      if (GMAIL_FILTER_VIDEO_URL) {
-        container.className = 'video-embed';
-        container.innerHTML = '<iframe src="' + GMAIL_FILTER_VIDEO_URL + '" allowfullscreen></iframe>';
-      } else {
-        container.className = '';
-        container.innerHTML = '<div class="video-placeholder-box">Video walkthrough — coming soon</div>';
-      }
       renderUpsell('successUpsell');
-    }
-
-    // ------------------------------------------------------------
-    // Per-response Gmail filter walkthrough — uses each response's
-    // actual match choice (sender / subject / keyword / smart) from
-    // Step 1, instead of one generic "use the From field" recipe.
-    // ------------------------------------------------------------
-    function escapeHtml(s) {
-      return (s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    }
-
-    function renderFilterWalkthrough() {
-      var wrap = $('filterWalkthrough');
-      wrap.innerHTML = '';
-      state.responses.forEach(function (r, i) {
-        var t = TEMPLATES[r.key];
-        var m = r.match;
-        var label = r.label.trim() || 'your-label-name';
-
-        var partA =
-          '<div class="filter-section">' +
-            '<div class="filter-section-title">Response ' + (i + 1) + ' — ' + t.title + ' · Part A — Create your Gmail label</div>' +
-            '<ol class="filter-steps">' +
-              '<li>In Gmail, click the <strong>gear icon</strong> (top right) → <strong>See all settings</strong> → open the <strong>Labels</strong> tab</li>' +
-              '<li>Scroll to the bottom and click <strong>Create new label</strong></li>' +
-              '<li>Name it exactly <code>' + escapeHtml(label) + '</code> — names are case-sensitive</li>' +
-              '<li>Click <strong>Create</strong></li>' +
-            '</ol>' +
-          '</div>';
-
-        var partB;
-        if (m.smart) {
-          partB =
-            '<div class="filter-section">' +
-              '<div class="filter-section-title">Part B — Smart Match (beta)</div>' +
-              '<p style="font-size:13px;color:var(--mid);line-height:1.6;">This response is flagged for Smart Match instead of a fixed filter — no Gmail filter to build here. Beacon will follow up separately about turning it on for the <code>' + escapeHtml(label) + '</code> label.</p>' +
-            '</div>';
-        } else {
-          var fieldSteps = [];
-          if (m.senderOn && m.sender.trim()) {
-            fieldSteps.push('In the <strong>From</strong> field, enter <code>' + escapeHtml(m.sender.trim()) + '</code>');
-          }
-          if (m.subjectOn && m.subject.trim()) {
-            fieldSteps.push('In the <strong>Subject</strong> field, enter <code>' + escapeHtml(m.subject.trim()) + '</code>');
-          }
-          if (m.bodyOn && m.bodyKeyword.trim()) {
-            fieldSteps.push('In the <strong>Has the words</strong> field, enter <code>' + escapeHtml(m.bodyKeyword.trim()) + '</code>');
-          }
-          if (!fieldSteps.length) {
-            fieldSteps.push('Fill in whichever field matches how these emails consistently arrive (From, Subject, or Has the words)');
-          }
-          partB =
-            '<div class="filter-section">' +
-              '<div class="filter-section-title">Part B — Create your Gmail filter</div>' +
-              '<ol class="filter-steps" start="5">' +
-                '<li>Still in Settings, go to <strong>Filters and Blocked Addresses</strong> → <strong>Create a new filter</strong></li>' +
-                fieldSteps.map(function (s) { return '<li>' + s + '</li>'; }).join('') +
-                '<li>Click <strong>Create filter</strong></li>' +
-                '<li>Check <strong>Apply the label</strong> and select <code>' + escapeHtml(label) + '</code></li>' +
-                '<li>Check <strong>Also apply filter to matching conversations</strong> to catch any existing emails</li>' +
-                '<li>Click <strong>Create filter</strong> — you\'re done</li>' +
-              '</ol>' +
-            '</div>';
-        }
-
-        var section = document.createElement('div');
-        section.className = 'filter-instructions';
-        section.innerHTML = partA + partB;
-        wrap.appendChild(section);
-      });
     }
 
     // ------------------------------------------------------------
