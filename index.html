@@ -17,12 +17,12 @@
       --surface:  #FFFFFF;
       --border:   #E4E4E0;
       --border-b: #D0D0CB;
-      --text:     #18213B;
-      --mid:      #6B7499;
-      --dim:      #A1A8C4;
-      --accent:   #1B2B6B;
-      --heading:  #1A2653;
-      --accent-r: rgba(27,43,107,0.06);
+      --text:     #1A1F30;
+      --mid:      #676C7D;
+      --dim:      #A5A9B5;
+      --accent:   #001B54;
+      --heading:  #0E1D40;
+      --accent-r: rgba(0,27,84,0.06);
       --gold:     #E5A823;
       --gold-r:   rgba(229,168,35,0.12);
       --shadow:   0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
@@ -40,7 +40,7 @@
       flex-direction: column;
     }
     .bg-corner { position: fixed; top: 0; left: 0; right: 0; bottom: 0; pointer-events: none; will-change: opacity; }
-    .bg-corner-blue { background: radial-gradient(ellipse 60% 75% at 100% 0%, rgba(27,43,107,0.26) 0%, rgba(27,43,107,0.15) 25%, rgba(27,43,107,0.06) 55%, transparent 85%); opacity: 1; }
+    .bg-corner-blue { background: radial-gradient(ellipse 60% 75% at 100% 0%, rgba(0,27,84,0.21) 0%, rgba(0,27,84,0.12) 25%, rgba(0,27,84,0.06) 55%, transparent 85%); opacity: 1; }
     .bg-corner-gold { background: radial-gradient(ellipse 60% 100% at 0% 100%, rgba(229,168,35,0.23) 0%, rgba(229,168,35,0.13) 25%, rgba(229,168,35,0.05) 55%, transparent 85%); opacity: 0.4; }
 
     /* ── NAV ── */
@@ -91,7 +91,7 @@
 
     .hero-top { text-align: center; margin-bottom: 24px; max-width: 600px; }
     .hero-title { font-family: 'Plus Jakarta Sans', sans-serif; font-size: clamp(26px, 3.2vw, 42px); font-weight: 600; letter-spacing: -1.2px; line-height: 1.15; color: var(--accent); margin-bottom: 12px; min-height: 2.3em; }
-    .hero-title-light { font-weight: 400; color: rgba(27, 43, 107, 0.55); }
+    .hero-title-light { font-weight: 400; color: rgba(0,27,84,0.55); }
     .hero-cursor { display: inline-block; margin-left: 2px; color: var(--accent); animation: heroBlink 1.15s step-end infinite; transition: opacity 0.4s ease; }
     .hero-cursor.done { animation: none; opacity: 0; }
     @keyframes heroBlink { from, to { opacity: 1; } 50% { opacity: 0; } }
