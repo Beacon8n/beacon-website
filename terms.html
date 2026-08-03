@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Service — Beacon Solutions</title>
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg:       #F7F7F5;
+      --surface:  #FFFFFF;
+      --border:   #E4E4E0;
+      --text:     #1A1F30;
+      --mid:      #676C7D;
+      --dim:      #A5A9B5;
+      --accent:   #001B54;
+      --heading:  #0E1D40;
+      --accent-r: rgba(0,27,84,0.06);
+      --gold:     #E5A823;
+    }
+    body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); -webkit-font-smoothing: antialiased; min-height: 100vh; display: flex; flex-direction: column; }
+    nav { position: sticky; top: 0; z-index: 100; background: rgba(247,247,245,0.85); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); height: 112px; display: flex; align-items: center; padding: 0 5%; }
+    .nav-inner { max-width: 1100px; width: 100%; margin: 0 auto; display: flex; align-items: center; }
+    .nav-logo { text-decoration: none; margin-right: auto; }
+    .nav-logo-mark { width: 108px; height: 108px; border-radius: 6px; overflow: hidden; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .nav-logo-mark img { width: 100%; height: 100%; object-fit: contain; }
+    .nav-tabs { display: flex; align-items: center; gap: 2px; list-style: none; }
+    .nav-tabs a { display: block; padding: 7px 14px; font-size: 13px; font-weight: 500; color: var(--mid); text-decoration: none; border-radius: 8px; }
+    .nav-tabs a:hover { color: var(--text); background: var(--accent-r); }
+    main { flex: 1; max-width: 760px; width: 100%; margin: 0 auto; padding: 72px 5% 100px; }
+    .page-tag { font-size: 11px; font-weight: 500; letter-spacing: 0.8px; text-transform: uppercase; color: var(--dim); margin-bottom: 16px; }
+    h1 { font-size: clamp(30px, 4vw, 42px); font-weight: 600; letter-spacing: -1.2px; line-height: 1.1; color: var(--heading); margin-bottom: 12px; }
+    .updated { font-size: 13px; color: var(--dim); margin-bottom: 48px; }
+    h2 { font-size: 18px; font-weight: 600; color: var(--heading); margin: 40px 0 12px; letter-spacing: -0.3px; }
+    p, li { font-size: 14.5px; line-height: 1.75; color: var(--mid); }
+    ul { padding-left: 20px; margin: 8px 0; }
+    li { margin-bottom: 4px; }
+    a.inline { color: var(--accent); }
+    footer { border-top: 1px solid var(--border); padding: 20px 5%; }
+    .footer-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .footer-copy { font-size: 12px; color: var(--dim); }
+    .footer-links { display: flex; gap: 20px; list-style: none; }
+    .footer-links a { font-size: 12px; color: var(--dim); text-decoration: none; }
+    .footer-links a:hover { color: var(--mid); }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="nav-logo-mark"><img src="logo.png" alt="Beacon Solutions" /></div>
+      </a>
+      <ul class="nav-tabs">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="offerings.html">Offerings</a></li>
+        <li><a href="resources.html">Resources</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <div class="page-tag">Legal</div>
+    <h1>Terms of Service</h1>
+    <div class="updated">Last updated August 2, 2026</div>
+
+    <p>These Terms of Service ("Terms") govern the software tools and integrations built and operated by Beacon Solutions ("Beacon," "we," "us"), including internal operations tools such as Beacon Invoice Center that connect to third-party business software (e.g. Jobber, QuickBooks Online) on behalf of Beacon or a Beacon client business ("the Business").</p>
+
+    <h2>1. What these tools do</h2>
+    <p>Beacon builds workflow automation software that connects a Business's existing systems — job management, accounting, scheduling, and similar platforms — to reduce manual work. These tools read and, where explicitly authorized, write data in the connected platforms (for example, creating a draft invoice from a completed job) strictly within the scopes granted during account connection.</p>
+
+    <h2>2. Human approval on money and customer-facing actions</h2>
+    <p>Any action that sends money-related communication to a customer (such as emailing an invoice) or otherwise represents the Business externally requires explicit human review and approval inside the tool before it happens. Nothing is sent or finalized automatically without that approval step.</p>
+
+    <h2>3. Access and authorization</h2>
+    <p>Connecting a third-party account (Jobber, QuickBooks Online, or similar) grants Beacon's tooling only the access scopes shown at the time of connection. Access can be revoked at any time from the connected platform's own settings or by contacting Beacon directly.</p>
+
+    <h2>4. No warranty during sandbox / pilot use</h2>
+    <p>Tools in active development or sandbox/pilot status are provided "as is," without warranty of any kind, while under evaluation. Beacon will communicate clearly before any tool moves from a sandbox/pilot environment into production use with real customer data.</p>
+
+    <h2>5. Changes</h2>
+    <p>We may update these Terms as our tools evolve. Material changes will be communicated to any Business actively using the affected tool.</p>
+
+    <h2>6. Contact</h2>
+    <p>Questions about these Terms: <a class="inline" href="mailto:hello@beaconbsolutions.com">hello@beaconbsolutions.com</a></p>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <span class="footer-copy">© 2026 Beacon Solutions</span>
+      <ul class="footer-links">
+        <li><a href="terms.html">Terms</a></li>
+        <li><a href="privacy.html">Privacy</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </div>
+  </footer>
+</body>
+</html>
