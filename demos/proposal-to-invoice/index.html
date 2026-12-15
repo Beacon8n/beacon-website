@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proposal to Invoice — Interactive Demo</title>
+<link rel="stylesheet" href="engine.css">
+</head>
+<body>
+<div class="topbar">
+  <img class="logo" src="logo.png" alt="Beacon Solutions">
+  <span class="pill">INTERACTIVE DEMO</span>
+</div>
+
+<div class="stage-header">
+  <button id="runBtn" class="btn-primary">Show Me The Workflow</button>
+  <p id="stageCaption" class="stage-caption hidden"></p>
+</div>
+
+<div class="stage">
+  <div class="col col-left"><div id="inputCard" class="card"></div></div>
+  <div class="connector" id="connector1"></div>
+  <div class="col col-center"><div id="engineBox" class="engine-box"></div></div>
+  <div class="connector" id="connector2"></div>
+  <div class="col col-right">
+    <div id="emptyOutput" class="empty-hint">Output will appear here</div>
+    <div id="outputArea"></div>
+  </div>
+</div>
+
+<div id="ctaWrap" class="cta-wrap hidden">
+  <a id="ctaBtn" class="btn-cta" href="mailto:hello@beaconsolutions.io">Customize This to My Business &rarr;</a>
+</div>
+
+<footer>
+  <p>Beacon Solutions — custom automation built for how you already work.</p>
+  <p id="disclaimer" class="disclaimer"></p>
+</footer>
+
+<script src="engine.js"></script>
+<script>
+  var DEMO_DATA = {
+    engineName: "Beacon Invoicing Engine",
+    inputLabel: "Completed Jobber jobs",
+    sampleFields: ["Customer", "Job", "Amount"],
+    sampleRecords: [
+      { "Customer": "Jennifer Smith", "Job": "HVAC Tune-Up", "Amount": "$245.00" },
+      { "Customer": "Maplebrook Office Park", "Job": "Filter Replacement", "Amount": "$480.00" },
+      { "Customer": "Robert Williams", "Job": "Plumbing Repair", "Amount": "$360.00" },
+      { "Customer": "The Palms Condo Assoc.", "Job": "Sprinkler Inspection", "Amount": "$175.00" },
+      { "Customer": "Amy Lewis", "Job": "Electrical Repair", "Amount": "$210.00" }
+    ],
+    step1Caption: "Matches every completed Jobber job to the right customer, line items, and pricing — automatically.",
+    checklist: ["Job details pulled from Jobber", "Customer & service address matched", "Line items priced from rate sheet", "Draft invoice created in QuickBooks Online"],
+    step2Caption: "Hands back a ready-to-send draft invoice for every completed job — queued for owner approval before it goes out.",
+    outputShape: "fanned",
+    outputTitlePrefix: "Draft Invoice",
+    editableInput: false,
+    ctaMailto: "hello@beaconsolutions.io",
+    disclaimer: "Fictional sample data · Acme Home Services is not a real company."
+  };
+  BeaconDemo.init(DEMO_DATA);
+</script>
+</body>
+</html>

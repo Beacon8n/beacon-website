@@ -1,0 +1,129 @@
+/* Beacon Demo Engine — shared styles. Copy this file verbatim into every demo repo as engine.css.
+   Do not fork/edit per-idea — all idea-specific content comes from DEMO_DATA in index.html. */
+
+:root { --navy: #1B2B6B; --gold: #E5A823; --cream: #F7F4EE; }
+
+* { box-sizing: border-box; }
+body {
+  margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--cream); color: var(--navy);
+}
+.hidden { display: none !important; }
+
+.topbar { display: flex; align-items: center; gap: 14px; padding: 28px 40px 0; }
+.topbar .logo { height: 28px; }
+.pill {
+  font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--navy);
+  border: 1px solid var(--navy); border-radius: 999px; padding: 4px 12px; opacity: .7;
+}
+
+.stage-header { text-align: center; margin: 40px 0 8px; }
+.btn-primary {
+  font-family: inherit; font-weight: 700; font-size: 15px; color: #fff; background: var(--navy);
+  border: none; border-radius: 999px; padding: 14px 32px; cursor: pointer; box-shadow: 0 4px 14px rgba(27,43,107,.25);
+}
+.btn-primary:hover { filter: brightness(1.08); }
+.stage-caption { max-width: 480px; margin: 14px auto 0; font-size: 14px; font-weight: 600; color: var(--navy); line-height: 1.4; }
+
+.stage {
+  max-width: 1200px; margin: 50px auto; padding: 0 40px;
+  display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 0 26px;
+}
+.col { min-height: 260px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.connector { width: 90px; height: 60px; position: relative; }
+.connector svg { width: 100%; height: 100%; overflow: visible; }
+.connector-caption {
+  position: absolute; top: 64px; left: 50%; transform: translateX(-50%); width: 150px;
+  font-size: 11.5px; color: var(--navy); text-align: center; line-height: 1.35; opacity: .85;
+}
+
+.card {
+  background: #fff; border-radius: 14px; padding: 18px 20px; box-shadow: 0 2px 12px rgba(27,43,107,.1);
+  border: 1px solid rgba(27,43,107,.08); width: 100%; max-width: 300px; opacity: 0; transform: translateY(6px);
+  transition: opacity .4s ease, transform .4s ease;
+}
+.card.shown { opacity: 1; transform: none; }
+.card-badge {
+  float: right; font-size: 11px; font-weight: 700; color: #9a6f0c; background: rgba(229,168,35,.16);
+  border-radius: 999px; padding: 2px 10px;
+}
+.card-title { font-weight: 700; font-size: 14px; margin: 0 0 10px; }
+.card-row { display: flex; justify-content: space-between; font-size: 12.5px; padding: 6px 0; border-top: 1px solid #eee; }
+.card-row:first-of-type { border-top: none; }
+.card.clickable { cursor: pointer; }
+.card-open-hint { font-size: 11px; color: var(--gold); font-weight: 700; margin-top: 8px; }
+
+.engine-box {
+  width: 220px; height: 220px; border-radius: 20px; background: var(--navy); color: #fff;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  padding: 20px; box-shadow: 0 8px 24px rgba(27,43,107,.3); text-align: center;
+}
+.engine-box .logo-sm { height: 26px; filter: brightness(0) invert(1); }
+.engine-box .engine-name { font-weight: 700; font-size: 15px; }
+.spinner {
+  width: 26px; height: 26px; border-radius: 50%; border: 3px solid rgba(255,255,255,.25);
+  border-top-color: var(--gold); animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+.checklist { list-style: none; margin: 6px 0 0; padding: 0; text-align: left; font-size: 12px; width: 100%; }
+.checklist li { opacity: .35; padding: 3px 0; transition: opacity .3s ease; }
+.checklist li.done { opacity: 1; }
+.checklist li.done::before { content: "✓ "; color: var(--gold); font-weight: 700; }
+.checklist li:not(.done)::before { content: "○ "; opacity: .5; }
+
+.empty-hint {
+  border: 1px dashed rgba(27,43,107,.3); border-radius: 14px; padding: 30px 20px; text-align: center;
+  color: #999; font-size: 13px; width: 100%; max-width: 300px;
+}
+
+.fan { position: relative; width: 100%; max-width: 320px; height: 220px; }
+.fan-card {
+  position: absolute; top: 10px; width: 92px; height: 120px; background: #fff; border-radius: 8px;
+  box-shadow: 0 3px 10px rgba(27,43,107,.18); border: 1px solid rgba(27,43,107,.1); cursor: pointer;
+  padding: 8px; font-size: 9px; color: #444; overflow: hidden; opacity: 0; transition: opacity .3s ease, transform .3s ease;
+}
+.fan-card.shown { opacity: 1; }
+.fan-card .fan-label { font-weight: 700; font-size: 9px; color: var(--navy); display: block; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.single-output {
+  background: #fff; border-radius: 14px; padding: 22px; box-shadow: 0 4px 16px rgba(27,43,107,.15);
+  border: 1px solid rgba(27,43,107,.1); width: 100%; max-width: 320px; opacity: 0; transform: translateY(6px);
+  transition: opacity .4s ease, transform .4s ease;
+}
+.single-output.shown { opacity: 1; transform: none; }
+
+.cta-wrap { text-align: center; margin: 10px 0 50px; }
+.btn-cta {
+  display: inline-block; font-weight: 700; font-size: 14px; color: var(--navy); background: var(--gold);
+  border-radius: 999px; padding: 12px 26px; text-decoration: none; opacity: 0; transform: translateY(6px);
+  transition: opacity .4s ease, transform .4s ease;
+}
+.cta-wrap.shown .btn-cta { opacity: 1; transform: none; }
+
+footer { text-align: center; padding: 0 20px 40px; font-size: 12px; color: #999; line-height: 1.6; }
+
+.lightbox, .modal {
+  position: fixed; inset: 0; background: rgba(27,43,107,.55); display: flex; align-items: center; justify-content: center; z-index: 50;
+}
+.lightbox-inner, .modal-inner {
+  background: #fff; border-radius: 14px; padding: 24px; max-width: 90vw; max-height: 85vh; overflow: auto; position: relative;
+}
+.lightbox-nav, .modal-nav { display: flex; justify-content: space-between; margin-top: 14px; gap: 10px; }
+.lightbox-nav button, .modal-nav button {
+  font-family: inherit; font-weight: 600; font-size: 13px; border: 1px solid var(--navy); color: var(--navy);
+  background: #fff; border-radius: 8px; padding: 8px 16px; cursor: pointer;
+}
+.lightbox-close, .modal-close {
+  position: absolute; top: 10px; right: 14px; border: none; background: none; font-size: 20px; cursor: pointer; color: var(--navy);
+}
+.modal-field { margin-bottom: 12px; }
+.modal-field label { display: block; font-size: 11px; font-weight: 700; text-transform: uppercase; color: #888; margin-bottom: 4px; }
+.modal-field input, .modal-field textarea {
+  width: 100%; font-family: inherit; font-size: 13px; padding: 8px 10px; border: 1px solid #ddd; border-radius: 8px;
+}
+
+@media (max-width: 900px) {
+  .stage { grid-template-columns: 1fr; gap: 30px 0; }
+  .connector { width: 100%; height: 40px; transform: rotate(90deg); margin: 10px 0; }
+  .connector-caption { position: static; transform: none; width: 100%; margin-top: 6px; }
+}
