@@ -468,8 +468,9 @@ function render(t) {
   pre.classList.toggle('press', t >= P.approve.press && t < P.approve.to - .2);
   outs.forEach((c, i) => c.classList.toggle('show', t >= P.outputsAt + i * .8));
 }
-const scrs = $$('#board:not(.nozoom) .scr');
-if (scrs.length) {
+const scrs = $$('#board .scr');
+// replay.zoom: false leaves the screens in place but never opens the full-size view
+if (scrs.length && !document.querySelector('#board.nozoom')) {
   const lb = document.createElement('div'); lb.className = 'lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-label', 'Screen, full size'); document.body.appendChild(lb);
   const close = () => { lb.classList.remove('show'); lb.innerHTML = ''; };
   scrs.forEach(f => f.addEventListener('click', () => { lb.innerHTML = ''; lb.appendChild($('img', f).cloneNode()); lb.classList.add('show'); }));
