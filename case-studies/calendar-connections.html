@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendar Connections case study</title>
+<link rel="icon" type="image/png" href="/logo.png">
+<meta name="claude:search" content="A case study page for Calendar Connections, a custom Microsoft 365 tool that reads a shared Excel team schedule, finds jobs tagged with each person's initials, syncs them to their Outlook calendar, drafts client emails and sends a change digest. Visitors watch an animated replay of one morning run, switch whose initials it follows, and estimate yearly hours saved for their own team. Navy and gold light page with spreadsheet, calendar and inbox mock-ups, a savings calculator, industry examples and a guardrail list.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--bg:#F7F7F5;--surface:#FFFFFF;--surface-2:#FBFBF9;--border:#E4E4E0;--border-b:#D0D0CB;
+--accent:#001B54;--accent-text:#001B54;--accent-r:rgba(0,27,84,0.06);--gold:#E5A823;--gold-r:rgba(229,168,35,0.16);
+--heading:#0E1D40;--text:#1A1F30;--mid:#676C7D;--dim:#A5A9B5;
+--ok:#2E7D5B;--ok-r:rgba(46,125,91,0.10);--warn:#9A6B00;--warn-r:rgba(229,168,35,0.16);--err:#C0392B;--err-r:rgba(192,57,43,0.10);
+--shadow-b:0 2px 8px rgba(0,0,0,0.08),0 8px 32px rgba(0,0,0,0.06);--glow-b:rgba(0,27,84,0.14);--glow-g:rgba(229,168,35,0.12)}
+:root[data-theme=dark]{color-scheme:dark;
+--bg:#0A1226;--surface:#111A33;--surface-2:#1A2447;--border:#222E52;--border-b:#2F3D69;
+--accent:#4A6E91;--accent-text:#7099BF;--accent-r:rgba(74,110,145,0.16);--gold-r:rgba(229,168,35,0.16);
+--heading:#F0F3FA;--text:#E2E7F2;--mid:#96A0B8;--dim:#68738F;
+--ok:#45B888;--ok-r:rgba(69,184,136,0.14);--warn:#E5A823;--warn-r:rgba(229,168,35,0.14);--err:#E8705F;--err-r:rgba(232,112,95,0.14);
+--shadow-b:0 4px 20px rgba(0,0,0,0.45);--glow-b:rgba(112,153,191,0.12);--glow-g:rgba(229,168,35,0.08)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;
+--bg:#0A1226;--surface:#111A33;--surface-2:#1A2447;--border:#222E52;--border-b:#2F3D69;
+--accent:#4A6E91;--accent-text:#7099BF;--accent-r:rgba(74,110,145,0.16);--gold-r:rgba(229,168,35,0.16);
+--heading:#F0F3FA;--text:#E2E7F2;--mid:#96A0B8;--dim:#68738F;
+--ok:#45B888;--ok-r:rgba(69,184,136,0.14);--warn:#E5A823;--warn-r:rgba(229,168,35,0.14);--err:#E8705F;--err-r:rgba(232,112,95,0.14);
+--shadow-b:0 4px 20px rgba(0,0,0,0.45);--glow-b:rgba(112,153,191,0.12);--glow-g:rgba(229,168,35,0.08)}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse 60% 70% at 100% 0%,var(--glow-b),transparent 75%),radial-gradient(ellipse 60% 90% at 0% 100%,var(--glow-g),transparent 75%)}
+a{color:var(--accent-text)}
+h1,h2,h3{color:var(--heading);margin:0}
+h1,h2{font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-weight:600;line-height:1.08}
+h1{font-size:clamp(32px,4.6vw,50px);letter-spacing:-1.2px;max-width:17ch}
+h2{font-size:clamp(26px,3vw,36px);letter-spacing:-0.6px;max-width:24ch}
+h3{font-size:17px;font-weight:600}
+p{margin:0}
+code{font:13.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;overflow-wrap:anywhere}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(40px,6vw,88px)}
+.band+.band{border-top:1px solid var(--border)}
+.lede{font-size:17px;color:var(--mid);max-width:62ch;margin-top:16px}
+.sub{color:var(--mid);max-width:62ch;margin-top:12px}
+
+/* top bar */
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+header .wrap{display:flex;align-items:center;gap:12px;height:60px}
+header img{height:30px;width:auto;object-fit:contain}
+header span{font-weight:500;font-size:14px;color:var(--mid)}
+header a{margin-left:auto;font-size:14px;font-weight:500;text-decoration:none;padding:10px 14px;border:1px solid var(--border-b);border-radius:9px;color:var(--accent-text)}
+header a:hover{background:var(--accent-r)}
+.rev{display:none}
+:root[data-theme=dark] .rev{display:block}:root[data-theme=dark] .std{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .rev{display:block}:root:not([data-theme=light]) .std{display:none}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end}
+.eyebrow{font-size:14px;color:var(--mid);margin-bottom:14px}
+.eyebrow b{color:var(--accent-text);font-weight:600}
+dl.facts{margin:0;display:grid;gap:0;border-top:1px solid var(--border)}
+.facts div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.facts dt{font-size:14px;color:var(--mid)}
+.facts dd{margin:0;font-size:15px;font-weight:500}
+.hero{align-items:center}
+.hero h1{font-size:clamp(34px,4.6vw,52px);max-width:20ch}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.acts a{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:9px;font-weight:500;font-size:15px;text-decoration:none;transition:opacity .15s,background .15s}
+.acts .btn{background:var(--accent);color:#fff}.acts .btn:hover{opacity:.8}
+.acts .ghost{border:1px solid var(--border-b);color:var(--accent-text)}.acts .ghost:hover{background:var(--accent-r)}
+.cvt{display:grid;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--surface)}
+.cv{padding:18px 20px}
+.cv+.cv{border-top:1px solid var(--border)}
+.cv.tool{background:var(--accent);color:#fff}
+.cv.tool .ck{color:var(--gold)}
+.ck{font-size:13px;font-weight:600;color:var(--mid);margin-bottom:4px}
+.cv p:last-child{font-size:15.5px;line-height:1.55}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+
+/* replay */
+.stage{margin-top:clamp(28px,4vw,44px);background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:14px 16px;border-bottom:1px solid var(--border)}
+.who{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mid)}
+.seg{display:inline-flex;border:1px solid var(--border-b);border-radius:9px;overflow:hidden}
+.seg button{font:500 14px 'Inter',sans-serif;min-height:40px;min-width:48px;padding:0 12px;border:0;background:transparent;color:var(--text);cursor:pointer;transition:background .15s}
+.seg button+button{border-left:1px solid var(--border-b)}
+.seg button[aria-pressed=true]{background:var(--accent);color:#fff}
+.ctl{margin-left:auto;display:flex;align-items:center;gap:8px}
+.ctl button{font:500 14px 'Inter',sans-serif;min-height:44px;min-width:44px;padding:0 14px;border-radius:9px;border:1px solid var(--border-b);background:var(--surface);color:var(--text);cursor:pointer;transition:opacity .15s,background .15s}
+.ctl button:hover{background:var(--accent-r)}
+.ctl #play{background:var(--accent);color:#fff;border-color:var(--accent)}
+.ctl #play:hover{opacity:.8}
+.count{font-size:14px;color:var(--mid);font-variant-numeric:tabular-nums;min-width:5.5em;text-align:right}
+button:focus-visible,a:focus-visible{outline:2px solid var(--accent-text);outline-offset:2px}
+.caption{display:flex;gap:14px;align-items:flex-start;padding:16px;border-bottom:1px solid var(--border);background:var(--surface-2);min-height:84px}
+.caption .n{flex:none;width:32px;height:32px;border-radius:8px;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:600;font-size:14px}
+.caption p{font-size:16px;max-width:80ch}
+.caption small{display:block;font-size:13px;color:var(--mid);margin-top:2px}
+.dots{display:flex;gap:6px;padding:10px 16px 0}
+.dots button{flex:1;height:22px;border:0;background:transparent;cursor:pointer;padding:0;display:grid;align-items:center}
+.dots button::before{content:"";height:4px;border-radius:2px;background:var(--border);transition:background .15s}
+.dots button.on::before{background:var(--accent-text)}
+.dots button.cur::before{background:var(--gold)}
+.panes{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0}
+.pane{padding:16px;min-height:320px}
+.pane+.pane{border-left:1px solid var(--border)}
+.ph{display:flex;align-items:baseline;gap:8px;margin-bottom:12px}
+.ph h3{font-size:15px}
+.ph span{font-size:13px;color:var(--mid)}
+@media(max-width:900px){.panes{grid-template-columns:minmax(0,1fr)}.pane+.pane{border-left:0;border-top:1px solid var(--border)}.ctl{margin-left:0}}
+
+/* sheet */
+.sheetwrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px}
+table.sheet{border-collapse:collapse;width:100%;min-width:640px;font-size:13px}
+.sheet th,.sheet td{border:1px solid var(--border);padding:6px 7px;vertical-align:top;text-align:left;transition:background .15s,opacity .15s}
+.sheet tr:first-child th,.sheet tr:first-child td{border-top:0}
+.sheet th:first-child,.sheet td:first-child{border-left:0}
+.sheet tr>*:last-child{border-right:0}
+.sheet tr:last-child>*{border-bottom:0}
+.sheet .hdr th{background:var(--surface-2);font-weight:600;color:var(--mid);text-align:center}
+.sheet .hdr th:first-child{text-align:left}
+.sheet .hdr.lit th{background:var(--accent-r);color:var(--accent-text)}
+.sheet td.fm{font-weight:500;white-space:nowrap;width:1%}
+.sheet td{color:var(--text);height:46px}
+.s{display:inline;border-radius:4px;padding:1px 2px;transition:background .15s,color .15s,box-shadow .15s}
+.slash{color:var(--dim);padding:0 3px}
+.split .slash{color:var(--gold);font-weight:600}
+.split .s{box-shadow:inset 0 -1px 0 var(--border-b)}
+.match .s{color:var(--dim);box-shadow:none}
+.match .s.hit{color:var(--heading);background:var(--gold-r);box-shadow:inset 0 0 0 1px var(--gold);font-weight:500}
+.match .s.bad{color:var(--err);text-decoration:line-through}
+.note{font-size:13px;color:var(--mid);margin-top:10px}
+
+/* outlook + mail */
+.list{display:grid;gap:6px}
+.ev{display:grid;grid-template-columns:5.6em minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 10px;border:1px solid var(--border);border-radius:9px;font-size:14px;background:var(--surface);transition:opacity .2s,background .2s}
+.ev .d{color:var(--mid);font-size:13px;font-variant-numeric:tabular-nums}
+.ev .t{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ev .t small{display:block;font-weight:400;color:var(--mid);font-size:13px}
+.pill{font-size:12.5px;font-weight:500;padding:2px 8px;border-radius:6px;white-space:nowrap}
+.p-new{color:var(--ok);background:var(--ok-r)}
+.p-mov{color:var(--warn);background:var(--warn-r)}
+.p-del{color:var(--err);background:var(--err-r)}
+.p-keep{color:var(--mid);background:var(--accent-r)}
+.ev.gone{opacity:.55}.ev.gone .t{text-decoration:line-through}
+.ev.ghost{border-style:dashed;background:transparent}
+.empty{font-size:14px;color:var(--mid);padding:14px;border:1px dashed var(--border-b);border-radius:9px}
+.mailbox{margin-top:18px}
+.draft{border:1px solid var(--border);border-radius:9px;padding:10px 12px;font-size:14px;background:var(--surface)}
+.draft+.draft{margin-top:6px}
+.draft .to{font-size:13px;color:var(--mid)}
+.draft .to b{color:var(--err);font-weight:500}
+.draft .subj{font-weight:600;margin:2px 0}
+.draft .body{color:var(--mid);font-size:13.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.digest{border:1px solid var(--border-b);border-radius:10px;padding:12px 14px;margin-top:6px;font-size:14px;box-shadow:var(--shadow-b);background:var(--surface)}
+.digest .subj{font-weight:600}
+.digest h4{margin:10px 0 2px;font-size:13.5px}
+.digest ul{margin:0;padding-left:18px;color:var(--text)}
+.digest .foot{font-size:13px;color:var(--mid);margin-top:10px}
+.h-new{color:var(--ok)}.h-mov{color:var(--warn)}.h-del{color:var(--err)}
+.fine{font-size:13px;color:var(--mid);padding:12px 16px;border-top:1px solid var(--border)}
+
+/* before */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:32px;border:1px solid var(--border);border-radius:14px;background:var(--surface);overflow:hidden}
+.steps li{list-style:none;padding:18px;position:relative}
+.steps li+li{border-left:1px solid var(--border)}
+.steps b{display:block;color:var(--heading);margin-bottom:4px}
+.steps p{font-size:15px;color:var(--mid)}
+.steps .loop{font-size:13px;color:var(--warn);margin-top:10px;font-weight:500}
+ol.steps{padding:0;margin-bottom:0}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}.steps li+li{border-left:0;border-top:1px solid var(--border)}}
+
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:32px;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--surface)}
+.stat{padding:22px 20px}
+.stat+.stat{border-left:1px solid var(--border)}
+.stat .v{font:600 clamp(34px,4vw,48px)/1 'Plus Jakarta Sans',sans-serif;color:var(--heading);letter-spacing:-1px;font-variant-numeric:tabular-nums}
+.stat .tg{display:inline-block;font-size:12.5px;font-weight:500;padding:2px 8px;border-radius:6px;margin:12px 0 6px}
+.stat .tg.m{color:var(--ok);background:var(--ok-r)}.stat .tg.p{color:var(--warn);background:var(--warn-r)}
+.stat p{font-size:15px;color:var(--mid)}
+.stat p.mt{margin-top:6px}
+.why{margin-top:24px;max-width:68ch;font-size:16px}
+@media(max-width:820px){.stats{grid-template-columns:minmax(0,1fr)}.stat+.stat{border-left:0;border-top:1px solid var(--border)}}
+
+/* savings */
+.calc{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0;margin-top:32px;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--surface)}
+.inputs{padding:20px;display:grid;gap:18px}
+.in label{display:flex;justify-content:space-between;gap:12px;font-size:15px;font-weight:500}
+.in label output{color:var(--accent-text);font-weight:600;font-variant-numeric:tabular-nums}
+.in small{display:block;font-size:13px;color:var(--mid)}
+.in input{width:100%;margin-top:8px;accent-color:var(--accent-text);height:28px}
+.result{padding:24px;border-left:1px solid var(--border);background:var(--surface-2);display:flex;flex-direction:column}
+.rk{font-size:14px;color:var(--mid)}
+.big{font:600 clamp(52px,7vw,84px)/1 'Plus Jakarta Sans',sans-serif;color:var(--heading);letter-spacing:-2px;margin:8px 0 6px;font-variant-numeric:tabular-nums}
+.per{font-size:15px;color:var(--text)}
+.bars{margin-top:20px;display:grid;gap:12px}
+.scroll{overflow-x:auto}
+.sp .l{display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px}
+.sp .l b{font-weight:600;font-variant-numeric:tabular-nums}
+.sp .t{height:10px;border-radius:5px;background:var(--border)}
+.sp .f{height:100%;border-radius:5px;background:var(--c,var(--accent-text));transition:width .25s}
+.caveat{margin-top:auto;padding-top:18px;font-size:13px;color:var(--mid)}
+@media(max-width:820px){.calc{grid-template-columns:minmax(0,1fr)}.result{border-left:0;border-top:1px solid var(--border)}}
+
+/* fits */
+.fits{width:100%;margin-top:32px;border-collapse:collapse;background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;font-size:15px}
+.fits th,.fits td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--border);vertical-align:top}
+.fits th{font-size:13px;font-weight:500;color:var(--mid);background:var(--surface-2)}
+.fits tr:last-child td{border-bottom:0}
+.fits td:first-child{font-weight:600;color:var(--heading)}
+.fits td:last-child{color:var(--mid)}
+@media(max-width:600px){.fits{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--border)}.stack td{display:flow-root;border:0;padding:3px 16px 3px calc(16px + 7.5em)}.stack td::before{content:attr(data-l);float:left;width:7em;margin-left:-7.5em;color:var(--mid);font-weight:400;font-size:13px}}
+
+/* wiring */
+.wire{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr) 28px minmax(0,1.1fr) 28px minmax(0,1.2fr);align-items:center;margin-top:32px}
+.node{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px}
+.node .k{font-size:13px;color:var(--mid)}
+.node b{display:block;color:var(--heading);font-size:15.5px;margin:2px 0 4px}
+.node p{font-size:14px;color:var(--mid)}
+.node.main{border-color:var(--accent-text);box-shadow:inset 0 0 0 1px var(--accent-text)}
+.arrow{height:2px;background:var(--border-b);position:relative}
+.arrow::after{content:"";position:absolute;right:-1px;top:-4px;border:5px solid transparent;border-left:6px solid var(--border-b);border-right:0}
+.outs{display:grid;gap:8px}
+.tenant{margin-top:14px;font-size:14px;color:var(--mid);display:flex;gap:8px;align-items:center}
+.tenant::before{content:"";width:18px;height:0;border-top:2px dashed var(--accent-text)}
+@media(max-width:980px){.wire{grid-template-columns:minmax(0,1fr);gap:0}.arrow{width:2px;height:22px;justify-self:center}.arrow::after{right:auto;top:auto;bottom:-1px;left:-4px;border:5px solid transparent;border-top:6px solid var(--border-b);border-bottom:0}}
+
+/* guardrails */
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin-top:32px;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--surface)}
+.rule{padding:18px;display:grid;grid-template-columns:2em minmax(0,1fr);gap:4px 12px;border-bottom:1px solid var(--border)}
+.rule:nth-child(odd){border-right:1px solid var(--border)}
+.rule:nth-last-child(-n+2){border-bottom:0}
+.rule .i{grid-row:span 2;font:600 22px 'Plus Jakarta Sans',sans-serif;color:var(--gold);line-height:1.1}
+.rule code{color:var(--accent-text);font-weight:600}
+.rule p{font-size:15px;color:var(--mid)}
+@media(max-width:820px){.rules{grid-template-columns:minmax(0,1fr)}.rule:nth-child(odd){border-right:0}.rule:nth-last-child(2){border-bottom:1px solid var(--border)}}
+
+/* rollout */
+.roll{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:32px;align-items:start}
+.cfg{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.cfg .r{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:10px;padding:11px 14px;border-bottom:1px solid var(--border);font-size:14px;align-items:center}
+.cfg .r:last-child{border-bottom:0}
+.cfg .r .v{color:var(--mid)}
+.cfg .r.key{background:var(--gold-r)}
+.cfg .r.key .v{color:var(--heading);font-weight:600}
+.cfg .lab{font-size:13px;color:var(--mid)}
+.access{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.access th,.access td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+.access th{font-size:13px;font-weight:500;color:var(--mid);background:var(--surface-2)}
+.access tr:last-child td{border-bottom:0}
+.access td:first-child{font-weight:500}
+@media(max-width:820px){.roll{grid-template-columns:minmax(0,1fr)}}
+
+/* cta + footer */
+.cta{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:end}
+.cta .btn{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:9px;background:var(--accent);color:#fff;text-decoration:none;font-weight:500;font-size:15px;transition:opacity .15s}
+.cta .btn:hover{opacity:.8}
+.cta .addr{font-size:14px;color:var(--mid);margin-top:10px}
+footer{border-top:1px solid var(--border);padding-block:32px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center}
+footer img{height:72px;width:auto;object-fit:contain}
+footer p{font-size:13px;color:var(--mid);max-width:70ch}
+@media(max-width:820px){.cta{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <a href="/offerings#demos" class="home" style="margin:0;padding:0;border:0;background:transparent;display:flex" aria-label="Back to Beacon Solutions demos"><img class="std" src="calendar-connections/beacon-mark.svg" alt="Beacon Solutions"><img class="rev" src="calendar-connections/beacon-mark-reversed.svg" alt="Beacon Solutions"></a>
+  <span>Case study</span>
+  <a href="#ask">Is this your morning?</a>
+</div></header>
+
+<main>
+<section class="band"><div class="wrap">
+  <div class="hero">
+    <div>
+      <p class="eyebrow"><b>Calendar Connections</b> · Case study</p>
+      <h1>What does your team compile, write, or review manually every morning?</h1>
+      <p class="lede">This tool exists because one team had one specific, repeated chore. Yours will have its own. Tell us how the work moves today and we will tell you plainly whether a small tool like this would pay for itself.</p>
+      <div class="acts">
+        <a class="btn" href="#ask">Tell us how yours works</a>
+        <a class="ghost" href="#replay">Watch it run</a>
+      </div>
+    </div>
+    <div class="cvt">
+      <div class="cv"><p class="ck">The chore</p><p>Every account manager at a commercial landscaping company opened one shared crew schedule each morning and read every row to find their own jobs. Then they emailed clients about anything new or moved, when they remembered.</p></div>
+      <div class="cv tool"><p class="ck">The tool</p><p>Reads that schedule before anyone starts work, puts each person's jobs on their own Outlook calendar, drafts the client emails, and sends one short note of what changed.</p></div>
+      <div class="cv"><p class="ck">The result</p><p>6 to 8 hours a month back for the account manager who built it, and clients told about new or moved dates the same morning.</p></div>
+      <div class="cv"><p class="ck">Built on</p><p>Excel, Outlook and Power Automate, inside the Microsoft 365 the company already had. Nothing leaves it. Client drafts use a Power Automate Premium connector; without Premium, the same emails arrive as ready-to-copy text in the digest.</p></div>
+    </div>
+  </div>
+
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Before: the whole spreadsheet, read by eye, by every person, every day.</h2>
+  <p class="sub">The shared schedule is the source of truth, but it is organized by crew, not by the person responsible for the client. Finding your own work means reading everyone's, and so does every one of your colleagues.</p>
+  <ol class="steps">
+    <li><b>Open the shared schedule</b><p>One workbook, edited by the office all week.</p></li>
+    <li><b>Read every row</b><p>Every crew, every day, week after week, looking for jobs tagged with your initials.</p><p class="loop">Repeated by each person, each morning</p></li>
+    <li><b>Copy it over</b><p>Re-type what you find into your own calendar, and spot what moved since yesterday.</p></li>
+    <li><b>Tell the client</b><p>When a job lands or shifts, write the email. On a busy day, some never get written.</p></li>
+  </ol>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Two pieces, both already inside the company's Microsoft 365.</h2>
+  <p class="sub">No outside server, no third-party app, no database. The script reads; the flow acts, and only on one person's own Outlook.</p>
+  <div class="wire">
+    <div class="node"><span class="k">Source</span><b>The shared schedule</b><p>Any Excel workbook in SharePoint or Teams. Opened read only, never edited.</p></div>
+    <div class="arrow"></div>
+    <div class="node"><span class="k">Office Script</span><b>Parser</b><p>Finds each week, splits shared cells, returns every job with your tag and a stable JobID.</p></div>
+    <div class="arrow"></div>
+    <div class="node main"><span class="k">Power Automate</span><b>Daily flow, early morning</b><p>Compares the next 365 days of jobs with what is already on your calendar: new, moved, or gone.</p></div>
+    <div class="arrow"></div>
+    <div class="outs">
+      <div class="node"><span class="k">Outlook calendar</span><b>Add, move, delete</b><p>All-day events, category Calendar Connections.</p></div>
+      <div class="node"><span class="k">Outlook drafts</span><b>Client emails</b><p>New and moved jobs. To left blank.</p></div>
+      <div class="node"><span class="k">Inbox</span><b>One digest</b><p>Only on days something changed.</p></div>
+    </div>
+  </div>
+  <p class="tenant">Everything above runs inside the company tenant, under one person's own account.</p>
+  <p class="sub">Adding a teammate is a setup, not a new build. They import the same flow, sign in with their own account, and change one value: their initials. Everyone shares the one script on the workbook, so a fix to the parser reaches the whole team the next morning.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>Watch one morning run.</h2>
+  <p class="sub">Every step below is what the script and flow do before anyone starts work. Pick whose initials to follow, let it play, or step through at your own pace.</p>
+  <div class="stage" id="replay" aria-label="Replay of one morning run">
+    <div class="bar">
+      <div class="who"><span id="wholab">Whose calendar</span>
+        <div class="seg" role="group" aria-labelledby="wholab" id="tags"></div>
+      </div>
+      <div class="ctl">
+        <button id="prev" aria-label="Previous step">&#8592;</button>
+        <button id="play">Pause</button>
+        <button id="next" aria-label="Next step">&#8594;</button>
+        <span class="count" id="count" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="dots" id="dots"></div>
+    <div class="caption"><div class="n" id="capn">1</div><p id="cap"></p></div>
+    <div class="panes">
+      <div class="pane">
+        <div class="ph"><h3>Team schedule.xlsx</h3><span>Shared workbook · read only</span></div>
+        <div class="sheetwrap"><table class="sheet" id="sheet"></table></div>
+        <p class="note" id="sheetnote">Week of June 8. One cell can hold two jobs, split by a slash.</p>
+      </div>
+      <div class="pane">
+        <div class="ph"><h3>Outlook</h3><span id="olsub">Calendar Connections category</span></div>
+        <div class="list" id="ol"></div>
+        <div class="mailbox">
+          <div class="ph"><h3>Drafts and inbox</h3></div>
+          <div id="mail"></div>
+        </div>
+      </div>
+    </div>
+    <p class="fine">Sample week. Crews, clients and initials are made up; the steps and rules are the ones the real script and flow follow.</p>
+  </div>
+</div></section>
+
+<section class="band" id="result"><div class="wrap">
+  <h2>6 to 8 hours a month back, for one account manager.</h2>
+  <p class="sub">Calendar Connections was built by Beacon co-founder Scott VanDrunen while he was an account manager on this team. Nobody asked for it. He saw the morning scan as wasted time, built the fix himself, ran it on his own calendar every day, and packaged it so any colleague could set it up with their own initials.</p>
+  <div class="stats">
+    <div class="stat"><div class="v">6 to 8 h</div><span class="tg m">Measured</span><p>Saved per month by one account manager, across the morning scan, entering jobs as appointments on their own calendar, and the client emails.</p></div>
+    <div class="stat"><div class="v">~1,100 h</div><span class="tg p">Projected</span><p>Per year if all 13 account managers ran it. The range is 936 to 1,248 hours, about 23 to 31 full work weeks.</p></div>
+    <div class="stat"><div class="v">Same morning</div><span class="tg m">Measured</span><p>Client notice on new and rescheduled jobs. The draft is waiting before the workday starts.</p></div>
+  </div>
+  <p class="why">The hours are the easy part to count. The bigger change was outreach. Clients hear about a new or moved date from their account manager the morning it changes, instead of whenever someone gets to it, and no update gets lost on a busy day.</p>
+</div></section>
+
+<section class="band" id="savings"><div class="wrap">
+  <h2>Small per person. Large across a team.</h2>
+  <p class="sub">Six to eight hours a month feels small for one person. Multiply it by everyone who does the same chore and it is weeks of paid time a year. The starting values reproduce what the tool saved its first user. Put in your own team's numbers.</p>
+  <div class="calc">
+    <div class="inputs" id="inputs"></div>
+    <div class="result">
+      <p class="rk">Hours given back per year, whole team</p>
+      <p class="big" id="total"></p>
+      <p class="per" id="per"></p>
+      <div class="bars" id="bars"></div>
+      <p class="caveat">An estimate from the inputs on the left. The starting values match the measured 6 to 8 hours a month for one account manager; the team total is a projection, not a measured result.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>It reads the shared calendar. It only writes to yours, and never sends.</h2>
+  <p class="sub">Each of these is built into the script or the flow itself, not left to a policy document.</p>
+  <div class="stats">
+    <div class="stat"><h3>It never edits the shared schedule</h3><p class="mt">The workbook is opened, read and closed. The office keeps working in it exactly as before.</p></div>
+    <div class="stat"><h3>It never sends anything</h3><p class="mt">Client emails wait in Drafts with the To line empty. A person reads, addresses and sends every one.</p></div>
+    <div class="stat"><h3>Nothing to lose if it stops</h3><p class="mt">If a run fails, the flow's owner gets an email. Turn it off and every calendar stays as it was. There is no separate database to back up or clean up.</p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>The calendar was one build. The pattern fits any morning chore.</h2>
+  <p class="sub">Calendar Connections automates one thing a whole team did by hand every morning. Strip away the landscaping and it is four steps that fit most businesses. The sources and the outputs change. The logic does not.</p>
+  <ol class="steps">
+    <li><b>1. Pull</b><p>Before anyone starts work, gather the information from wherever it lives: a shared spreadsheet, a CRM, an inbox, a job board.</p></li>
+    <li><b>2. Parse</b><p>Sort out what belongs to each person and what changed since yesterday. Nobody reads every row again.</p></li>
+    <li><b>3. Act</b><p>Do the follow-up work: put appointments on the right calendars, draft the client emails, set the reminders. A person still approves anything that goes out.</p></li>
+    <li><b>4. Overview</b><p>Send each person one short email of what is new, what moved and what needs them today. On a quiet day, nothing.</p><p class="loop">Runs for every person, every morning</p></li>
+  </ol>
+  <div class="scroll"><table class="fits stack">
+    <thead><tr><th>Team</th><th>Pulled from</th><th>Parsed for</th><th>Created automatically</th><th>Morning overview</th></tr></thead>
+    <tbody id="fits"></tbody>
+  </table></div>
+  <p class="note">The first row is the finished build on this page. The others are examples of the same four steps applied to different teams.</p>
+</div></section>
+
+<section class="band" id="ask"><div class="wrap cta">
+  <div>
+    <h2>Every team has a chore like this one.</h2>
+    <p class="sub">A spreadsheet someone reads line by line, a report someone retypes, an email someone writes from scratch every time, information someone pulls together from different sources every morning. Describe yours in a few sentences. If a small tool would not pay for itself, we will say so.</p>
+  </div>
+  <div>
+    <a class="btn" href="mailto:developers@beaconbsolutions.com?subject=Shared%20calendar%20question">Tell us how yours works</a>
+    <p class="addr">developers@beaconbsolutions.com</p>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <img class="std" src="calendar-connections/beacon-logo-full.svg" alt="Beacon Solutions"><img class="rev" src="calendar-connections/beacon-logo-full-reversed.svg" alt="Beacon Solutions">
+  <p>Beacon Solutions · Case study. The replay uses made-up crews, clients and initials, and the savings figure is an estimate from the inputs shown. The 6 to 8 hours a month is measured on one account manager's calendar; team totals are projections. The tagging rules, flow steps, email templates and safeguards match the real tool's.</p>
+</div></footer>
+
+<script>
+{
+const DAYS=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const BASE=Date.UTC(2026,5,8); // Monday June 8 2026
+const FOREMEN=['Diaz crew','Brooks crew','Patel crew','Novak crew','Reyes crew'];
+// today's sheet: [crew, dayIndex, cell text]
+const TODAY=[
+ ['Diaz crew',0,'Hartley Dental AM / Birch St Condos JR'],['Diaz crew',1,'Oakview School KL'],['Diaz crew',2,'Marlow Hotel AM'],
+ ['Brooks crew',0,'Fenwick Offices KL'],['Brooks crew',1,'Cedar Ridge HOA AM / Pine Plaza KL'],['Brooks crew',3,'Lakeside Clinic JR'],
+ ['Patel crew',1,'Grant Library JR'],['Patel crew',2,'Westgate Mall AM'],['Patel crew',4,'Summit Bank KL / Harbor Lofts JR'],
+ ['Novak crew',0,'Elm Court Apts JR'],['Novak crew',3,'Riverside Church AM'],['Novak crew',4,'Kessler Residence Am'],
+ ['Reyes crew',2,'Northpoint Warehouse KL'],['Reyes crew',5,'Civic Center JR']
+];
+// what differed yesterday: added today, moved (old day), removed since
+const ADDED=['Riverside Church','Northpoint Warehouse','Elm Court Apts'];
+const MOVED={'Westgate Mall':3,'Fenwick Offices':2,'Grant Library':0};
+const REMOVED=[['Reyes crew',4,'Dalton Residence','AM'],['Patel crew',3,'Quarry Park','KL'],['Novak crew',2,'Avery Hall','JR']];
+const TAGS=['AM','JR','KL'];
+const TAG_RE=/\s([A-Z]{2})\s*$/;
+
+const iso=d=>new Date(BASE+d*864e5).toISOString().slice(0,10);
+const fmt=(d,o)=>new Date(BASE+d*864e5).toLocaleDateString('en-US',Object.assign({timeZone:'UTC'},o));
+const short=d=>fmt(d,{weekday:'short',month:'short',day:'numeric'});
+const long=d=>fmt(d,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// same FNV-style hash as the Office Script
+function jobId(title,dateIso){const n=title.toLowerCase().replace(/\s+/g,' ').trim()+'|'+dateIso;let h=0x811c9dc5;for(let i=0;i<n.length;i++){h^=n.charCodeAt(i);h=(h+((h<<1)+(h<<4)+(h<<7)+(h<<8)+(h<<24)))>>>0}return h.toString(16).padStart(8,'0')}
+
+function parse(tag){
+  const out=[];
+  for(const [fm,d,cell] of TODAY){
+    for(const seg of cell.split(/\s*\/\s*/)){const m=seg.match(TAG_RE);if(m&&m[1]===tag){const title=seg.replace(TAG_RE,'').trim();out.push({fm,d,title,id:jobId(title,iso(d))})}}
+  }
+  return out.sort((a,b)=>a.d-b.d);
+}
+function reconcile(tag){
+  const today=parse(tag);
+  const yest=today.filter(j=>!ADDED.includes(j.title)).map(j=>j.title in MOVED?{...j,d:MOVED[j.title]}:j);
+  for(const [fm,d,title,t] of REMOVED) if(t===tag) yest.push({fm,d,title});
+  const rows=[];
+  for(const j of today){const y=yest.find(x=>x.title===j.title);rows.push(!y?{...j,st:'new'}:y.d!==j.d?{...j,st:'mov',old:y.d}:{...j,st:'keep'})}
+  for(const y of yest) if(!today.some(j=>j.title===y.title)) rows.push({...y,st:'del'});
+  return {today,yest:yest.sort((a,b)=>a.d-b.d),rows:rows.sort((a,b)=>a.d-b.d)};
+}
+
+const STEPS=[
+ t=>['Early morning. The flow wakes up on its schedule.','It runs before anyone opens a laptop, in the team’s own time zone.'],
+ t=>['The Office Script opens the workbook read only and finds each week block.','A week block is a row that starts with a month name and carries seven day numbers. Each Monday is worked out from there.'],
+ t=>['Every cell is split on the slash.','Two jobs sharing a cell are judged on their own, so one person’s job never drags in someone else’s.'],
+ t=>[`Only segments ending in a space and exactly “${t}” count.`,`Tags are strict on purpose: “${t[0]+t[1].toLowerCase()}”, lowercase or three letters are ignored, which keeps the office’s tagging clean.`],
+ t=>['The flow reads your Outlook, but only events in the Calendar Connections category.','Each job is sorted: new, moved, unchanged, or gone from the sheet. Your own meetings are never looked at.'],
+ t=>['Outlook is brought in step.','New jobs become all-day events, moved jobs shift to their new date, jobs that left the sheet are deleted.'],
+ t=>['Client emails are drafted for new and moved jobs.','The To line is left blank and nothing is sent. A removed job gets no email: a cancellation is a phone call.'],
+ t=>['One short digest lands in the inbox.','It lists what changed under New, Moved and Removed. On a quiet day, no email at all.']
+];
+const N=STEPS.length;
+let tag='AM',step=0,timer=null;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=id=>document.getElementById(id);
+
+function renderSheet(){
+  let h='<tr class="hdr'+(step>=1?' lit':'')+'"><th>June</th>'+DAYS.map((_,i)=>`<th>${8+i}</th>`).join('')+'</tr>';
+  for(const fm of FOREMEN){
+    h+=`<tr><td class="fm">${esc(fm)}</td>`;
+    for(let d=0;d<7;d++){
+      const c=TODAY.find(x=>x[0]===fm&&x[1]===d);
+      if(!c){h+='<td></td>';continue}
+      h+='<td>'+c[2].split(/\s*\/\s*/).map(seg=>{const m=seg.match(TAG_RE);const loose=!m&&/\s[A-Za-z]{2}$/.test(seg)&&seg.slice(-2).toUpperCase()===tag;return `<span class="s${m&&m[1]===tag?' hit':''}${loose?' bad':''}">${esc(seg)}</span>`}).join('<span class="slash">/</span>')+'</td>';
+    }
+    h+='</tr>';
+  }
+  const t=$('sheet');t.innerHTML=h;t.className='sheet'+(step>=2?' split':'')+(step>=3?' match':'');
+  const n=parse(tag).length;
+  $('sheetnote').textContent=step>=3?`${n} segments tagged ${tag} this week. Everything else is skipped.`:'Week of June 8. One cell can hold two jobs, split by a slash.';
+}
+const PILL={new:['p-new','New'],mov:['p-mov','Moved'],keep:['p-keep','Unchanged'],del:['p-del','Removed']};
+function renderOutlook(){
+  const r=reconcile(tag);let h='';
+  if(step<4){
+    $('olsub').textContent='Calendar Connections category, as of yesterday';
+    h=r.yest.map(j=>`<div class="ev"><span class="d">${short(j.d)}</span><span class="t">${esc(j.title)}<small>${esc(j.fm)}</small></span><span></span></div>`).join('');
+  }else{
+    const done=step>=5;
+    $('olsub').textContent=done?'Calendar Connections category, after this run':'Compared with this morning’s sheet';
+    h=r.rows.map(j=>{
+      const [cls,lab]=PILL[j.st];
+      const d=done||j.st==='del'?j.d:(j.st==='mov'?j.old:j.d);
+      const extra=j.st==='mov'?(done?`moved from ${short(j.old)}`:`moving to ${short(j.d)}`):esc(j.fm);
+      const c=j.st==='del'&&done?' gone':j.st==='new'&&!done?' ghost':'';
+      return `<div class="ev${c}"><span class="d">${short(d)}</span><span class="t">${esc(j.title)}<small>${extra}</small></span><span class="pill ${cls}">${lab}</span></div>`;
+    }).join('');
+  }
+  $('ol').innerHTML=h||'<div class="empty">No managed events yet.</div>';
+}
+function renderMail(){
+  const r=reconcile(tag);let h='';
+  if(step<6){h='<div class="empty">Nothing here yet. Drafts appear for new and moved jobs.</div>'}
+  else{
+    h=r.rows.filter(j=>j.st==='new'||j.st==='mov').map(j=>j.st==='new'
+      ?`<div class="draft"><div class="to">Draft · To: <b>blank, you add the client</b></div><div class="subj">Project scheduled: ${esc(j.title)}</div><div class="body">We wanted to let you know that we have your project at ${esc(j.title)} scheduled for ${long(j.d)}.</div></div>`
+      :`<div class="draft"><div class="to">Draft · To: <b>blank, you add the client</b></div><div class="subj">Scheduling update: ${esc(j.title)}</div><div class="body">The work at ${esc(j.title)} has been rescheduled from ${long(j.old)} to ${long(j.d)}.</div></div>`).join('');
+    if(step>=7){
+      const g=s=>r.rows.filter(j=>j.st===s);
+      const sec=(s,cls,lab,line)=>g(s).length?`<h4 class="${cls}">${lab} (${g(s).length})</h4><ul>${g(s).map(line).join('')}</ul>`:'';
+      const nd=g('new').length+g('mov').length;
+      h+=`<div class="digest"><div class="to" style="font-size:13px;color:var(--mid)">Inbox · from your flow</div><div class="subj">Schedule changes: ${short(0)}</div>`+
+        sec('new','h-new','New',j=>`<li><b>${esc(j.title)}</b>, ${short(j.d)} (${esc(j.fm)})</li>`)+
+        sec('mov','h-mov','Moved',j=>`<li><b>${esc(j.title)}</b>, ${short(j.old)} to ${short(j.d)} (${esc(j.fm)})</li>`)+
+        sec('del','h-del','Removed',j=>`<li><b>${esc(j.title)}</b>, last on ${short(j.d)}</li>`)+
+        `<p class="foot">${nd} draft${nd===1?'':'s'} waiting in Outlook Drafts. Initials: ${tag}</p></div>`;
+    }
+  }
+  $('mail').innerHTML=h;
+}
+function render(){
+  const [a,b]=STEPS[step](tag);
+  $('capn').textContent=step+1;$('cap').innerHTML=esc(a)+'<small>'+esc(b)+'</small>';
+  $('count').textContent=`Step ${step+1} of ${N}`;
+  $('dots').innerHTML=STEPS.map((_,i)=>`<button aria-label="Go to step ${i+1}" class="${i<step?'on':i===step?'cur':''}" data-i="${i}"></button>`).join('');
+  $('tags').innerHTML=TAGS.map(t=>`<button aria-pressed="${t===tag}" data-t="${t}">${t}</button>`).join('');
+  renderSheet();renderOutlook();renderMail();
+  $('play').textContent=timer?'Pause':step===N-1?'Replay':'Play';
+}
+function stop(){clearInterval(timer);timer=null}
+function play(){stop();if(step===N-1)step=0;timer=setInterval(()=>{if(step<N-1){step++;render()}if(step===N-1){stop();render()}},6000);render()}
+$('play').addEventListener('click',()=>timer?(stop(),render()):play());
+$('prev').addEventListener('click',()=>{stop();step=Math.max(0,step-1);render()});
+$('next').addEventListener('click',()=>{stop();step=Math.min(N-1,step+1);render()});
+$('dots').addEventListener('click',e=>{const b=e.target.closest('button');if(b){stop();step=+b.dataset.i;render()}});
+$('tags').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tag=b.dataset.t;render()}});
+document.addEventListener('keydown',e=>{if(!$('replay').contains(document.activeElement))return;if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')$('prev').click()});
+
+
+
+const INPUTS=[
+ ['people','People on the team who check the schedule',1,40,1,13,''],
+ ['mins','Minutes each spends finding their own work each morning',0,45,1,10,' min'],
+ ['appt','Minutes each spends on calendar appointments each day',0,10,1,5,' min'],
+ ['emails','Client date updates each person sends per week',0,20,1,5,''],
+ ['emin','Minutes a ready-made draft saves per update',0,10,1,5,' min'],
+ ['days','Working days per year',150,300,5,250,'']
+];
+const V={};
+try{Object.assign(V,JSON.parse(localStorage.getItem('cc-calc2')||'{}'))}catch(e){}
+$('inputs').innerHTML=INPUTS.map(([k,l,mn,mx,st,df,u])=>{const v=Math.min(mx,Math.max(mn,+(V[k]??df)));V[k]=v;return `<div class="in"><label for="in-${k}">${l}<output id="o-${k}">${v}${u}</output></label><input id="in-${k}" type="range" min="${mn}" max="${mx}" step="${st}" value="${v}" data-k="${k}" data-u="${u}"></div>`}).join('');
+const nf=n=>Math.round(n).toLocaleString('en-US');
+function calc(){
+  const scan=V.people*V.mins*V.days/60, appt=V.people*V.appt*V.days/60, mail=V.people*V.emails*(V.days/5)*V.emin/60, tot=scan+appt+mail;
+  $('total').textContent=nf(tot);
+  $('per').textContent=`${nf(tot/Math.max(V.people,1))} hours per person, or about ${nf(tot/40)} full 40-hour work weeks across the team.`;
+  const mx=Math.max(scan,appt,mail,1);
+  $('bars').innerHTML=[['Reading the schedule',scan,'var(--accent-text)'],['Creating calendar appointments',appt,'var(--ok)'],['Writing client updates',mail,'var(--gold)']].map(([l,h,c])=>`<div class="sp"><div class="l"><span>${l}</span><b>${nf(h)} h</b></div><div class="t"><div class="f" style="width:${(h/mx*100).toFixed(1)}%;--c:${c}"></div></div></div>`).join('');
+}
+$('inputs').addEventListener('input',e=>{const i=e.target;if(!i.dataset.k)return;V[i.dataset.k]=+i.value;$('o-'+i.dataset.k).textContent=i.value+i.dataset.u;try{localStorage.setItem('cc-calc2',JSON.stringify(V))}catch(e){}calc()});
+calc();
+
+const FITS=[
+ ['Landscaping and construction','Shared crew schedule in Excel','Jobs tagged to each account manager','Calendar appointments, client update drafts','Jobs added, moved or removed'],
+ ['Field service: HVAC, plumbing, electrical','Dispatch board, job notes, parts orders','Each technician\'s visits and anything missing','Calendar appointments, visit confirmation drafts','Today\'s visits and what could hold them up'],
+ ['Sales','CRM, inbox, shared lead sheet','Follow-ups due and new leads per rep','Calendar reminders, reply drafts','Who to contact today and why'],
+ ['Property management','Maintenance requests, lease dates, vendor schedules','Open items by property manager','Vendor appointments, tenant notice drafts','Open requests, move-ins and renewals coming up'],
+ ['Office and finance','Invoicing tool, bank activity, shared AR sheet','Overdue invoices and payments received','Payment reminder drafts','Money in, money out, who is late']
+];
+const FH=['Team','Pulled from','Parsed for','Created automatically','Morning overview'];
+$('fits').innerHTML=FITS.map(r=>'<tr>'+r.map((c,i)=>`<td data-l="${FH[i]}">${esc(c)}</td>`).join('')+'</tr>').join('');
+
+if(reduce){step=N-1;render()}else{render();const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();play()}},{threshold:0.35});io.observe($('replay'))}
+}
+</script>
+</body>
+</html>
