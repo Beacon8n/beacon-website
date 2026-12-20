@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!-- Command Center demo. Copyright (c) 2026 Beacon Solutions. All rights reserved. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Command Center demo · Beacon Solutions</title>
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" />
+<script>
+  (function () {
+    var saved = localStorage.getItem('beacon-theme') || 'light';
+    if (saved === 'dark' || (saved === null && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="vendor/gridstack.min.css" />
+<link rel="stylesheet" href="app.min.css" />
+<meta name="robots" content="noindex" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><img src="assets/beacon-mark.svg" alt="Beacon Solutions" /><span class="brand-name"><b class="display">Beacon</b> Command Center</span></div>
+    <div class="tb-right">
+      <div class="add-wrap">
+        <button id="addBtn" class="btn"><svg class="ic" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/></svg> Add widget</button>
+        <div id="addMenu" class="add-menu"></div>
+      </div>
+      <button id="themeBtn" class="icon-btn" title="Toggle light / dark" aria-label="Toggle theme"></button>
+      <div class="whoami"><span id="tenantName">…</span> · <span id="userName">…</span></div>
+    </div>
+  </header>
+
+  <main>
+    <div class="grid-stack"></div>
+  </main>
+
+  <div id="modalBack" class="modal-back">
+    <div id="modalCard" class="modal-card">
+      <div class="modal-head">
+        <span class="modal-head-l">
+          <button id="modalBackBtn" class="btn-back" title="Back" aria-label="Back"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></button>
+          <span id="modalTitle"></span>
+        </span>
+        <div class="modal-head-r">
+          <span id="modalActions"></span>
+          <button id="modalClose" class="btn-x">✕</button>
+        </div>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="vendor/gridstack-all.js"></script>
+  <script src="app.min.js"></script>
+  </body>
+</html>
