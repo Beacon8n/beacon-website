@@ -114,6 +114,53 @@
       .engagement-row { grid-template-columns: 1fr; }
       .nav-cta { display: none; }
     }
+    /* ── LIVE DEMOS (scrollable feed, moved from the home page) ── */
+    #live-demos { scroll-margin-top: 132px; }
+    .demo-feed { --feed-w: min(1240px, 92vw); width: var(--feed-w); margin-left: calc(50% - var(--feed-w) / 2); outline: none; position: relative; }
+    /* The feed is a scroll runway; the stage pins under the nav and fills the rest of the screen exactly */
+    .demo-stage { position: sticky; top: var(--nav-h, 112px); height: calc(100vh - var(--nav-h, 112px)); height: calc(100dvh - var(--nav-h, 112px)); display: flex; flex-direction: column; padding: 12px 0 10px; box-sizing: border-box; }
+    .demo-snap { position: absolute; left: 0; width: 1px; height: 1px; pointer-events: none; }
+    .demo-feed-bar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 64px 10px 0; font-size: 13px; color: var(--mid); }
+    .demo-feed-count { font-size: 11px; font-weight: 600; letter-spacing: 0.8px; text-transform: uppercase; color: var(--dim); margin-right: 8px; }
+    .demo-feed-title { font-weight: 600; color: var(--heading); }
+    .demo-feed-open { color: var(--accent); text-decoration: none; font-weight: 500; white-space: nowrap; }
+    .demo-feed-open:hover { text-decoration: underline; }
+    .demo-feed-body { flex: 1; min-height: 0; display: flex; gap: 14px; align-items: stretch; }
+    .demo-viewport { position: relative; flex: 1; min-width: 0; overflow: hidden; border-radius: 18px; border: 1px solid var(--border); background: #F7F7F5; box-shadow: 0 2px 8px rgba(0,0,0,0.08), 0 8px 32px rgba(0,0,0,0.06); }
+    .demo-track { position: absolute; inset: 0; transition: transform 0.38s cubic-bezier(.22,.8,.24,1); }
+    .demo-slide { position: absolute; left: 0; width: 100%; height: 100%; overflow: hidden; }
+    .demo-slide iframe { display: block; border: 0; background: #F7F7F5; transform-origin: 0 0; }
+    .demo-rail { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; width: 50px; flex-shrink: 0; }
+    .demo-arrow { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--border-b); background: var(--surface); color: var(--accent); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: var(--shadow); transition: all 0.2s; }
+    .demo-arrow svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+    .demo-arrow:hover:not(:disabled) { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .demo-arrow:disabled { opacity: 0.3; cursor: default; box-shadow: none; }
+    .demo-arrow.nudge { background: var(--gold); border-color: var(--gold); color: var(--accent); animation: demoNudge 1.6s ease-in-out infinite; }
+    @keyframes demoNudge { 0%,100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+    .demo-dots { display: flex; flex-direction: column; gap: 8px; padding: 6px 0; }
+    .demo-dot { width: 8px; height: 8px; border-radius: 50%; border: 0; padding: 0; background: var(--border-b); cursor: pointer; transition: all 0.25s; }
+    .demo-dot.active { background: var(--accent); height: 22px; border-radius: 4px; }
+    .demo-hint { flex: none; display: flex; align-items: center; justify-content: center; gap: 8px; margin: 10px 64px 0 0; min-height: 22px; font-size: 13px; color: var(--mid); text-align: center; }
+    .demo-hint kbd { font-family: inherit; font-size: 12px; font-weight: 600; color: var(--accent); background: var(--surface); border: 1px solid var(--border-b); border-bottom-width: 2px; border-radius: 6px; padding: 2px 8px; }
+    .demo-hint strong { color: var(--heading); font-weight: 600; }
+    .demo-hint .touch-only { display: none; }
+    .demo-hint-chev { width: 14px; height: 14px; stroke: var(--gold); fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; animation: demoNudge 1.6s ease-in-out infinite; }
+    @media (hover: none), (max-width: 760px) {
+      .demo-hint .key-only { display: none; }
+      .demo-hint .touch-only { display: inline; }
+      .demo-hint-chev { transform: rotate(180deg); animation: none; }
+    }
+    @media (max-width: 760px) {
+      .demo-feed { --feed-w: 100vw; }
+      .demo-feed-bar { margin: 0 14px 10px; }
+      .demo-feed-body { position: relative; }
+      .demo-viewport { border-radius: 0; border-left: 0; border-right: 0; }
+      .demo-rail { position: absolute; right: 10px; bottom: 12px; width: auto; gap: 8px; z-index: 2; pointer-events: none; }
+      .demo-dots { display: none; }
+      .demo-rail > * { pointer-events: auto; }
+      .demo-arrow { width: 38px; height: 38px; background: rgba(255,255,255,0.92); }
+      .demo-hint { margin: 14px 14px 0; }
+    }
   </style>
 </head>
 <body>
@@ -130,7 +177,8 @@
           <a href="offerings.html" class="active has-dropdown">Offerings</a>
           <ul class="nav-dropdown">
             <li><a href="offerings.html#tools">Production Ready Tools</a></li>
-            <li><a href="offerings.html#demos">Demos</a></li>
+            <li><a href="offerings.html#demos">Build Portfolio</a></li>
+            <li><a href="offerings.html#live-demos">Live Demos</a></li>
           </ul>
         </li>
         <li>
@@ -288,8 +336,8 @@
     <div class="section-divider"></div>
 
     <div class="engagement-header" id="demos">
-      <div class="section-heading">Demos</div>
-      <p class="section-sub">A closer look at custom builds we've delivered for clients — interactive walkthroughs you can explore before committing to a project. Want to click through one yourself? <a href="index.html#panel-demos" style="color:var(--accent);font-weight:500;">Try the live demos on the home page &rarr;</a></p>
+      <div class="section-heading">Build Portfolio</div>
+      <p class="section-sub">A closer look at custom builds we've delivered for clients: case studies you can explore before committing to a project. Want to click through one yourself? <a href="#live-demos" style="color:var(--accent);font-weight:500;">Try the live demos below &rarr;</a></p>
     </div>
 
     <div class="engagement-row reveal-group">
@@ -344,8 +392,40 @@
     </div>
 
     <div class="section-link-row">
-      <a href="about.html#contact" class="section-link">More demos <svg viewBox="0 0 12 12"><path d="M2 6h8M6 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="about.html#contact" class="section-link">More builds <svg viewBox="0 0 12 12"><path d="M2 6h8M6 2l4 4-4 4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
+
+    <div class="section-divider"></div>
+
+    <div class="engagement-header" id="live-demos">
+      <div class="section-heading">Live Demos</div>
+      <p class="section-sub">Click through working demos of the kind of automation we build. Scroll to step from one demo to the next.</p>
+    </div>
+
+    <!-- LIVE DEMOS: scrollable feed, one demo at a time (arrow keys / swipe / buttons) -->
+      <div class="demo-feed" id="demoFeed" tabindex="-1" aria-roledescription="carousel" aria-label="Live interactive demos">
+       <div class="demo-stage" id="demoStage">
+        <div class="demo-feed-bar">
+          <div><span class="demo-feed-count" id="demoCount">Demo 1 of 3</span><span class="demo-feed-title" id="demoTitle"></span></div>
+          <a class="demo-feed-open" id="demoOpen" href="#" target="_blank" rel="noopener">Open full screen &#8599;</a>
+        </div>
+        <div class="demo-feed-body">
+          <div class="demo-viewport" id="demoViewport">
+            <div class="demo-track" id="demoTrack">
+              <div class="demo-slide" data-src="demos/delinquency-filing/index.html" data-title="Delinquency Filing Automation"></div>
+              <div class="demo-slide" data-src="demos/cc-billback/index.html" data-title="CC Receipt Billing Automation"></div>
+              <div class="demo-slide" data-src="demos/proposal-to-invoice/index.html" data-title="Proposal to Invoice"></div>
+            </div>
+          </div>
+          <div class="demo-rail">
+            <button class="demo-arrow" id="demoUp" aria-label="Previous demo"><svg viewBox="0 0 24 24"><polyline points="6 15 12 9 18 15"/></svg></button>
+            <div class="demo-dots" id="demoDots"></div>
+            <button class="demo-arrow nudge" id="demoDown" aria-label="Next demo"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></button>
+          </div>
+        </div>
+        <div class="demo-hint" id="demoHint" aria-live="polite"></div>
+       </div>
+      </div>
 
     <div class="section-divider"></div>
 
@@ -437,6 +517,190 @@
         if (!ticking) { requestAnimationFrame(update); ticking = true; }
       }, { passive: true });
     })();
+
+    // ── LIVE DEMO FEED ──
+    // The feed is a tall scroll runway. Its stage pins under the nav (CSS sticky) and fills
+    // the screen exactly; ordinary page scrolling steps through the demos. Scrolling past
+    // either end just keeps scrolling the page, so there is nothing to get stuck on.
+    (function () {
+      const feed = document.getElementById('demoFeed');
+      if (!feed) return;
+      const viewport = document.getElementById('demoViewport');
+      const track = document.getElementById('demoTrack');
+      const slides = Array.from(track.querySelectorAll('.demo-slide'));
+      const upBtn = document.getElementById('demoUp');
+      const downBtn = document.getElementById('demoDown');
+      const dotsWrap = document.getElementById('demoDots');
+      const hint = document.getElementById('demoHint');
+      const navEl = document.querySelector('nav');
+      const VW = 1240;                    // width each demo is laid out at on desktop
+      const NARROW = 760;                 // below this, demos use their own phone layout
+      let index = 0, moved = false, STEP = 400, navH = 112;
+
+      const dots = slides.map((_, i) => {
+        const d = document.createElement('button');
+        d.className = 'demo-dot'; d.setAttribute('aria-label', 'Demo ' + (i + 1));
+        d.addEventListener('click', () => scrollToDemo(i));
+        dotsWrap.appendChild(d); return d;
+      });
+
+      function load(i) {
+        const slide = slides[i];
+        if (!slide || slide.querySelector('iframe')) return;
+        const f = document.createElement('iframe');
+        f.src = slide.dataset.src; f.title = slide.dataset.title; f.loading = 'eager';
+        f.addEventListener('load', () => wire(f));
+        slide.appendChild(f); fit();
+      }
+
+      // Runway length: one screen for the stage plus one step of scrolling per extra demo
+      function size() {
+        navH = navEl ? Math.round(navEl.getBoundingClientRect().height) : 0;
+        document.documentElement.style.setProperty('--nav-h', navH + 'px');
+        const frame = window.innerHeight - navH;
+        STEP = Math.max(260, Math.round(frame * 0.5));
+        feed.style.height = (frame + STEP * (slides.length - 1)) + 'px';
+        fit(); onScroll();
+      }
+
+      // Scale each demo to the frame so it fills it edge to edge
+      function fit() {
+        const w = viewport.clientWidth, h = viewport.clientHeight;
+        if (!w || !h) return;
+        const narrow = w < NARROW;
+        const s = narrow ? 1 : Math.min(w / VW, h / 600);
+        slides.forEach((slide, i) => {
+          slide.style.top = (i * 100) + '%';
+          const f = slide.querySelector('iframe');
+          if (!f) return;
+          if (narrow) { f.style.width = w + 'px'; f.style.height = h + 'px'; f.style.transform = 'none'; }
+          else { f.style.width = (w / s) + 'px'; f.style.height = (h / s) + 'px'; f.style.transform = 'scale(' + s + ')'; }
+        });
+      }
+
+      const progress = () => navH - feed.getBoundingClientRect().top;     // px scrolled into the runway
+      const pinned = () => { const p = progress(); return p >= -2 && p <= STEP * (slides.length - 1) + 2; };
+      const posOf = i => window.scrollY + feed.getBoundingClientRect().top - navH + i * STEP;
+      function scrollToDemo(i) {
+        i = Math.max(0, Math.min(slides.length - 1, i));
+        window.scrollTo({ top: posOf(i), behavior: 'smooth' });
+      }
+
+      function render() {
+        track.style.transform = 'translateY(' + (-index * 100) + '%)';
+        slides.forEach((sl, i) => { sl.toggleAttribute('inert', i !== index); sl.setAttribute('aria-hidden', i !== index); });
+        dots.forEach((d, i) => d.classList.toggle('active', i === index));
+        upBtn.disabled = index === 0;
+        downBtn.disabled = index === slides.length - 1;
+        downBtn.classList.toggle('nudge', !moved && index === 0);
+        document.getElementById('demoCount').textContent = 'Demo ' + (index + 1) + ' of ' + slides.length;
+        document.getElementById('demoTitle').textContent = slides[index].dataset.title;
+        document.getElementById('demoOpen').href = slides[index].dataset.src;
+        const next = slides[index + 1];
+        const chev = '<svg class="demo-hint-chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>';
+        hint.innerHTML = next
+          ? chev + '<span class="key-only">Scroll or press <kbd>&darr;</kbd> for the next demo:</span>' +
+            '<span class="touch-only">Swipe up for the next demo:</span> <strong>' + next.dataset.title + '</strong>'
+          : '<span class="key-only">That&rsquo;s every demo. Keep scrolling to move on, or </span>' +
+            '<span class="touch-only">That&rsquo;s every demo. Keep scrolling to move on, or </span>' +
+            '<a href="about.html#contact" style="color:var(--accent);font-weight:600;">tell us what you&rsquo;d automate &rarr;</a>';
+        load(index); load(index + 1); load(index - 1);
+      }
+
+      // Which demo shows follows the scroll position
+      function onScroll() {
+        const i = Math.max(0, Math.min(slides.length - 1, Math.round(progress() / STEP)));
+        if (i !== index) { index = i; moved = true; render(); }
+        autoplay();
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+
+      // When scrolling has fully stopped partway between two demos, settle on one, leaning
+      // the way the visitor was going (a short scroll is enough to move on). Only inside the
+      // runway: stopping above or below it is left alone, so leaving is never pulled back.
+      let settleT, lastY = window.scrollY, lastDir = 0;
+      function settle() {
+        const p = progress(), last = STEP * (slides.length - 1);
+        if (p <= 1 || p >= last - 1) return;
+        // Heading out of either end: never pull back
+        if ((lastDir < 0 && p < STEP * 0.5) || (lastDir > 0 && p > last - STEP * 0.5)) return;
+        const base = Math.floor(p / STEP), frac = p / STEP - base;
+        const i = lastDir > 0 ? (frac > 0.15 ? base + 1 : base) : lastDir < 0 ? (frac < 0.85 ? base : base + 1) : Math.round(p / STEP);
+        const target = i * STEP;
+        if (Math.abs(target - p) > 1) window.scrollTo({ top: window.scrollY + (target - p), behavior: 'smooth' });
+      }
+      const armSettle = () => { clearTimeout(settleT); settleT = setTimeout(settle, 220); };
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY; if (y !== lastY) lastDir = y > lastY ? 1 : -1; lastY = y;
+        armSettle();
+      }, { passive: true });
+      window.addEventListener('wheel', armSettle, { passive: true });
+
+      // Demos start their workflow by themselves once the frame is pinned, no click needed.
+      // Each visit plays once; leaving and coming back plays it again.
+      function autoplay() {
+        if (!pinned()) { if (Math.abs(progress()) > window.innerHeight) slides.forEach(sl => delete sl.dataset.played); return; }
+        slides.forEach((sl, i) => { if (i !== index) delete sl.dataset.played; });
+        const sl = slides[index];
+        if (sl.dataset.played) return;
+        const f = sl.querySelector('iframe');
+        let btn; try { btn = f && f.contentDocument && f.contentDocument.querySelector('#playBtn, #runBtn'); } catch (_) {}
+        if (!btn) return;                 // not loaded yet: wire() calls back once it is
+        sl.dataset.played = '1';
+        setTimeout(() => { if (slides[index] === sl && !btn.disabled) btn.click(); }, 250);
+      }
+
+      upBtn.addEventListener('click', () => scrollToDemo(index - 1));
+      downBtn.addEventListener('click', () => scrollToDemo(index + 1));
+
+      // Arrow keys step demos while the frame is pinned; at either end they scroll the page on
+      function onKey(e, inFrame) {
+        if (!pinned()) return;
+        if (!['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp'].includes(e.key)) return;
+        const t = e.target;
+        if (t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))) return;
+        const dir = (e.key === 'ArrowDown' || e.key === 'PageDown') ? 1 : -1;
+        const to = index + dir;
+        if (to >= 0 && to < slides.length) { e.preventDefault(); scrollToDemo(to); }
+        else if (inFrame) { e.preventDefault(); window.scrollBy({ top: dir * Math.round(window.innerHeight * 0.5), behavior: 'smooth' }); }
+      }
+      window.addEventListener('keydown', e => onKey(e, false));
+
+      function innerScroll(el, dy, doc) {
+        const narrow = viewport.clientWidth < NARROW;   // phone layouts scroll the whole demo page
+        for (; el && el.nodeType === 1; el = el.parentElement) {
+          const isRoot = el === doc.scrollingElement || el === doc.body;
+          if (isRoot ? !narrow : !/(auto|scroll)/.test(doc.defaultView.getComputedStyle(el).overflowY)) continue;
+          const max = el.scrollHeight - el.clientHeight;
+          if (max > 2 && ((dy > 0 && el.scrollTop < max - 1) || (dy < 0 && el.scrollTop > 1))) return true;
+        }
+        return false;
+      }
+
+      function wire(f) {
+        let doc; try { doc = f.contentDocument; } catch (_) { return; }
+        if (!doc) return;
+        doc.addEventListener('keydown', e => onKey(e, true));
+        // Scrolling over a demo scrolls the page (a demo's own scrolling lists still scroll first)
+        doc.addEventListener('wheel', e => {
+          if (e.ctrlKey) return;
+          const dy = e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? window.innerHeight : 1);
+          if (!dy || Math.abs(e.deltaX) > Math.abs(dy) || innerScroll(e.target, dy, doc)) return;
+          e.preventDefault();
+          window.scrollBy({ top: dy, behavior: 'instant' });
+          armSettle();
+        }, { passive: false });
+        // Calls to action inside a demo open the contact page in the main window, not inside the frame
+        doc.querySelectorAll('a[href]').forEach(a => { if (!/^mailto:/i.test(a.getAttribute('href'))) a.target = '_top'; });
+        fit();
+        if (slides[index].contains(f)) autoplay();
+      }
+
+      if (window.ResizeObserver) new ResizeObserver(fit).observe(viewport);
+      window.addEventListener('resize', size);
+      render(); size();
+    })();
+
   </script>
 </body>
 </html>
