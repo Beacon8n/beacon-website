@@ -342,8 +342,9 @@ body.present .deck{position:fixed;z-index:5;left:0;right:0;bottom:0;display:flex
 @media (max-width:760px){.field .fhead{display:none}.field li{grid-template-columns:1fr;gap:6px}.field .ar{justify-self:start;transform:rotate(90deg)}.field .ffoot{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.field li{opacity:1;transform:none;transition:none}}
 body.present .field li{padding-block:11px}
+/* corner glows, matching the Calendar Connections case study */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 60% 70% at 100% 0%,rgba(0,27,84,0.14),transparent 75%),radial-gradient(ellipse 60% 90% at 0% 100%,rgba(229,168,35,0.12),transparent 75%)}
 </style></head><body>
-<canvas id="field" aria-hidden="true"></canvas>
 <nav class="site-nav"><div><a href="/"><img src="/logo.png" alt="Beacon Solutions"></a><a href="/">Home</a><a href="/offerings">Offerings</a><a href="/resources">Resources</a><a href="/about">About</a><a class="cta" href="/about#contact">Get in touch</a></div></nav>
 <div class="page">
   
@@ -417,27 +418,8 @@ const NS = 'http://www.w3.org/2000/svg';
 const mk = (tag, at, parent) => { const n = document.createElementNS(NS, tag); for (const k in at) n.setAttribute(k, at[k]); if (parent) parent.appendChild(n); return n; };
 const lerp = (a, b, t) => a + (b - a) * t;
 
-/* ---------- background dot field ---------- */
-const cv = $('#field'); let W, H, mx = -999, my = -999, tx = -999, ty = -999, inside = false; const GAP = 20, pulses = [];
-function size() { W = innerWidth; H = innerHeight; cv.width = W * DPR; cv.height = H * DPR; cv.getContext('2d').setTransform(DPR, 0, 0, DPR, 0, 0); if (RM) field(); }
-addEventListener('pointermove', e => { tx = e.clientX; ty = e.clientY; if (!inside) { mx = tx; my = ty; } inside = true; }, { passive: true });
-addEventListener('pointerout', e => { if (!e.relatedTarget) inside = false; });
-function field() {
-  const c = cv.getContext('2d'); c.clearRect(0, 0, W, H);
-  mx = lerp(mx, tx, .12); my = lerp(my, ty, .12);
-  const cols = Math.ceil(W / GAP) + 1, rows = Math.ceil(H / GAP) + 1, R = 160, hot = new Map();
-  for (const p of pulses) { p.x += p.v; const hx = Math.round(p.x / GAP); for (let k = 0; k < 10; k++) hot.set(p.row * 1000 + hx - k, 1 - k / 10); }
-  for (let i = pulses.length - 1; i >= 0; i--) if (pulses[i].x > W + 220) pulses.splice(i, 1);
-  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) {
-    let x = i * GAP + 6, y = j * GAP + 6, r = .85, a = .11;
-    if (inside) { const dx = x - mx, dy = y - my, d = Math.hypot(dx, dy); if (d < R) { const f = 1 - d / R, e = f * f; r += e * 1.8; a += e * .28; x += dx / (d || 1) * e * 7; y += dy / (d || 1) * e * 7; } }
-    const hv = hot.get(j * 1000 + i);
-    if (hv) { c.fillStyle = `rgba(229,168,35,${.35 + hv * .65})`; r = Math.max(r, .9 + hv * 1.7); } else c.fillStyle = `rgba(0,27,84,${a})`;
-    c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
-  }
-}
-const pulse = () => pulses.push({ row: Math.floor(Math.random() * (H / GAP)), x: -40, v: 4 + Math.random() * 3 });
-addEventListener('resize', size); size();
+/* background dot field removed */
+const pulse = () => {};
 
 /* ---------- replay: steps, rules and the matching lines ---------- */
 const P = C.replay, END = P.steps.at(-1).to;
@@ -616,9 +598,9 @@ function loop(now) {
     if (t >= END) playing = false;
   }
   if (gVisible) { acc += dt; if (acc > G.every && packets.length < G.most) { acc = 0; spawn(); } stepPackets(dt); }
-  field(); requestAnimationFrame(loop);
+  requestAnimationFrame(loop);
 }
-if (!RM) { spawn(); requestAnimationFrame(loop); setInterval(() => { if (Math.random() < .5) pulse(); }, 2400); }
+if (!RM) { spawn(); requestAnimationFrame(loop); }
 })();
 
 // field ending: rows rise in when the section scrolls into view
