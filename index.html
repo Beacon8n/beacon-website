@@ -86,7 +86,7 @@
     /* ── MAIN ── */
     main { flex: 1; display: flex; flex-direction: column; align-items: center; }
 
-    /* ── HERO / CHAT ── */
+    /* ── HERO ── */
     .hero { width: 100%; display: flex; flex-direction: column; align-items: center; padding: 28px 5% 22px; scroll-margin-top: 112px; }
 
     .hero-top { text-align: center; margin-bottom: 24px; max-width: 600px; }
@@ -96,74 +96,6 @@
     .hero-cursor.done { animation: none; opacity: 0; }
     @keyframes heroBlink { from, to { opacity: 1; } 50% { opacity: 0; } }
     .hero-sub { font-size: 15px; color: var(--mid); line-height: 1.65; }
-
-    /* ── CHAT WINDOW ── */
-    .chat-wrap { width: 100%; max-width: 700px; position: relative; z-index: 1; }
-    .chat-window {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 20px; box-shadow: var(--shadow-b);
-      overflow: hidden; display: flex; flex-direction: column;
-    }
-    .chat-header {
-      display: flex; align-items: center; gap: 12px;
-      padding: 15px 20px; border-bottom: 1px solid var(--border);
-    }
-    .chat-avatar { width: 34px; height: 34px; background: var(--accent); border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-    .chat-avatar svg { width: 15px; height: 15px; fill: none; stroke: white; stroke-width: 2; }
-    .chat-name { font-size: 13px; font-weight: 600; color: var(--text); line-height: 1; margin-bottom: 3px; }
-    .chat-status { font-size: 11px; color: #22c55e; font-weight: 500; display: flex; align-items: center; gap: 4px; }
-    .chat-status-dot { width: 5px; height: 5px; border-radius: 50%; background: #22c55e; }
-    .chat-model { margin-left: auto; font-size: 11px; font-weight: 500; color: var(--dim); background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 3px 8px; }
-
-    .chat-messages { padding: 18px 22px 14px; display: flex; flex-direction: column; gap: 14px; min-height: 0; max-height: 380px; overflow-y: auto; }
-
-    .chat-welcome { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 2px 0; gap: 10px; }
-    .chat-welcome-sub { font-size: 13px; color: var(--mid); line-height: 1.55; max-width: 400px; }
-
-    .chat-suggestions { display: flex; flex-wrap: wrap; gap: 7px; justify-content: center; padding-top: 6px; }
-    .suggestion {
-      font-size: 12.5px; font-weight: 500; color: var(--mid);
-      background: var(--bg); border: 1px solid var(--border);
-      border-radius: 100px; padding: 7px 14px; cursor: pointer;
-      transition: color 0.15s, border-color 0.15s, background 0.15s; user-select: none;
-    }
-    .suggestion:hover { color: var(--text); border-color: var(--border-b); background: var(--surface); }
-
-    .chat-input-area { padding: 14px 16px; border-top: 1px solid var(--border); }
-    .chat-input-row {
-      display: flex; align-items: flex-end; gap: 10px;
-      background: var(--bg); border: 1px solid var(--border);
-      border-radius: 12px; padding: 10px 12px 10px 16px;
-      transition: border-color 0.2s, box-shadow 0.2s;
-    }
-    .chat-input-row:focus-within { border-color: var(--border-b); box-shadow: 0 0 0 3px rgba(24,24,27,0.05); }
-    .chat-input { flex: 1; border: none; background: transparent; font-family: 'Inter', sans-serif; font-size: 14px; color: var(--text); resize: none; outline: none; line-height: 1.5; max-height: 120px; min-height: 22px; }
-    .chat-input::placeholder { color: var(--dim); }
-    .chat-send { width: 32px; height: 32px; background: var(--accent); border: none; border-radius: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; transition: opacity 0.15s; opacity: 0.3; }
-    .chat-send.ready { opacity: 1; }
-    .chat-send svg { width: 14px; height: 14px; fill: none; stroke: white; stroke-width: 2.5; }
-    .chat-footer-note { text-align: center; font-size: 11px; color: var(--dim); margin-top: 10px; }
-    .chat-msg { display: flex; }
-    .chat-msg.user { justify-content: flex-end; }
-    .chat-msg.assistant { justify-content: flex-start; }
-    .chat-bubble { max-width: 80%; padding: 10px 14px; border-radius: 14px; font-size: 13.5px; line-height: 1.55; white-space: pre-wrap; }
-    .chat-msg.user .chat-bubble { background: var(--accent); color: white; border-bottom-right-radius: 4px; }
-    .chat-msg.assistant .chat-bubble { background: var(--bg); border: 1px solid var(--border); color: var(--text); border-bottom-left-radius: 4px; }
-    .chat-typing { display: flex; gap: 4px; align-items: center; padding: 2px 0; }
-    .chat-typing span { width: 6px; height: 6px; border-radius: 50%; background: var(--dim); animation: chatTyping 1.2s infinite ease-in-out; }
-    .chat-typing span:nth-child(2) { animation-delay: 0.2s; }
-    .chat-typing span:nth-child(3) { animation-delay: 0.4s; }
-    @keyframes chatTyping { 0%, 80%, 100% { opacity: 0.3; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-3px); } }
-    .chat-capture-bubble { display: inline-flex; width: fit-content; max-width: 100%; padding: 0 3px; border-radius: 4px; }
-    .chat-capture { display: flex; flex-wrap: nowrap; align-items: center; gap: 3px; }
-    .chat-capture-text { font-size: 11px; color: var(--mid); white-space: nowrap; }
-    .chat-capture-input { width: 130px; font-family: 'Inter', sans-serif; font-size: 11px; padding: 0 4px; border: 1px solid var(--border); border-radius: 3px; background: var(--surface); color: var(--text); outline: none; }
-    .chat-capture-input:focus { border-color: var(--border-b); }
-    .chat-capture-btn { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 600; color: var(--accent); background: none; border: none; padding: 0; cursor: pointer; white-space: nowrap; text-decoration: underline; }
-    .chat-capture-btn:hover { opacity: 0.7; }
-    .chat-capture-checkbox { display: flex; align-items: center; gap: 2px; font-size: 10.5px; color: var(--mid); cursor: pointer; white-space: nowrap; }
-    .chat-link { color: var(--accent); text-decoration: underline; font-weight: 600; }
-    .chat-link:hover { opacity: 0.75; }
 
     /* ── DIVIDER ── */
     .section-divider { width: 100%; height: 1px; background: var(--border); }
@@ -408,7 +340,6 @@
           <a href="resources.html" class="has-dropdown">Resources</a>
           <ul class="nav-dropdown">
             <li><a href="index.html#diagnostics">Business Diagnostic Tools</a></li>
-            <li data-chat-off style="display:none"><a href="index.html#chat">Beacon Intelligent Chat</a></li>
             <li><a href="resources.html#news">Tech News and Developments</a></li>
             <li><a href="resources.html#learning">Learning Guides</a></li>
           </ul>
@@ -426,47 +357,10 @@
   </nav>
 
   <main>
-    <section class="hero" id="chat">
+    <section class="hero">
       <div class="hero-top">
         <h1 class="hero-title" id="heroTitle"><span id="heroTitlePart1"></span><span id="heroTitlePart2" class="hero-title-light"></span><span class="hero-cursor" id="heroCursor">|</span></h1>
         <p class="hero-sub">Try our free tools below to see where your business is losing time and money.</p>
-      </div>
-
-      <div class="chat-wrap" data-chat-off style="display:none">
-        <div class="chat-window">
-          <div class="chat-header">
-            <div class="chat-avatar">
-              <svg viewBox="0 0 16 16"><path d="M8 1L2 4.5v7L8 15l6-3.5v-7L8 1z"/></svg>
-            </div>
-            <div>
-              <div class="chat-name">Beacon Assistant</div>
-              <div class="chat-status"><span class="chat-status-dot"></span>Online</div>
-            </div>
-            <span class="chat-model">Powered by AI</span>
-          </div>
-
-          <div class="chat-messages">
-            <div class="chat-welcome">
-              <div class="chat-welcome-sub">Ask about our solutions, how we work, what we build, or what might be a solution for you. We'll point you in the right direction.</div>
-              <div class="chat-suggestions">
-                <span class="suggestion">What does Beacon do?</span>
-                <span class="suggestion">What business tools do you offer?</span>
-                <span class="suggestion">Can you automate my workflows?</span>
-                <span class="suggestion">Can you reduce time spent on manual tasks?</span>
-                <span class="suggestion">How do I get started?</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="chat-input-area">
-            <div class="chat-input-row">
-              <textarea class="chat-input" id="chatInput" placeholder="Ask a question about Beacon…" rows="1"></textarea>
-              <button class="chat-send" id="sendBtn" aria-label="Send">
-                <svg viewBox="0 0 16 16"><path d="M14 8H2M8 2l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </button>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -831,168 +725,6 @@
         }, 400);
       });
     })();
-
-    // ── CHAT ──
-    const input = document.getElementById('chatInput');
-    const sendBtn = document.getElementById('sendBtn');
-    const chatMessages = document.querySelector('.chat-messages');
-    let chatHistory = [];
-    let chatStarted = false;
-    let captureShown = false;
-
-    input.addEventListener('input', () => {
-      input.style.height = 'auto';
-      input.style.height = Math.min(input.scrollHeight, 120) + 'px';
-      sendBtn.classList.toggle('ready', input.value.trim().length > 0);
-    });
-    input.addEventListener('keydown', e => {
-      if (e.key === 'Enter' && !e.shiftKey) {
-        e.preventDefault();
-        sendChat();
-      }
-    });
-    document.querySelectorAll('.suggestion').forEach(btn => {
-      btn.addEventListener('click', () => {
-        input.value = btn.textContent;
-        input.dispatchEvent(new Event('input'));
-        input.focus();
-      });
-    });
-
-    const OFFERING_LINKS = [
-      { phrase: 'ROI Calculator', tool: 'roi' },
-      { phrase: 'Business Health Check', tool: 'health' },
-      { phrase: 'Stack Mapper', tool: 'stack' },
-      { phrase: 'Workflow Automation Starter Kit', href: 'offerings.html' },
-      { phrase: 'AI Document Processing Agent', href: 'offerings.html' },
-      { phrase: 'Business Intelligence Dashboard', href: 'offerings.html' },
-      { phrase: 'Discovery Sprint', href: 'offerings.html' },
-      { phrase: 'Project Build', href: 'offerings.html' },
-      { phrase: 'Monthly Partnership', href: 'offerings.html' }
-    ];
-
-    function escapeHtml(str) {
-      const div = document.createElement('div');
-      div.textContent = str;
-      return div.innerHTML;
-    }
-
-    function linkifyReply(text) {
-      let html = escapeHtml(text);
-      OFFERING_LINKS.forEach(({ phrase, tool, href }) => {
-        const escaped = escapeHtml(phrase);
-        const re = new RegExp(escaped.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g');
-        const link = tool
-          ? `<a href="#" class="chat-link" onclick="goToTool('${tool}'); return false;">${escaped}</a>`
-          : `<a href="${href}" class="chat-link">${escaped}</a>`;
-        html = html.replace(re, link);
-      });
-      return html;
-    }
-
-    function goToTool(id) {
-      const btn = Array.from(document.querySelectorAll('.tool-tab')).find(b => b.getAttribute('onclick').includes("'" + id + "'"));
-      if (btn) switchTool(id, btn);
-      document.querySelector('.tools-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    function appendMessage(role, text) {
-      if (!chatStarted) {
-        const welcome = document.querySelector('.chat-welcome');
-        if (welcome) welcome.remove();
-        chatStarted = true;
-      }
-      const row = document.createElement('div');
-      row.className = 'chat-msg ' + role;
-      const bubble = document.createElement('div');
-      bubble.className = 'chat-bubble';
-      if (role === 'assistant' && text) {
-        bubble.innerHTML = linkifyReply(text);
-      } else {
-        bubble.textContent = text;
-      }
-      row.appendChild(bubble);
-      chatMessages.appendChild(row);
-      chatMessages.scrollTop = chatMessages.scrollHeight;
-      return row;
-    }
-
-    function showEmailCapture() {
-      if (captureShown) return;
-      captureShown = true;
-
-      const row = document.createElement('div');
-      row.className = 'chat-msg assistant';
-      const bubble = document.createElement('div');
-      bubble.className = 'chat-bubble chat-capture-bubble';
-      bubble.innerHTML = `
-        <div class="chat-capture">
-          <span class="chat-capture-text">Get updates from Beacon?</span>
-          <input type="email" class="chat-capture-input" placeholder="email" />
-          <label class="chat-capture-checkbox">
-            <input type="checkbox" /> updates
-          </label>
-          <button class="chat-capture-btn">Go</button>
-        </div>
-      `;
-      row.appendChild(bubble);
-      chatMessages.appendChild(row);
-      chatMessages.scrollTop = chatMessages.scrollHeight;
-
-      bubble.querySelector('.chat-capture-btn').addEventListener('click', () => {
-        const email = bubble.querySelector('.chat-capture-input').value.trim();
-        if (!email) return;
-        const wantsUpdates = bubble.querySelector('.chat-capture-checkbox input').checked;
-        const firstMessage = chatHistory.find(m => m.role === 'user');
-        const subject = encodeURIComponent('Beacon Chat Lead');
-        const body = encodeURIComponent(
-          `New lead from the Beacon Assistant chat.\n\n` +
-          `Email: ${email}\n` +
-          `Wants email updates: ${wantsUpdates ? 'Yes' : 'No'}\n` +
-          `First question asked: ${firstMessage ? firstMessage.content : 'N/A'}`
-        );
-        window.location.href = `mailto:developers@beaconbsolutions.com?subject=${subject}&body=${body}`;
-        bubble.innerHTML = '<div class="chat-capture-text">Thanks, we\'ll be in touch.</div>';
-      });
-    }
-
-    async function sendChat() {
-      const text = input.value.trim();
-      if (!text || sendBtn.disabled) return;
-
-      appendMessage('user', text);
-      chatHistory.push({ role: 'user', content: text });
-      input.value = '';
-      input.dispatchEvent(new Event('input'));
-      sendBtn.disabled = true;
-
-      const typingRow = appendMessage('assistant', '');
-      typingRow.querySelector('.chat-bubble').innerHTML = '<div class="chat-typing"><span></span><span></span><span></span></div>';
-
-      try {
-        const res = await fetch('/.netlify/functions/chat', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ messages: chatHistory.slice(-12) })
-        });
-        const data = await res.json();
-        typingRow.remove();
-        const reply = data.reply || "Sorry, something went wrong on my end. Try again, or email developers@beaconbsolutions.com.";
-        appendMessage('assistant', reply);
-        chatHistory.push({ role: 'assistant', content: reply });
-        const assistantReplies = chatHistory.filter(m => m.role === 'assistant').length;
-        const mentionsOffering = OFFERING_LINKS.some(({ phrase }) => reply.includes(phrase));
-        if (mentionsOffering || assistantReplies >= 3) showEmailCapture();
-      } catch (err) {
-        typingRow.remove();
-        appendMessage('assistant', "Sorry, something went wrong on my end. Try again, or email developers@beaconbsolutions.com.");
-      } finally {
-        sendBtn.disabled = false;
-      }
-    }
-
-    sendBtn.addEventListener('click', sendChat);
-
 
     // ── TOOL TABS ──
     function switchTool(id, btn) {
